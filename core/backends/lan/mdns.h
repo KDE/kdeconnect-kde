@@ -708,9 +708,15 @@ mdns_string_table_find(mdns_string_table_t* string_table, const void* buffer, si
 			offset = dot_pos + 1;
 		}
 
-		// Return reference offset if entire string matches
-		if (offset >= total_length)
-			return string_table->offset[istr];
+		// Return reference offset if entire string matches. The referenced name must also end
+		// here (next substring is the root label), otherwise we would point at a longer name
+		// that merely starts with the same labels
+		if (offset >= total_length) {
+			sub_string =
+			    mdns_get_next_substring(buffer, capacity, sub_string.offset + sub_string.length);
+			if ((sub_string.offset != MDNS_INVALID_POS) && !sub_string.length)
+				return string_table->offset[istr];
+		}
 	}
 
 	return MDNS_INVALID_POS;
@@ -753,7 +759,15 @@ mdns_string_make(void* buffer, size_t capacity, void* data, const char* name, si
                  mdns_string_table_t* string_table) {
 	size_t last_pos = 0;
 	size_t remain = capacity - MDNS_POINTER_DIFF(data, buffer);
-	if (name[length - 1] == '.')
+	// Offsets of the labels written for this name. They are only added to the string table once
+	// the name is complete, so a later label of this same name can never be compressed into a
+	// reference to an earlier (still unterminated) label of it, which would create a pointer
+	// loop (e.g. "host.local.local." encoded as "host" "local" -> ref to "local")
+	size_t added[MDNS_MAX_SUBSTRINGS];
+	size_t added_count = 0;
+	int referenced = 0;
+	void* result = nullptr;
+	if (length && (name[length - 1] == '.'))
 		--length;
 	while (last_pos < length) {
 		size_t pos = mdns_string_find(name, length, '.', last_pos);
@@ -764,26 +778,37 @@ mdns_string_make(void* buffer, size_t capacity, void* data, const char* name, si
 		    mdns_string_table_find(string_table, buffer, capacity,
 		                           (char*)MDNS_POINTER_OFFSET(name, last_pos), sub_length,
 		                           total_length);
-		if (ref_offset != MDNS_INVALID_POS)
-			return mdns_string_make_ref(data, remain, ref_offset);
+		if (ref_offset != MDNS_INVALID_POS) {
+			result = mdns_string_make_ref(data, remain, ref_offset);
+			referenced = 1;
+			break;
+		}
 
-		if (remain <= (sub_length + 1))
+		if ((remain <= (sub_length + 1)) || (sub_length > 63) ||
+		    (added_count >= MDNS_MAX_SUBSTRINGS))
 			return nullptr;
 
 		*(unsigned char*)data = (unsigned char)sub_length;
 		memcpy(MDNS_POINTER_OFFSET(data, 1), name + last_pos, sub_length);
-		mdns_string_table_add(string_table, MDNS_POINTER_DIFF(data, buffer));
+		added[added_count++] = MDNS_POINTER_DIFF(data, buffer);
 
 		data = MDNS_POINTER_OFFSET(data, sub_length + 1);
 		last_pos = ((pos != MDNS_INVALID_POS) ? pos + 1 : length);
 		remain = capacity - MDNS_POINTER_DIFF(data, buffer);
 	}
 
-	if (!remain)
-		return nullptr;
+	if (!referenced) {
+		if (!remain)
+			return nullptr;
+		*(unsigned char*)data = 0;
+		result = MDNS_POINTER_OFFSET(data, 1);
+	}
 
-	*(unsigned char*)data = 0;
-	return MDNS_POINTER_OFFSET(data, 1);
+	if (result) {
+		for (size_t iadd = 0; iadd < added_count; ++iadd)
+			mdns_string_table_add(string_table, added[iadd]);
+	}
+	return result;
 }
 
 static inline size_t
