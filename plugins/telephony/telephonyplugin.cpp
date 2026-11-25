@@ -35,6 +35,7 @@ void TelephonyPlugin::createNotification(const NetworkPacket &np)
         icon = QStringLiteral("call-start");
         content = i18n("Missed call from %1", contactName);
     } else if (event == QLatin1String("talking")) {
+        Q_EMIT callReceived(QStringLiteral("talking"), phoneNumber, contactName);
         if (m_currentCallNotification) {
             m_currentCallNotification->close();
         }
@@ -72,6 +73,8 @@ void TelephonyPlugin::createNotification(const NetworkPacket &np)
 void TelephonyPlugin::receivePacket(const NetworkPacket &np)
 {
     if (np.get<bool>(QStringLiteral("isCancel"))) {
+        const QString phoneNumber = np.get<QString>(QStringLiteral("phoneNumber"), i18n("unknown number"));
+        Q_EMIT callReceived(QStringLiteral("callEnded"), phoneNumber, np.get<QString>(QStringLiteral("contactName"), phoneNumber));
         if (m_currentCallNotification) {
             m_currentCallNotification->close();
         }
