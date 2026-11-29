@@ -109,10 +109,9 @@ msgid "%1: %2"
 msgstr "%1: %2"
 
 #: qml/ConnectivityInfo.qml:44
-#, fuzzy, kde-format
-#| msgid "%1: No signal"
+#, kde-format
 msgid "No signal"
-msgstr "%1: žádný signál"
+msgstr "Žádný signál"
 
 #: qml/DevicePage.qml:54
 #, kde-format
