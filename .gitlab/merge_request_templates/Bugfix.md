@@ -19,7 +19,7 @@ BUG: <!-- bugzilla bug -->
 ## Test Plan
 
 ### Before:
-Add a quick discription of the (buggy) behavior of the app before this fix
+Add a quick description of the (buggy) behavior of the app before this fix
 This section does not need to be too detailed because it should mostly be
 covered by the bug report and the summary. Just share the steps for how to
 reproduce the bug.
