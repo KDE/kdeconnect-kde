@@ -16,9 +16,8 @@
 BluetoothUploadJob::BluetoothUploadJob(const QSharedPointer<QIODevice> &data, ConnectionMultiplexer *connection, QObject *parent)
     : QObject(parent)
     , mData(data)
-    , mTransferUuid(connection->newChannel())
+    , mConnection(connection)
 {
-    mSocket = QSharedPointer<MultiplexChannel>{connection->getChannel(mTransferUuid).release()};
 }
 
 QVariantMap BluetoothUploadJob::transferInfo() const
@@ -28,15 +27,21 @@ QVariantMap BluetoothUploadJob::transferInfo() const
     return ret;
 }
 
-void BluetoothUploadJob::start()
+bool BluetoothUploadJob::start()
 {
     if (!mData->open(QIODevice::ReadOnly)) {
         qCWarning(KDECONNECT_CORE) << "error when opening the input to upload";
-        return; // TODO: Handle error, clean up...
+        closeConnection();
+        return false;
     }
+
+    mTransferUuid = mConnection->newChannel();
+    mSocket = QSharedPointer<MultiplexChannel>{mConnection->getChannel(mTransferUuid).release()};
+
     connect(mSocket.data(), &MultiplexChannel::bytesWritten, this, &BluetoothUploadJob::writeSome);
     connect(mSocket.data(), &MultiplexChannel::aboutToClose, this, &BluetoothUploadJob::closeConnection);
     writeSome();
+    return true;
 }
 
 void BluetoothUploadJob::writeSome()

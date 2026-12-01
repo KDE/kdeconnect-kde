@@ -42,8 +42,10 @@ bool BluetoothDeviceLink::sendPacket(NetworkPacket &np)
 {
     if (np.hasPayload()) {
         BluetoothUploadJob *uploadJob = new BluetoothUploadJob(np.payload(), mConnection, this);
+        if (!uploadJob->start()) {
+            return false;
+        }
         np.setPayloadTransferInfo(uploadJob->transferInfo());
-        uploadJob->start();
     }
     // TODO: handle too-big packets
     int written = mChannel->write(np.serialize());

@@ -26,10 +26,11 @@ public:
     explicit BluetoothUploadJob(const QSharedPointer<QIODevice> &data, ConnectionMultiplexer *connection, QObject *parent = nullptr);
 
     QVariantMap transferInfo() const;
-    void start();
+    [[nodiscard]] bool start();
 
 private:
     QSharedPointer<QIODevice> mData;
+    ConnectionMultiplexer *mConnection;
     QBluetoothUuid mTransferUuid;
     QSharedPointer<MultiplexChannel> mSocket;
 
