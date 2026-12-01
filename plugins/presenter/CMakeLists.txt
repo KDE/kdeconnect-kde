@@ -7,6 +7,7 @@ target_link_libraries(kdeconnect_presenter
     Qt::DBus
     Qt::Quick
     KF6::I18n
+    KF6::WindowSystem
 )
 
 install(FILES "kdeconnect_presenter_config.qml" DESTINATION ${KDE_INSTALL_DATADIR}/kdeconnect)
