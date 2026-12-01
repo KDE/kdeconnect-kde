@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-24 01:03+0000\n"
-"PO-Revision-Date: 2026-11-10 08:57+0100\n"
+"PO-Revision-Date: 2026-11-26 18:20+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
 "Language: fr\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: main.cpp:32 main.cpp:34
 #, kde-format
@@ -96,22 +96,22 @@ msgstr "Inconnu"
 #: qml/ConnectivityInfo.qml:34
 #, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "Carte SIM %1"
 
 #: qml/ConnectivityInfo.qml:36
 #, kde-format
 msgid "%1: No signal"
-msgstr ""
+msgstr "%1 : aucun signal"
 
 #: qml/ConnectivityInfo.qml:37
 #, kde-format
 msgid "%1: %2"
-msgstr ""
+msgstr "%1 : %2"
 
 #: qml/ConnectivityInfo.qml:44
 #, kde-format
 msgid "No signal"
-msgstr ""
+msgstr "Aucun signal"
 
 #: qml/DevicePage.qml:54
 #, kde-format
