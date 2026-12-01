@@ -8,6 +8,10 @@
 
 #include <KLocalizedString>
 #include <KPluginFactory>
+#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+#include <KWaylandExtras>
+#include <KWindowSystem>
+#endif
 
 #include <QDBusConnection>
 #include <QDebug>
@@ -32,7 +36,14 @@ public:
 #ifdef Q_OS_MACOS
         // Qt::Tool windows hide by default when the app is not active
         setProperty("_q_macAlwaysShowToolWindow", true);
+#else
+#ifdef Q_OS_UNIX
+        if (KWindowSystem::isPlatformWayland()) {
+            KWaylandExtras::setXdgToplevelTag(this, QStringLiteral("presenter-view"));
+        }
 #endif
+#endif
+
         setFlags(Qt::WindowDoesNotAcceptFocus | Qt::WindowTransparentForInput | Qt::WindowStaysOnTopHint | Qt::FramelessWindowHint | Qt::Tool);
         setColor(QColor(Qt::transparent));
 
