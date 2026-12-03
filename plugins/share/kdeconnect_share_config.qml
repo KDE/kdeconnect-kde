@@ -39,7 +39,7 @@ Kirigami.ScrollablePage {
             pluginName: "kdeconnect_share"
 
             onConfigChanged: {
-                path.text = getString("incoming_path", StandardPaths.writableLocation(StandardPaths.DownloadsLocation).toString().replace("file://", ""))
+                path.text = getString("incoming_path", StandardPaths.writableLocation(StandardPaths.DownloadLocation).toString().replace("file://", ""))
             }
         }
 
