@@ -8,6 +8,7 @@
 
 #include <QCursor>
 #include <QDebug>
+#include <QTimer>
 
 #include <CoreGraphics/CGEvent.h>
 #include <Carbon/Carbon.h>
@@ -97,18 +98,23 @@ bool MacOSRemoteInput::handlePacket(const NetworkPacket& np)
             CGEventPost(kCGHIDEventTap, event);
             CGEventSetType(event, kCGEventLeftMouseUp);
             CGEventPost(kCGHIDEventTap, event);
-
-            /* Key to access an integer field that contains the mouse button click
-            state. A click state of 1 represents a single click. A click state of 2
-            represents a double-click. A click state of 3 represents a
-            triple-click. */
-            CGEventSetIntegerValueField(event, kCGMouseEventClickState, 2);
-
-            CGEventSetType(event, kCGEventLeftMouseDown);
-            CGEventPost(kCGHIDEventTap, event);
-            CGEventSetType(event, kCGEventLeftMouseUp);
-            CGEventPost(kCGHIDEventTap, event);
             CFRelease(event);
+
+            // Some toolkits (e.g. Qt) ignore double clicks whose presses have the same timestamp
+            QTimer::singleShot(20, this, [point]() {
+                CGEventRef event = CGEventCreateMouseEvent(NULL, kCGEventLeftMouseDown, CGPointMake(point.x(), point.y()), kCGMouseButtonLeft);
+
+                /* Key to access an integer field that contains the mouse button click
+                state. A click state of 1 represents a single click. A click state of 2
+                represents a double-click. A click state of 3 represents a
+                triple-click. */
+                CGEventSetIntegerValueField(event, kCGMouseEventClickState, 2);
+
+                CGEventPost(kCGHIDEventTap, event);
+                CGEventSetType(event, kCGEventLeftMouseUp);
+                CGEventPost(kCGHIDEventTap, event);
+                CFRelease(event);
+            });
             m_leftButtonPressed = false;
         } else if (isMiddleClick) {
             CGEventRef event = CGEventCreateMouseEvent(NULL, kCGEventOtherMouseDown, CGPointMake(point.x(), point.y()), kCGMouseButtonLeft);

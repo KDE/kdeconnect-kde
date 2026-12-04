@@ -121,7 +121,8 @@ bool X11RemoteInput::handlePacket(const NetworkPacket &np)
         } else if (isDoubleClick) {
             XTestFakeButtonEvent(display, mainMouseButton, True, 0);
             XTestFakeButtonEvent(display, mainMouseButton, False, 0);
-            XTestFakeButtonEvent(display, mainMouseButton, True, 0);
+            // Some toolkits (e.g. Qt) ignore double clicks whose presses have the same timestamp
+            XTestFakeButtonEvent(display, mainMouseButton, True, 20);
             XTestFakeButtonEvent(display, mainMouseButton, False, 0);
         } else if (isMiddleClick) {
             XTestFakeButtonEvent(display, MiddleMouseButton, True, 0);

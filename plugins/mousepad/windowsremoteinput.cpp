@@ -8,6 +8,7 @@
 
 #include <QCursor>
 #include <QDebug>
+#include <QTimer>
 
 #include <Windows.h>
 
@@ -85,10 +86,13 @@ bool WindowsRemoteInput::handlePacket(const NetworkPacket &np)
             ::SendInput(1, &input, sizeof(INPUT));
             input.mi.dwFlags = MOUSEEVENTF_LEFTUP;
             ::SendInput(1, &input, sizeof(INPUT));
-            input.mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
-            ::SendInput(1, &input, sizeof(INPUT));
-            input.mi.dwFlags = MOUSEEVENTF_LEFTUP;
-            ::SendInput(1, &input, sizeof(INPUT));
+            // Some toolkits (e.g. Qt) ignore double clicks whose presses have the same timestamp
+            QTimer::singleShot(20, this, [input]() mutable {
+                input.mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
+                ::SendInput(1, &input, sizeof(INPUT));
+                input.mi.dwFlags = MOUSEEVENTF_LEFTUP;
+                ::SendInput(1, &input, sizeof(INPUT));
+            });
         } else if (isMiddleClick) {
             input.mi.dwFlags = MOUSEEVENTF_MIDDLEDOWN;
             ::SendInput(1, &input, sizeof(INPUT));

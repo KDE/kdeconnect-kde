@@ -9,6 +9,7 @@
 
 #include <QDebug>
 #include <QSizeF>
+#include <QTimer>
 
 #include <KConfigGroup>
 #include <KLocalizedString>
@@ -525,8 +526,11 @@ bool WaylandRemoteInput::handlePacket(const NetworkPacket &np)
         } else if (isDoubleClick) {
             s_session->pointerButton(BTN_LEFT, true);
             s_session->pointerButton(BTN_LEFT, false);
-            s_session->pointerButton(BTN_LEFT, true);
-            s_session->pointerButton(BTN_LEFT, false);
+            // Some toolkits (e.g. Qt) ignore double clicks whose presses have the same timestamp
+            QTimer::singleShot(20, s_session(), [] {
+                s_session->pointerButton(BTN_LEFT, true);
+                s_session->pointerButton(BTN_LEFT, false);
+            });
         } else if (isMiddleClick) {
             s_session->pointerButton(BTN_MIDDLE, true);
             s_session->pointerButton(BTN_MIDDLE, false);
