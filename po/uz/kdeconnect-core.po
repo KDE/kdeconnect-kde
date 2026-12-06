@@ -1,0 +1,157 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kdeconnect-core\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-22 13:35+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: backends/lan/compositeuploadjob.cpp:83
+#, kde-format
+msgid "Couldn't find an available port"
+msgstr "Mavjud port topilmadi"
+
+#: backends/lan/compositeuploadjob.cpp:112
+#, kde-format
+msgid "Failed to send packet to %1"
+msgstr "%1 ga paket yuborib bölmadi"
+
+#: backends/lan/compositeuploadjob.cpp:304
+#, kde-format
+msgid "Timeout waiting for receiver to connect"
+msgstr "Qabul qiluvçining ulanişini kutiş vaqti tugadi"
+
+#: backends/lan/compositeuploadjob.cpp:357
+#, kde-format
+msgid "Sending to %1"
+msgstr "%1 ga yuborilmoqda"
+
+#: backends/lan/compositeuploadjob.cpp:357
+#, kde-format
+msgid "File"
+msgstr "Fayl"
+
+#: backends/lan/uploadjob.cpp:102
+#, kde-format
+msgid "Could not open source file: %1"
+msgstr "Manba faylini oçib bölmadi: %1"
+
+#: backends/pairinghandler.cpp:57
+#, kde-format
+msgid "Device clocks are out of sync"
+msgstr "Qurilma soatlari sinxron emas"
+
+#: backends/pairinghandler.cpp:76
+#, kde-format
+msgid "Canceled by other peer"
+msgstr "Boşqa tomon tomonidan bekor qilindi"
+
+#: backends/pairinghandler.cpp:100 backends/pairinghandler.cpp:119
+#, kde-format
+msgid "%1: Device not reachable"
+msgstr "%1: Qurilma bilan boğlanib bölmaydi"
+
+#: backends/pairinghandler.cpp:142
+#, kde-format
+msgid "Device not reachable"
+msgstr "Qurilma bilan boğlanib bölmaydi"
+
+#: backends/pairinghandler.cpp:158
+#, kde-format
+msgid "Cancelled by user"
+msgstr "Foydalanuvçi tomonidan bekor qilindi"
+
+#: backends/pairinghandler.cpp:178
+#, kde-format
+msgid "Timed out"
+msgstr "Vaqt tugadi"
+
+#: backends/pairinghandler.cpp:191
+#, kde-format
+msgid "Pairing is not in progress"
+msgstr "Juftlaş jarayoni ketmayapti"
+
+#: compositefiletransferjob.cpp:47
+#, kde-format
+msgctxt "@title job"
+msgid "Receiving file"
+msgid_plural "Receiving files"
+msgstr[0] "Fayl qabul qilinmoqda"
+msgstr[1] "Fayllar qabul qilinmoqda"
+
+#: compositefiletransferjob.cpp:48
+#, kde-format
+msgctxt "The source of a file operation"
+msgid "Source"
+msgstr "Manba"
+
+#: compositefiletransferjob.cpp:49
+#, kde-format
+msgctxt "The destination of a file operation"
+msgid "Destination"
+msgstr "Manzil"
+
+#: device.cpp:505
+#, kde-format
+msgid "SHA256 fingerprint of your device certificate is: %1\n"
+msgstr "Qurilmangiz sertifikatining SHA256 barmoq izi: %1\n"
+
+#: device.cpp:511
+#, kde-format
+msgid "SHA256 fingerprint of remote device certificate is: %1\n"
+msgstr "Masofaviy qurilma sertifikatining SHA256 barmoq izi: %1\n"
+
+#: device.cpp:513
+#, kde-format
+msgid "Protocol version: %1\n"
+msgstr "Protokol versiyasi: %1\n"
+
+#: filetransferjob.cpp:55
+#, kde-format
+msgid "Filename already present"
+msgstr "Fayl nomi allaqaçon mavjud"
+
+#: filetransferjob.cpp:71
+#, kde-format
+msgid "Could not create destination file: %1"
+msgstr "Möljaldagi faylni yaratib bölmadi: %1"
+
+#: filetransferjob.cpp:146
+#, kde-format
+msgid "Received incomplete file from: %1"
+msgstr "%1 dan çala fayl qabul qilindi"
+
+#: kdeconnectconfig.cpp:433 kdeconnectconfig.cpp:467
+#, kde-format
+msgid "KDE Connect failed to start"
+msgstr "KDE Connect işga tuşmadi"
+
+#: kdeconnectconfig.cpp:433
+#, kde-format
+msgid "Could not generate the private key."
+msgstr "Maxfiy kalitni yaratib bölmadi."
+
+#: kdeconnectconfig.cpp:452
+#, kde-format
+msgid "Could not store private key file: %1"
+msgstr "Maxfiy kalit faylini saqlab bölmadi: %1"
+
+#: kdeconnectconfig.cpp:467
+#, kde-format
+msgid "Could not generate the device certificate."
+msgstr "Qurilma sertifikatini yaratib bölmadi."
+
+#: kdeconnectconfig.cpp:483
+#, kde-format
+msgid "Could not store certificate file: %1"
+msgstr "Sertifikat faylini saqlab bölmadi: %1"

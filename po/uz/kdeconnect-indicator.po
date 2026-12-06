@@ -1,0 +1,168 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+# SPDX-FileCopyrightText: 2026 Mirzobek İdiyev <idiyevmh@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kdeconnect-indicator\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"PO-Revision-Date: 2026-11-21 20:08+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Mirzobek Idiyev"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "idiyevmh@gmail.com"
+
+#: deviceindicator.cpp:56
+#, kde-format
+msgid "Browse device"
+msgstr "Qurilmani körib çiqiş"
+
+#: deviceindicator.cpp:70
+#, kde-format
+msgid "Send clipboard"
+msgstr "Vaqtinçalik xotirani yuboriş"
+
+#: deviceindicator.cpp:84
+#, kde-format
+msgctxt "@action:inmenu play bell sound"
+msgid "Ring device"
+msgstr "Qurilmani jiringlatiş"
+
+#: deviceindicator.cpp:98
+#, kde-format
+msgid "Send files"
+msgstr "Fayllarni yuboriş"
+
+#: deviceindicator.cpp:124
+#, kde-format
+msgid "SMS Messages…"
+msgstr "SMS xabarlar…"
+
+#: deviceindicator.cpp:137
+#, kde-format
+msgid "Run command"
+msgstr "Buyruqni işga tuşiriş"
+
+#: deviceindicator.cpp:139
+#, kde-format
+msgid "Add commands"
+msgstr "Buyruqlar qöşiş"
+
+#: main.cpp:73
+#, kde-format
+msgid "KDE Connect"
+msgstr "KDE Connect"
+
+#: main.cpp:74
+#, kde-format
+msgid ""
+"Cannot connect to DBus\n"
+"KDE Connect will quit"
+msgstr ""
+"DBus ga ulanib bölmadi\n"
+"KDE Connect yopiladi"
+
+#: main.cpp:85
+#, kde-format
+msgid "KDE Connect Indicator"
+msgstr "KDE Connect indikatori"
+
+#: main.cpp:87
+#, kde-format
+msgid "KDE Connect Indicator tool"
+msgstr "KDE Connect indikatori vositasi"
+
+#: main.cpp:89
+#, kde-format
+msgid "© 2016–2025 KDE Connect Team"
+msgstr "© 2016–2025 KDE Connect jamoasi"
+
+#: main.cpp:90
+#, kde-format
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: main.cpp:91
+#, kde-format
+msgid "Albert Vaca Cintora"
+msgstr "Albert Vaca Cintora"
+
+#: main.cpp:142
+#, kde-format
+msgid "Open app"
+msgstr "Ilovani oçiş"
+
+#: main.cpp:159
+#, kde-format
+msgid "Pairing requests"
+msgstr "Juftlaş sörovlari"
+
+#: main.cpp:165
+#, kde-format
+msgctxt "Accept a pairing request"
+msgid "Pair"
+msgstr "Juftlaş"
+
+#: main.cpp:166
+#, kde-format
+msgid "Reject"
+msgstr "Rad etiş"
+
+#: main.cpp:171 main.cpp:183
+#, kde-format
+msgid "Quit"
+msgstr "Çiqiş"
+
+#: main.cpp:197 main.cpp:219
+#, kde-format
+msgid "%1 device connected"
+msgid_plural "%1 devices connected"
+msgstr[0] "%1 ta qurilma ulandi"
+msgstr[1] "%1 ta qurilma ulandi"
+
+#: systray_actions/battery_action.cpp:35
+#, kde-format
+msgid "No Battery"
+msgstr "Batareya yöq"
+
+#: systray_actions/battery_action.cpp:37
+#, kde-format
+msgid "Battery: %1% (Charging)"
+msgstr "Batareya: %1% (Quvvatlanmoqda)"
+
+#: systray_actions/battery_action.cpp:39
+#, kde-format
+msgid "Battery: %1%"
+msgstr "Batareya: %1%"
+
+#: systray_actions/connectivity_action.cpp:30
+#, kde-format
+msgctxt ""
+"The fallback text to display in case the remote device does not have a "
+"cellular connection"
+msgid "No Cellular Connectivity"
+msgstr "Uyali aloqa yöq"
+
+#: systray_actions/connectivity_action.cpp:33
+#, kde-format
+msgctxt ""
+"Display the cellular connection type and an approximate percentage of signal "
+"strength"
+msgid "%1  | ~%2%"
+msgstr "%1  | ~%2%"

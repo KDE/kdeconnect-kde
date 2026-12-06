@@ -1,0 +1,362 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+# SPDX-FileCopyrightText: 2026 Mirzobek İdiyev <idiyevmh@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kdeconnect-cli\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-09 00:55+0000\n"
+"PO-Revision-Date: 2026-11-21 20:08+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Mirzobek Idiyev"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "idiyevmh@gmail.com"
+
+#: kdeconnect-cli.cpp:37
+#, kde-format
+msgid ""
+"No device specified: Use -d <Device ID> or -n <Device Name> to specify a "
+"device. \n"
+"Device ID's and names may be found using \"kdeconnect-cli -l\" \n"
+"View complete help with --help option"
+msgstr ""
+"Qurilma körsatilmagan: Qurilmani körsatiş uçun -d <Qurilma ID> yoki -n "
+"<Qurilma nomi> dan foydalaning. \n"
+"Qurilma ID lari va nomlarini \"kdeconnect-cli -l\" orqali topiş mumkin \n"
+"Töliq yordamni --help parametri bilan köring"
+
+#: kdeconnect-cli.cpp:57
+#, kde-format
+msgid "KDE Connect CLI tool"
+msgstr "KDE Connect CLI vositasi"
+
+#: kdeconnect-cli.cpp:59
+#, kde-format
+msgid "© 2015–2025, KDE Connect Team"
+msgstr "© 2015–2025, KDE Connect jamoasi"
+
+#: kdeconnect-cli.cpp:60
+#, kde-format
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: kdeconnect-cli.cpp:61
+#, kde-format
+msgid "Albert Vaca Cintora"
+msgstr "Albert Vaca Cintora"
+
+#: kdeconnect-cli.cpp:67
+#, kde-format
+msgid "List all devices"
+msgstr "Barça qurilmalar röyxatini körsatiş"
+
+#: kdeconnect-cli.cpp:69
+#, kde-format
+msgid "List available (paired and reachable) devices"
+msgstr "Mavjud (juftlangan va aloqa mavjud) qurilmalar röyxatini körsatiş"
+
+#: kdeconnect-cli.cpp:70
+#, kde-format
+msgid "List all backends and status"
+msgstr "Barça bekendlar va ularning holati röyxatini körsatiş"
+
+#: kdeconnect-cli.cpp:71
+#, kde-format
+msgid "Enable the specified backend"
+msgstr "Körsatilgan bekendni yoqiş"
+
+#: kdeconnect-cli.cpp:71 kdeconnect-cli.cpp:72
+#, kde-format
+msgid "backend"
+msgstr "bekend"
+
+#: kdeconnect-cli.cpp:72
+#, kde-format
+msgid "Disable the specified backend"
+msgstr "Körsatilgan bekendni öçiriş"
+
+#: kdeconnect-cli.cpp:74
+#, kde-format
+msgid ""
+"Make --list-devices or --list-available print only the devices id, to ease "
+"scripting"
+msgstr ""
+"Skript yozişni osonlaştiriş uçun --list-devices yoki --list-available faqat "
+"qurilmalar ID-sini çiqaradigan qiliş"
+
+#: kdeconnect-cli.cpp:76
+#, kde-format
+msgid ""
+"Make --list-devices or --list-available print only the devices name, to ease "
+"scripting"
+msgstr ""
+"Skript yozişni osonlaştiriş uçun --list-devices yoki --list-available faqat "
+"qurilmalar nomini çiqaradigan qiliş"
+
+#: kdeconnect-cli.cpp:78
+#, kde-format
+msgid ""
+"Make --list-devices or --list-available print only the devices id and name, "
+"to ease scripting"
+msgstr ""
+"Skript yozişni osonlaştiriş uçun --list-devices yoki --list-available faqat "
+"qurilmalar ID-si va nomini çiqaradigan qiliş"
+
+#: kdeconnect-cli.cpp:79
+#, kde-format
+msgid "Search for devices in the network and re-establish connections"
+msgstr "Tarmoqda qurilmalarni qidiriş va ulanişlarni qayta tiklaş"
+
+#: kdeconnect-cli.cpp:80
+#, kde-format
+msgid "Request pairing with device"
+msgstr "Qurilma bilan juftlaşni söraş"
+
+#: kdeconnect-cli.cpp:81
+#, kde-format
+msgid "Find device by ringing it"
+msgstr "Qurilmaga qönğiroq qiliş orqali uni topiş"
+
+#: kdeconnect-cli.cpp:82
+#, kde-format
+msgid "Unpair from device"
+msgstr "Qurilmadan juftlikni uziş"
+
+#: kdeconnect-cli.cpp:83
+#, kde-format
+msgid "Send ping to device"
+msgstr "Qurilmaga ping yuboriş"
+
+#: kdeconnect-cli.cpp:84
+#, kde-format
+msgid "Same as ping but you can set the message to display"
+msgstr "Ping bilan bir xil, lekin körsatiladigan xabarni belgilaşingiz mumkin"
+
+#: kdeconnect-cli.cpp:84 kdeconnect-cli.cpp:91
+#, kde-format
+msgid "message"
+msgstr "xabar"
+
+#: kdeconnect-cli.cpp:85
+#, kde-format
+msgid "Send clipboard to device"
+msgstr "Vaqtinçalik xotirani qurilmaga yuboriş"
+
+#: kdeconnect-cli.cpp:86
+#, kde-format
+msgid "Share file/URL to device"
+msgstr "Fayl/URL manzilini qurilmaga ulaşiş"
+
+#: kdeconnect-cli.cpp:87
+#, kde-format
+msgid "Share text to device"
+msgstr "Matnni qurilmaga ulaşiş"
+
+#: kdeconnect-cli.cpp:88
+#, kde-format
+msgid "Display notifications on device"
+msgstr "Qurilmada bildirişnomalarni körsatiş"
+
+#: kdeconnect-cli.cpp:89
+#, kde-format
+msgid "Lock the specified device"
+msgstr "Körsatilgan qurilmani qulflaş"
+
+#: kdeconnect-cli.cpp:90
+#, kde-format
+msgid "Unlock the specified device"
+msgstr "Körsatilgan qurilmani qulfdan çiqariş"
+
+#: kdeconnect-cli.cpp:91
+#, kde-format
+msgid "Sends an SMS. Requires destination"
+msgstr "SMS yuboradi. Qabul qiluvçi manzili talab qilinadi"
+
+#: kdeconnect-cli.cpp:92
+#, kde-format
+msgid "Phone number to send the message"
+msgstr "Xabar yuboriladigan telefon raqami"
+
+#: kdeconnect-cli.cpp:92
+#, kde-format
+msgid "phone number"
+msgstr "telefon raqami"
+
+#: kdeconnect-cli.cpp:94
+#, kde-format
+msgid ""
+"File URLs to send attachments with the message (can be passed multiple times)"
+msgstr ""
+"Xabar bilan biriktirma yuboriş uçun fayl URL manzillari (bir neça marta "
+"uzatilişi mumkin)"
+
+#: kdeconnect-cli.cpp:95
+#, kde-format
+msgid "file URLs"
+msgstr "fayl URL manzillari"
+
+#: kdeconnect-cli.cpp:96
+#, kde-format
+msgid "Device ID"
+msgstr "Qurilma ID"
+
+#: kdeconnect-cli.cpp:97
+#, kde-format
+msgid "Device Name"
+msgstr "Qurilma nomi"
+
+#: kdeconnect-cli.cpp:98
+#, kde-format
+msgid "Get encryption info about device"
+msgstr "Qurilma haqida şifrlaş maʼlumotlarini oliş"
+
+#: kdeconnect-cli.cpp:99
+#, kde-format
+msgid "List remote commands and their ids"
+msgstr "Masofaviy buyruqlar va ularning ID-lari röyxatini körsatiş"
+
+#: kdeconnect-cli.cpp:100
+#, kde-format
+msgid "Execute remote command by id"
+msgstr "Masofaviy buyruqni ID böyiça bajariş"
+
+#: kdeconnect-cli.cpp:101
+#, kde-format
+msgid "Send keys to device"
+msgstr "Tugmalarni qurilmaga yuboriş"
+
+#: kdeconnect-cli.cpp:102
+#, kde-format
+msgid "Display this device's id and exit"
+msgstr "Uşbu qurilmaning ID-sini körsatiş va çiqiş"
+
+#: kdeconnect-cli.cpp:104
+#, kde-format
+msgid "Browse the filesystem of a said device"
+msgstr "Mazkur qurilmaning fayl tizimini körib çiqiş"
+
+#: kdeconnect-cli.cpp:106
+#, kde-format
+msgid "Mount filesystem of a said device"
+msgstr "Mazkur qurilmaning fayl tizimini ulaş (mount)"
+
+#: kdeconnect-cli.cpp:107
+#, kde-format
+msgid "Print mount point for the filesystem of a said device"
+msgstr "Mazkur qurilmaning fayl tizimi uçun ulaniş nuqtasini çiqariş"
+
+#: kdeconnect-cli.cpp:155
+#, kde-format
+msgid "(paired and reachable)"
+msgstr "(juftlangan va aloqa mavjud)"
+
+#: kdeconnect-cli.cpp:157
+#, kde-format
+msgid "(reachable)"
+msgstr "(aloqa mavjud)"
+
+#: kdeconnect-cli.cpp:159 kdeconnect-cli.cpp:185
+#, kde-format
+msgid "(paired)"
+msgstr "(juftlangan)"
+
+#: kdeconnect-cli.cpp:162
+#, kde-format
+msgctxt "How a device is connected, eg: via <ip address>"
+msgid "via %1"
+msgstr "%1 orqali"
+
+#: kdeconnect-cli.cpp:168
+#, kde-format
+msgid "1 device found"
+msgid_plural "%1 devices found"
+msgstr[0] "1 ta qurilma topildi"
+msgstr[1] "%1 ta qurilma topildi"
+
+#: kdeconnect-cli.cpp:170
+#, kde-format
+msgid "No devices found"
+msgstr "Qurilmalar topilmadi"
+
+#: kdeconnect-cli.cpp:187
+#, kde-format
+msgid "(unpaired)"
+msgstr "(juftlanmagan)"
+
+#: kdeconnect-cli.cpp:247
+#, kde-format
+msgctxt "A file or URL was shared"
+msgid "Shared %1"
+msgstr "%1 ulaşildi"
+
+#: kdeconnect-cli.cpp:260
+#, kde-format
+msgid "Shared text: %1"
+msgstr "Ulaşilgan matn: %1"
+
+#: kdeconnect-cli.cpp:271
+#, kde-format
+msgctxt "device has requested to lock peer device"
+msgid "Requested to lock %1."
+msgstr "%1 qulflanişi söraldi."
+
+#: kdeconnect-cli.cpp:273
+#, kde-format
+msgctxt "device has requested to unlock peer device"
+msgid "Requested to unlock %1."
+msgstr "%1 qulfdan çiqarilişi söraldi."
+
+#: kdeconnect-cli.cpp:284
+#, kde-format
+msgid "waiting for device…"
+msgstr "qurilma kutilmoqda…"
+
+#: kdeconnect-cli.cpp:297
+#, kde-format
+msgid "Device not found"
+msgstr "Qurilma topilmadi"
+
+#: kdeconnect-cli.cpp:299
+#, kde-format
+msgid "Already paired"
+msgstr "Allaqaçon juftlangan"
+
+#: kdeconnect-cli.cpp:301
+#, kde-format
+msgid "Pair requested"
+msgstr "Juftlaş söraldi"
+
+#: kdeconnect-cli.cpp:311
+#, kde-format
+msgid "Already not paired"
+msgstr "Allaqaçon juftlanmagan"
+
+#: kdeconnect-cli.cpp:313
+#, kde-format
+msgid "Successfully unpaired"
+msgstr "Juftlik muvaffaqiyatli uzildi"
+
+#: kdeconnect-cli.cpp:371
+#, kde-format
+msgid ""
+"error: should specify the SMS's recipient by passing --destination <phone "
+"number>"
+msgstr ""
+"xato: SMS qabul qiluvçisini --destination <phone number> orqali körsatiş "
+"kerak"

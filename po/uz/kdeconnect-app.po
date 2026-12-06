@@ -1,0 +1,518 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+# SPDX-FileCopyrightText: 2026 Mirzobek İdiyev <idiyevmh@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kdeconnect-app\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-24 01:03+0000\n"
+"PO-Revision-Date: 2026-11-21 20:08+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#: main.cpp:32 main.cpp:34
+#, kde-format
+msgid "KDE Connect"
+msgstr "KDE Connect"
+
+#: main.cpp:36
+#, kde-format
+msgid "© 2015–2025 KDE Connect Team"
+msgstr "© 2015–2025 KDE Connect jamoasi"
+
+#: main.cpp:37
+#, kde-format
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: main.cpp:38
+#, kde-format
+msgid "Albert Vaca Cintora"
+msgstr "Albert Vaca Cintora"
+
+#: main.cpp:39
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Mirzobek Idiyev"
+
+#: main.cpp:39
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "idiyevmh@gmail.com"
+
+#: main.cpp:70
+#, kde-format
+msgctxt "@info:shell"
+msgid "Device id to open the app in"
+msgstr "Ilovani oçiş uçun qurilma ID-si"
+
+#: main.cpp:73
+#, kde-format
+msgctxt "@info:shell"
+msgid "Configuration module to show, requires --device to be set."
+msgstr ""
+"Körsatiladigan sozlaş moduli, --device örnatilgan bölişi talab qilinadi."
+
+#: main.cpp:77
+#, kde-format
+msgctxt "command line description"
+msgid "Replace an existing instance"
+msgstr "Mavjud nusxani almaştiriş"
+
+#: main.cpp:80
+#, kde-format
+msgid "URL to share"
+msgstr "Ulaşiş uçun URL"
+
+#: qml/BatteryInfo.qml:26
+#, kde-format
+msgid "Battery: No info"
+msgstr "Batareya: Maʼlumot yöq"
+
+#: qml/BatteryInfo.qml:28
+#, kde-format
+msgid "Battery: %1% (Charging)"
+msgstr "Batareya: %1% (Quvvatlanmoqda)"
+
+#: qml/BatteryInfo.qml:30
+#, kde-format
+msgid "Battery: %1%"
+msgstr "Batareya: %1%"
+
+#: qml/ConnectivityInfo.qml:20
+#, kde-format
+msgid "Unknown"
+msgstr "Nomaʼlum"
+
+#: qml/ConnectivityInfo.qml:34
+#, kde-format
+msgid "SIM %1"
+msgstr "SIM %1"
+
+#: qml/ConnectivityInfo.qml:36
+#, kde-format
+msgid "%1: No signal"
+msgstr "%1: Signal yöq"
+
+#: qml/ConnectivityInfo.qml:37
+#, kde-format
+msgid "%1: %2"
+msgstr "%1: %2"
+
+#: qml/ConnectivityInfo.qml:44
+#, kde-format
+msgid "No signal"
+msgstr "Signal yöq"
+
+#: qml/DevicePage.qml:54
+#, kde-format
+msgid "Unpair"
+msgstr "Juftlikni bekor qiliş"
+
+#: qml/DevicePage.qml:59
+#, kde-format
+msgid "Send Ping"
+msgstr "Ping yuboriş"
+
+#: qml/DevicePage.qml:67 qml/PluginSettings.qml:21
+#, kde-format
+msgid "Plugin Settings"
+msgstr "Plagin sozlamalari"
+
+#: qml/DevicePage.qml:83
+#, kde-format
+msgctxt "@title:group device page section header"
+msgid "Actions"
+msgstr "Amallar"
+
+#: qml/DevicePage.qml:85
+#, kde-format
+msgctxt "@title:group device page section header"
+msgid "Controls"
+msgstr "Boşqaruv elementlari"
+
+#: qml/DevicePage.qml:87
+#, kde-format
+msgctxt "@title:group device page section header"
+msgid "Information"
+msgstr "Maʼlumot"
+
+#: qml/DevicePage.qml:184
+#, kde-format
+msgid "Multimedia control"
+msgstr "Multimedia boşqaruvi"
+
+#: qml/DevicePage.qml:192
+#, kde-format
+msgid "Notifications"
+msgstr "Xabarnomalar"
+
+#: qml/DevicePage.qml:200
+#, kde-format
+msgid "Remote input"
+msgstr "Masofaviy kiritiş"
+
+#: qml/DevicePage.qml:208 qml/runcommand.qml:16
+#, kde-format
+msgid "Run command"
+msgstr "Buyruqni işga tuşiriş"
+
+#: qml/DevicePage.qml:216 qml/presentationRemote.qml:15
+#, kde-format
+msgid "Presentation Remote"
+msgstr "Taqdimot pulti"
+
+#: qml/DevicePage.qml:225 qml/volume.qml:16
+#, kde-format
+msgid "Volume control"
+msgstr "Ovoz balandligini boşqariş"
+
+#: qml/DevicePage.qml:235
+#, kde-format
+msgid "SMS Messages"
+msgstr "SMS xabarlar"
+
+#: qml/DevicePage.qml:243 qml/mousepad.qml:44
+#, kde-format
+msgid "Lock"
+msgstr "Qulflaş"
+
+#: qml/DevicePage.qml:243
+#, kde-format
+msgid "Unlock"
+msgstr "Qulfdan çiqariş"
+
+#: qml/DevicePage.qml:251
+#, kde-format
+msgid "Find Device"
+msgstr "Qurilmani topiş"
+
+#: qml/DevicePage.qml:259
+#, kde-format
+msgid "Send Clipboard"
+msgstr "Vaqtinçalik xotirani yuboriş"
+
+#: qml/DevicePage.qml:267
+#, kde-format
+msgid "Share File"
+msgstr "Faylni ulaşiş"
+
+#: qml/DevicePage.qml:275
+#, kde-format
+msgid "Browse this device"
+msgstr "Uşbu qurilmani körib çiqiş"
+
+#: qml/DevicePage.qml:283
+#, kde-format
+msgid "Stop virtual monitor session"
+msgstr "Virtual monitor seansini töxtatiş"
+
+#: qml/DevicePage.qml:283
+#, kde-format
+msgid "Use device as an external monitor"
+msgstr "Qurilmadan taşqi monitor sifatida foydalaniş"
+
+#: qml/DevicePage.qml:314
+#, kde-format
+msgid "Address: %1"
+msgstr "Manzil: %1"
+
+#: qml/DevicePage.qml:334
+#, kde-format
+msgid "This device is not paired."
+msgstr "Uşbu qurilma juftlanmagan."
+
+#: qml/DevicePage.qml:338
+#, kde-format
+msgctxt "Request pairing with a given device"
+msgid "Pair"
+msgstr "Juftlaş"
+
+#: qml/DevicePage.qml:345 qml/DevicePage.qml:354
+#, kde-format
+msgid ""
+"Pair requested\n"
+"Key: "
+msgstr ""
+"Juftlaş söraldi\n"
+"Kalit: "
+
+#: qml/DevicePage.qml:360
+#, kde-format
+msgid "Accept"
+msgstr "Qabul qiliş"
+
+#: qml/DevicePage.qml:366
+#, kde-format
+msgid "Reject"
+msgstr "Rad etiş"
+
+#: qml/DevicePage.qml:375
+#, kde-format
+msgid "This device is not reachable"
+msgstr "Uşbu qurilma bilan boğlanib bölmaydi"
+
+#: qml/DevicePage.qml:383
+#, kde-format
+msgid "Please choose a file"
+msgstr "Iltimos, faylni tanlang"
+
+#: qml/Main.qml:93
+#, kde-format
+msgctxt "@action:button"
+msgid "Open device list"
+msgstr "Qurilmalar röyxatini oçiş"
+
+#: qml/Main.qml:94
+#, kde-format
+msgctxt "@action:button"
+msgid "Close device list"
+msgstr "Qurilmalar röyxatini yopiş"
+
+#: qml/Main.qml:113
+#, kde-format
+msgid "Devices"
+msgstr "Qurilmalar"
+
+#: qml/Main.qml:121
+#, kde-format
+msgctxt "@action:button"
+msgid "Refresh"
+msgstr "Yangilaş"
+
+#: qml/Main.qml:124
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Refresh Devices"
+msgstr "Qurilmalarni yangilaş"
+
+#: qml/Main.qml:160
+#, kde-format
+msgid "Remembered"
+msgstr "Eslab qolingan"
+
+#: qml/Main.qml:162
+#, kde-format
+msgid "Available"
+msgstr "Mavjud"
+
+#: qml/Main.qml:164
+#, kde-format
+msgid "Connected"
+msgstr "Ulangan"
+
+#: qml/Main.qml:169
+#, kde-format
+msgid "No devices found"
+msgstr "Qurilmalar topilmadi"
+
+#: qml/Main.qml:248
+#, kde-format
+msgctxt "@action:button"
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: qml/Main.qml:263
+#, kde-format
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: qml/mousepad.qml:16
+#, kde-format
+msgid "Remote Control"
+msgstr "Masofaviy boşqaruv"
+
+#: qml/mousepad.qml:61
+#, kde-format
+msgid "Press %1 or the left and right mouse buttons at the same time to unlock"
+msgstr ""
+"Qulfdan çiqariş uçun %1 yoki siçqonçaning çap va öng tugmalarini bir vaqtda "
+"bosing"
+
+#: qml/mousepad.qml:213
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Left Click"
+msgstr "Çap çertiş"
+
+#: qml/mousepad.qml:222
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Middle Click"
+msgstr "Örta tugmani bosiş"
+
+#: qml/mousepad.qml:231
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Right Click"
+msgstr "Öng çertiş"
+
+#: qml/mpris.qml:20
+#, kde-format
+msgid "Multimedia Controls"
+msgstr "Multimedia boşqaruvi"
+
+#: qml/mpris.qml:66
+#, kde-format
+msgid "No players available"
+msgstr "Pleyerlar mavjud emas"
+
+#: qml/mpris.qml:126
+#, kde-format
+msgid "%1 - %2"
+msgstr "%1 - %2"
+
+#: qml/NotificationPanel.qml:21
+#, kde-format
+msgctxt "@title:window"
+msgid "Notifications"
+msgstr "Xabarnomalar"
+
+#: qml/NotificationPanel.qml:33
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "No notifications"
+msgstr "Bildirişnomalar yöq"
+
+#: qml/NotificationPanel.qml:173
+#, kde-format
+msgid "Reply"
+msgstr "Javob beriş"
+
+#: qml/NotificationPanel.qml:188
+#, kde-format
+msgid "Dismiss"
+msgstr "Yopiş"
+
+#: qml/NotificationPanel.qml:215
+#, kde-format
+msgid "Cancel"
+msgstr "Bekor qiliş"
+
+#: qml/NotificationPanel.qml:233
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Reply to %1…"
+msgstr "%1 ga javob beriş…"
+
+#: qml/NotificationPanel.qml:252
+#, kde-format
+msgid "Send"
+msgstr "Yuboriş"
+
+#: qml/presentationRemote.qml:22
+#, kde-format
+msgid "Enable Full-Screen"
+msgstr "Töliq ekranni yoqiş"
+
+#: qml/presentationRemote.qml:39
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Previous Slide"
+msgstr "&Oldingi slayd"
+
+#: qml/presentationRemote.qml:47
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Next Slide"
+msgstr "&Keyingi slayd"
+
+#: qml/runcommand.qml:23
+#, kde-format
+msgid "Edit commands"
+msgstr "Buyruqlarni tahrirlaş"
+
+#: qml/runcommand.qml:26
+#, kde-format
+msgid "You can edit commands on the connected device"
+msgstr "Ulangan qurilmada buyruqlarni tahrirlaşingiz mumkin"
+
+#: qml/runcommand.qml:51
+#, kde-format
+msgid "No commands defined"
+msgstr "Buyruqlar belgilanmagan"
+
+#: qml/Settings.qml:15
+#, kde-format
+msgctxt "@title:window"
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: qml/Settings.qml:27
+#, kde-format
+msgid "Device name"
+msgstr "Qurilma nomi"
+
+#: qml/Settings.qml:39
+#, kde-format
+msgctxt "@title:group"
+msgid "Backends"
+msgstr "Bekendlar"
+
+#: qml/Settings.qml:72
+#, kde-format
+msgid "About KDE Connect"
+msgstr "KDE Connect haqida"
+
+#: qml/Settings.qml:80
+#, kde-format
+msgid "About KDE"
+msgstr "KDE haqida"
+
+#: qml/Settings.qml:91
+#, kde-format
+msgid "Close"
+msgstr "Yopiş"
+
+#: qml/WelcomePage.qml:27
+#, kde-format
+msgctxt "@title"
+msgid "No Device Selected"
+msgstr "Qurilma tanlanmagan"
+
+#: qml/WelcomePage.qml:35
+#, kde-format
+msgctxt "@info"
+msgid "Make sure to install KDE Connect on your other devices."
+msgstr ""
+"Boşqa qurilmalaringizga ham KDE Connect-ni örnatganingizga işonç hosil "
+"qiling."
+
+#: qml/WelcomePage.qml:44
+#, kde-format
+msgctxt "@title:context"
+msgid "KDE Connect Android App"
+msgstr "KDE Connect Android ilovasi"
+
+#: qml/WelcomePage.qml:51
+#, kde-format
+msgctxt "Android Application Store"
+msgid "F-Droid"
+msgstr "F-Droid"
+
+#: qml/WelcomePage.qml:58
+#, kde-format
+msgctxt "Android Application Store"
+msgid "Play Store"
+msgstr "Play Store"
+
+#: qml/WelcomePage.qml:64
+#, kde-format
+msgctxt "@title:context"
+msgid "KDE Connect iOS App"
+msgstr "KDE Connect iOS ilovasi"
+
+#: qml/WelcomePage.qml:69
+#, kde-format
+msgid "App Store"
+msgstr "App Store"
