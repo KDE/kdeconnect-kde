@@ -55,6 +55,7 @@
                 "Name[ta]": "அலேயிக்சு போல்",
                 "Name[tr]": "Aleix Pol",
                 "Name[uk]": "Aleix Pol",
+                "Name[uz]": "Aleix Pol",
                 "Name[zh_CN]": "Aleix Pol",
                 "Name[zh_TW]": "Aleix Pol"
             }
@@ -93,6 +94,7 @@
         "Description[ta]": "வில்லைக்காட்சித்திரையிலுள்ளவற்றை சுட்டிக்காட்ட திறன்பேசியைப் பயன்படுத்த விடும்",
         "Description[tr]": "Sunum işaretçisi olarak taşınabilir aygıtınızı kullanın",
         "Description[uk]": "Використання мобільного пристрою як пульту керування презентацією",
+        "Description[uz]": "Mobil qurilmangizdan taqdimot körsatkiçi sifatida foydalaning",
         "Description[zh_CN]": "使用您的手机设备作为演示指针",
         "Description[zh_TW]": "把行動裝置當作投影片指標來使用",
         "EnabledByDefault": true,
@@ -147,6 +149,7 @@
         "Name[sv]": "Presentatör",
         "Name[tr]": "Sunucu",
         "Name[uk]": "Презентатор",
+        "Name[uz]": "Taqdimot pulti",
         "Name[zh_CN]": "演讲者",
         "Name[zh_TW]": "簡報工具"
     },

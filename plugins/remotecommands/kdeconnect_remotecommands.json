@@ -55,6 +55,7 @@
                 "Name[ta]": "அலேயிக்சு போல்",
                 "Name[tr]": "Aleix Pol",
                 "Name[uk]": "Aleix Pol",
+                "Name[uz]": "Aleix Pol",
                 "Name[zh_CN]": "Aleix Pol",
                 "Name[zh_TW]": "Aleix Pol"
             }
@@ -108,6 +109,7 @@
         "Description[ta]": "தொலை சாதனத்தில் முன்னமைத்த கட்டளைகளைத் தூண்ட விடும்",
         "Description[tr]": "Uzak aygıta önceden tanımlanmış komutları tetikleyin",
         "Description[uk]": "Запуск команд, попередньо визначених на віддаленому пристрої",
+        "Description[uz]": "Masofaviy qurilmada oldindan belgilangan buyruqlarni işga tuşiriş",
         "Description[zh_CN]": "出发远程设备的预设命令",
         "Description[zh_TW]": "執行預先設定在遠端裝置上的命令",
         "EnabledByDefault": true,
@@ -136,6 +138,7 @@
         "Name[sr]": "Шаљи наредбе за извршавање",
         "Name[tr]": "Çalıştırılacak Komutlar Gönder",
         "Name[uk]": "Надсилання команд для виконання",
+        "Name[uz]": "Bajariş uçun buyruqlar yuboriş",
         "Name[zh_CN]": "发送要运行的命令",
         "Name[zh_TW]": "傳送要執行的指令"
     },

@@ -50,6 +50,7 @@
                 "Name[ta]": "ஆல்பர்டு வாக்கா சின்ட்டோரா",
                 "Name[tr]": "Albert Vaca Cintora",
                 "Name[uk]": "Albert Vaca Cintora",
+                "Name[uz]": "Albert Vaca Cintora",
                 "Name[zh_CN]": "Albert Vaca Cintora",
                 "Name[zh_TW]": "Albert Vaca Cintora"
             },
@@ -105,6 +106,7 @@
                 "Name[ta]": "டேவிட் எட்மண்டுஸன்",
                 "Name[tr]": "David Edmundson",
                 "Name[uk]": "David Edmundson",
+                "Name[uz]": "David Edmundson",
                 "Name[zh_CN]": "David Edmundson",
                 "Name[zh_TW]": "David Edmundson"
             }
@@ -143,6 +145,7 @@
         "Description[ta]": "முன்னமைக்கப்பட்ட முனையக் கட்டளைகளை தொலைவிலிருந்து இயக்க விடும்",
         "Description[tr]": "Uzaktan önceden tanımlanmış komutları yürütün",
         "Description[uk]": "Віддалене виконання попередньо визначених команд",
+        "Description[uz]": "Oldindan belgilangan buyruqlarni masofadan bajariş",
         "Description[zh_CN]": "远程执行预定义命令",
         "Description[zh_TW]": "遠端執行預先定義的命令",
         "EnabledByDefault": true,
@@ -182,6 +185,7 @@
         "Name[ta]": "தொலை கட்டளைகளை இயக்கு",
         "Name[tr]": "Uzak Komutlar Yürüt",
         "Name[uk]": "Віддалене виконання команд",
+        "Name[uz]": "Masofaviy buyruqlarni bajariş",
         "Name[zh_CN]": "执行远程命令",
         "Name[zh_TW]": "執行遠端指令"
     },

@@ -36,6 +36,7 @@
                 "Name[sv]": "David Redondo",
                 "Name[tr]": "David Redondo",
                 "Name[uk]": "David Redondo",
+                "Name[uz]": "David Redondo",
                 "Name[zh_CN]": "David Redondo",
                 "Name[zh_TW]": "David Redondo"
             }
@@ -72,6 +73,7 @@
         "Description[sv]": "Dela mus och tangentbord med den andra apparaten",
         "Description[tr]": "Uzak aygıtla fareyi ve klavyeyi paylaşın",
         "Description[uk]": "Спільне використання миші і клавіатури з віддаленим пристроєм",
+        "Description[uz]": "Masofaviy qurilma bilan siçqonça va klaviaturani ulaşiş",
         "Description[zh_CN]": "与远程设备共享鼠标和键盘",
         "Description[zh_TW]": "與遠端裝置分享滑鼠和鍵盤",
         "EnabledByDefault": false,
@@ -109,6 +111,7 @@
         "Name[sv]": "Dela inmatningsenheter",
         "Name[tr]": "Giriş Aygıtlarını Paylaş",
         "Name[uk]": "Спільне використання пристроїв введення",
+        "Name[uz]": "Kiritiş qurilmalarini ulaşiş",
         "Name[zh_CN]": "共享输入设备",
         "Name[zh_TW]": "分享輸入裝置"
     },

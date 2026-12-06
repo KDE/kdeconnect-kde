@@ -53,6 +53,7 @@
                 "Name[sv]": "Friedrich W. H. Kossebau",
                 "Name[tr]": "Friedrich W. H. Kossebau",
                 "Name[uk]": "Friedrich W. H. Kossebau",
+                "Name[uz]": "Friedrich W. H. Kossebau",
                 "Name[zh_CN]": "Friedrich W. H. Kossebau",
                 "Name[zh_TW]": "Friedrich W. H. Kossebau"
             }
@@ -107,6 +108,7 @@
         "Description[ta]": "இச்சாதனத்தை கண்டுபிடிக்க அலார ஒலியை எழுப்பும்",
         "Description[tr]": "Ses çaldırarak bu aygıtı bulun",
         "Description[uk]": "Знайти цей пристрій, наказавши йому відтворити дзвінок",
+        "Description[uz]": "Signal çaldirib, uşbu qurilmani topiş",
         "Description[zh_CN]": "通过播放铃声来找到您不见的手机",
         "Description[zh_TW]": "讓手機發出警報聲，以讓您找到這個裝置",
         "EnabledByDefault": true,
@@ -163,6 +165,7 @@
         "Name[ta]": "சாதனத்தை கண்டுபிடி",
         "Name[tr]": "Bu Aygıtı Bul",
         "Name[uk]": "Знайти цей пристрій",
+        "Name[uz]": "Uşbu qurilmani topiş",
         "Name[zh_CN]": "查找此设备",
         "Name[zh_TW]": "尋找這個裝置"
     },

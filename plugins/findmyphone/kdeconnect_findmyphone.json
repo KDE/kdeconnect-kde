@@ -54,6 +54,7 @@
                 "Name[ta]": "அபூர்வ் பார்லே",
                 "Name[tr]": "Apoorv Parle",
                 "Name[uk]": "Apoorv Parle",
+                "Name[uz]": "Apoorv Parle",
                 "Name[zh_CN]": "Apoorv Parle",
                 "Name[zh_TW]": "Apoorv Parle"
             },
@@ -109,6 +110,7 @@
                 "Name[ta]": "டேவிட் எட்மண்டுஸன்",
                 "Name[tr]": "David Edmundson",
                 "Name[uk]": "David Edmundson",
+                "Name[uz]": "David Edmundson",
                 "Name[zh_CN]": "David Edmundson",
                 "Name[zh_TW]": "David Edmundson"
             }
@@ -163,6 +165,7 @@
         "Description[ta]": "தொலைந்த சாதனத்தை ஒலிக்க செய்து அதை கண்டுபிடிக்க உதவும்",
         "Description[tr]": "Ses çaldırarak kayıp telefonunuzu bulun",
         "Description[uk]": "Знайти загублений телефон, наказавши йому відтворити дзвінок",
+        "Description[uz]": "Yöqolgan telefoningizni signal çaldirib topiş",
         "Description[zh_CN]": "通过播放闹铃声来找到您不见的手机",
         "Description[zh_TW]": "讓您的手機發出警報聲，讓您找到您遺失的手機",
         "EnabledByDefault": true,
@@ -202,6 +205,7 @@
         "Name[ta]": "வேறு சாதனத்தைக் கண்டுபிடி",
         "Name[tr]": "Başka Aygıt Bul",
         "Name[uk]": "Пошук інших пристроїв",
+        "Name[uz]": "Boşqa qurilmalarni topiş",
         "Name[zh_CN]": "查找其他设备",
         "Name[zh_TW]": "尋找其他裝置"
     },

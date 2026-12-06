@@ -53,6 +53,7 @@
                 "Name[sv]": "Holger Kaelberer",
                 "Name[tr]": "Holger Kaelberer",
                 "Name[uk]": "Holger Kaelberer",
+                "Name[uz]": "Holger Kaelberer",
                 "Name[zh_CN]": "Holger Kaelberer",
                 "Name[zh_TW]": "Holger Kaelberer"
             }
@@ -91,6 +92,7 @@
         "Description[ta]": "இணைந்துள்ள சாதனத்தில் இச்சாதனத்தின் விசைப்பலகையைப் பயன்படுத்தலாம்",
         "Description[tr]": "Başka bir aygıta giriş göndermek için klavyeyi kullanın",
         "Description[uk]": "Використання клавіатури для надсилання вхідних даних на інший пристрій",
+        "Description[uz]": "Klaviaturangizdan boşqa qurilmaga maʼlumot kiritiş uçun foydalaning",
         "Description[zh_CN]": "使用您的键盘发送输入到另一个设备",
         "Description[zh_TW]": "利用您的鍵盤去傳送輸入到另一台裝置",
         "EnabledByDefault": true,
@@ -130,6 +132,7 @@
         "Name[ta]": "தொலை விசைப்பலகை உள்ளீட்டை அனுப்பு",
         "Name[tr]": "Uzak Klavye Girişi Gönder",
         "Name[uk]": "Надсилання введення з віддаленої клавіатури",
+        "Name[uz]": "Masofaviy klaviatura kiritişini yuboriş",
         "Name[zh_CN]": "发送远程键盘输入",
         "Name[zh_TW]": "傳送遠端鍵盤輸入"
     },

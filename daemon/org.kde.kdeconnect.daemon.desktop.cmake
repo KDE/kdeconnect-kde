@@ -62,5 +62,6 @@ Name[ta]=கே.டீ.யீ. கனெக்ட்
 Name[tr]=KDE Connect
 Name[ug]=KDE باغلىنىش
 Name[uk]=З’єднання KDE
+Name[uz]=KDE Connect
 Name[zh_CN]=KDE Connect
 Name[zh_TW]=KDE Connect

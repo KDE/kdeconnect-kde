@@ -55,6 +55,7 @@
                 "Name[ta]": "அலேயிக்சு போல்",
                 "Name[tr]": "Aleix Pol",
                 "Name[uk]": "Aleix Pol",
+                "Name[uz]": "Aleix Pol",
                 "Name[zh_CN]": "Aleix Pol",
                 "Name[zh_TW]": "Aleix Pol"
             }
@@ -93,6 +94,7 @@
         "Description[ta]": "இணைந்துள்ள சாதனத்தில் இச்சாதனத்தின் சுட்டியைப் பயன்படுத்தலாம்",
         "Description[tr]": "Başka bir aygıta giriş göndermek için fareyi kullanın",
         "Description[uk]": "Використання миші для надсилання вхідних даних на інший пристрій",
+        "Description[uz]": "Siçqonçangizdan boşqa qurilmaga maʼlumot kiritiş uçun foydalaning",
         "Description[zh_CN]": "使用您的鼠标发送输入到另一个设备",
         "Description[zh_TW]": "利用您的滑鼠去傳送輸入到另一台裝置",
         "EnabledByDefault": true,
@@ -132,6 +134,7 @@
         "Name[ta]": "தொலை சுட்டி உள்ளீட்டை அனுப்பு",
         "Name[tr]": "Uzak Fare Girişi Gönder",
         "Name[uk]": "Надсилання введення з віддаленої миші",
+        "Name[uz]": "Masofaviy siçqonça kiritişini yuboriş",
         "Name[zh_CN]": "发送远程鼠标输入",
         "Name[zh_TW]": "傳送遠端滑鼠輸入"
     },

@@ -55,6 +55,7 @@
                 "Name[ta]": "நிக்கோலஸ் ஃபெல்லா",
                 "Name[tr]": "Nicolas Fella",
                 "Name[uk]": "Nicolas Fella",
+                "Name[uz]": "Nicolas Fella",
                 "Name[zh_CN]": "Nicolas Fella",
                 "Name[zh_TW]": "Nicolas Fella"
             }
@@ -94,6 +95,7 @@
         "Description[ta]": "இணைந்துள்ள சாதனத்திலிருந்து ஒலியளவை மாற்ற விடும்",
         "Description[tr]": "Bağlı aygıttan ses düzeyinin denetlenebilmesine olanak tanıyın",
         "Description[uk]": "Уможливлення керування гучністю зі з'єднаного пристрою",
+        "Description[uz]": "Ovoz balandligini ulangan qurilmadan boşqarişga ruxsat beriş",
         "Description[zh_CN]": "启用从已连接设备控制音量",
         "Description[zh_TW]": "讓音量可以從連線裝置進行控制",
         "EnabledByDefault": true,
@@ -133,6 +135,7 @@
         "Name[ta]": "ஒலியளவு கட்டுப்பாடு கட்டளைகளை பெறு",
         "Name[tr]": "Ses Düzeyi Denetimini Al",
         "Name[uk]": "Отримання даних щодо керування гучністю",
+        "Name[uz]": "Ovoz balandligi boşqaruvini qabul qiliş",
         "Name[zh_CN]": "接收音量控制",
         "Name[zh_TW]": "接收音量控制"
     },

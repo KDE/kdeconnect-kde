@@ -54,6 +54,7 @@
                 "Name[sv]": "Ahmed I. Khalil",
                 "Name[tr]": "Ahmed I. Khalil",
                 "Name[uk]": "Ahmed I. Khalil",
+                "Name[uz]": "Ahmed I. Khalil",
                 "Name[zh_CN]": "Ahmed I. Khalil",
                 "Name[zh_TW]": "Ahmed I. Khalil"
             }
@@ -108,6 +109,7 @@
         "Description[ta]": "திறன்பேசியை தொடுபலகையாகவும் விசைப்பலகையாகவும் பயன்படுத்த விடும்",
         "Description[tr]": "Telefonu dokunmatik yüzey ve klayve olarak kullanın",
         "Description[uk]": "Скористайтеся телефоном як замінником сенсорної панелі і клавіатури",
+        "Description[uz]": "Telefoningizdan taçpad va klaviatura sifatida foydalaning",
         "Description[zh_CN]": "用您的手机作为触摸板和键盘",
         "Description[zh_TW]": "讓您的智慧型手機當作觸碰板與鍵盤",
         "EnabledByDefault": true,
@@ -147,6 +149,7 @@
         "Name[ta]": "தொலை உள்ளீட்டைப் பெறு",
         "Name[tr]": "Uzaktan Giriş Al",
         "Name[uk]": "Отримання віддаленого введення",
+        "Name[uz]": "Masofaviy kiritişni qabul qiliş",
         "Name[zh_CN]": "接收远程输入",
         "Name[zh_TW]": "接收遠端輸入"
     },

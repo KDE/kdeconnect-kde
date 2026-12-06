@@ -50,6 +50,7 @@
                 "Name[ta]": "ஆல்பர்டு வாக்கா சின்ட்டோரா",
                 "Name[tr]": "Albert Vaca Cintora",
                 "Name[uk]": "Albert Vaca Cintora",
+                "Name[uz]": "Albert Vaca Cintora",
                 "Name[zh_CN]": "Albert Vaca Cintora",
                 "Name[zh_TW]": "Albert Vaca Cintora"
             }
@@ -99,6 +100,7 @@
         "Description[ta]": "இணைந்துள்ள சாதனங்களை நிர்வகிக்க விடும்",
         "Description[tr]": "Bağlı aygıtları yönetin",
         "Description[uk]": "Керування з'єднаними пристроями",
+        "Description[uz]": "Ulangan qurilmalarni boşqariş",
         "Description[zh_CN]": "管理已连接的设备",
         "Description[zh_TW]": "管理已連線裝置",
         "EnabledByDefault": true,
@@ -153,6 +155,7 @@
         "Name[tr]": "KDE Connect",
         "Name[ug]": "KDE باغلىنىش",
         "Name[uk]": "KDE Connect",
+        "Name[uz]": "KDE Connect",
         "Name[zh_CN]": "KDE Connect",
         "Name[zh_TW]": "KDE Connect",
         "Version": "0.1",

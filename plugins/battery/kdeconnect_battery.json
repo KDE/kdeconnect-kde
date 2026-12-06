@@ -50,6 +50,7 @@
                 "Name[ta]": "ஆல்பர்டு வாக்கா சின்ட்டோரா",
                 "Name[tr]": "Albert Vaca Cintora",
                 "Name[uk]": "Albert Vaca Cintora",
+                "Name[uz]": "Albert Vaca Cintora",
                 "Name[zh_CN]": "Albert Vaca Cintora",
                 "Name[zh_TW]": "Albert Vaca Cintora"
             }
@@ -88,6 +89,7 @@
         "Description[ta]": "சாதனங்களுக்கிடையே மின்கல நிலையைப் பகிரும்",
         "Description[tr]": "Aygıtlar arasında pil durumunu paylaşın",
         "Description[uk]": "Спільне використання даних щодо стану акумулятора між пристроями",
+        "Description[uz]": "Qurilmalar orasida batareya holatini ulaşiş",
         "Description[zh_CN]": "在设备之间分享电池状态",
         "Description[zh_TW]": "在裝置之間共享電池狀態",
         "EnabledByDefault": true,
@@ -145,6 +147,7 @@
         "Name[tr]": "Pil Monitörü",
         "Name[ug]": "توكدان كۆزەتكۈچ",
         "Name[uk]": "Монітор акумулятора",
+        "Name[uz]": "Batareya monitoringi",
         "Name[zh_CN]": "电池监视器",
         "Name[zh_TW]": "電池監視器"
     },

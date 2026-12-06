@@ -38,6 +38,7 @@
                 "Name[ta]": "மார்ட்டின் ஷ",
                 "Name[tr]": "Martin Sh",
                 "Name[uk]": "Martin Sh",
+                "Name[uz]": "Martin Sh",
                 "Name[zh_CN]": "Martin Sh",
                 "Name[zh_TW]": "Martin Sh"
             }
@@ -76,6 +77,7 @@
         "Description[ta]": "உங்கள் சாதனத்தை அழுத்தமறி வரைபலகையாகப் பயன்படுத்த விடும்",
         "Description[tr]": "Çizim tableti olarak taşınabilir aygıtınızı kullanın",
         "Description[uk]": "Використовувати пристрій як графічний планшет з детектором тиску",
+        "Description[uz]": "Qurilmangizdan bosimga sezgir grafik planşet sifatida foydalaning",
         "Description[zh_CN]": "使用您的设备作为带有压感的数位板",
         "Description[zh_TW]": "利用您的裝置作為有壓力感應的繪圖平板",
         "EnabledByDefault": true,
@@ -115,6 +117,7 @@
         "Name[ta]": "வரைகலைப் பலகை",
         "Name[tr]": "Çizim Tableti",
         "Name[uk]": "Планшет для малювання",
+        "Name[uz]": "Çiziş planşeti",
         "Name[zh_CN]": "数位板",
         "Name[zh_TW]": "繪圖平板"
     },

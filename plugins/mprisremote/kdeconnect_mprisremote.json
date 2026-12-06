@@ -55,6 +55,7 @@
                 "Name[ta]": "அலேயிக்சு போல்",
                 "Name[tr]": "Aleix Pol",
                 "Name[uk]": "Aleix Pol",
+                "Name[uz]": "Aleix Pol",
                 "Name[zh_CN]": "Aleix Pol",
                 "Name[zh_TW]": "Aleix Pol"
             }
@@ -93,6 +94,7 @@
         "Description[ta]": "இச்சாதனத்திலிருந்து ஊடக இயக்கிகளைக் கட்டுப்படுத்த விடும்",
         "Description[tr]": "Bu aygıttan çoklu ortam oynatıcılarını denetleyin",
         "Description[uk]": "Керування мультимедійними програвачами з вашого пристрою",
+        "Description[uz]": "Uşbu qurilmadan multimedia pleyerlarini boşqariş",
         "Description[zh_CN]": "控制此设备中的多媒体播放器",
         "Description[zh_TW]": "從這台裝置控制多媒體播放器",
         "EnabledByDefault": true,
@@ -132,6 +134,7 @@
         "Name[ta]": "பல்லூடக கட்டுப்பாட்டுக் கட்டளைகளை அனுப்பு",
         "Name[tr]": "Çoklu Ortam Denetim Kumandası",
         "Name[uk]": "Надсилання команд керування відтворенням мультимедійних даних",
+        "Name[uz]": "Multimedia boşqaruv buyruqlarini yuboriş",
         "Name[zh_CN]": "发送多媒体控制命令",
         "Name[zh_TW]": "傳送多媒體控制指令"
     },

@@ -50,6 +50,7 @@
                 "Name[ta]": "ஆல்பர்டு வாக்கா சின்ட்டோரா",
                 "Name[tr]": "Albert Vaca Cintora",
                 "Name[uk]": "Albert Vaca Cintora",
+                "Name[uz]": "Albert Vaca Cintora",
                 "Name[zh_CN]": "Albert Vaca Cintora",
                 "Name[zh_TW]": "Albert Vaca Cintora"
             }
@@ -88,6 +89,7 @@
         "Description[ta]": "கோப்புகள், முகவரிகள், மற்றும் உரை போன்றவற்றை ஏளிதில் அனுப்பவும் பெறவும் உதவும்",
         "Description[tr]": "Düz metin, URL’ler veya dosya gönderin ve alın",
         "Description[uk]": "Отримання і надсилання файлів, адрес або текстових фрагментів",
+        "Description[uz]": "Fayllar, URL manzillar yoki oddiy matnni qabul qiliş va yuboriş",
         "Description[zh_CN]": "接收和发送文件、URL 或纯文本",
         "Description[zh_TW]": "接收與傳送檔案、URL 網址或純文字",
         "EnabledByDefault": true,
@@ -143,6 +145,7 @@
         "Name[ta]": "பகிர் மற்றும் பேறு",
         "Name[tr]": "Paylaş ve Al",
         "Name[uk]": "Оприлюднення і отримання",
+        "Name[uz]": "Ulaşiş va qabul qiliş",
         "Name[zh_CN]": "分享和接收",
         "Name[zh_TW]": "分享及接收"
     },

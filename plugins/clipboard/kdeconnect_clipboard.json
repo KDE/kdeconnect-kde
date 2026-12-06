@@ -50,6 +50,7 @@
                 "Name[ta]": "ஆல்பர்டு வாக்கா சின்ட்டோரா",
                 "Name[tr]": "Albert Vaca Cintora",
                 "Name[uk]": "Albert Vaca Cintora",
+                "Name[uz]": "Albert Vaca Cintora",
                 "Name[zh_CN]": "Albert Vaca Cintora",
                 "Name[zh_TW]": "Albert Vaca Cintora"
             }
@@ -104,6 +105,7 @@
         "Description[ta]": "சாதனங்களுக்கிடையே பிடிப்புப்பலகையை பகிரும்",
         "Description[tr]": "Aygıtlar arasında panoyu paylaşın",
         "Description[uk]": "Спільне використання буфера обміну даними на пристроях",
+        "Description[uz]": "Qurilmalar orasida vaqtinçalik xotirani ulaşiş",
         "Description[zh_CN]": "在设备间共享剪贴板",
         "Description[zh_TW]": "在裝置之間共享剪貼簿",
         "EnabledByDefault": true,
@@ -144,6 +146,7 @@
         "Name[tr]": "Pano Eşzamanlaması",
         "Name[ug]": "چاپلاش تاختىسى قەدامداشلاش",
         "Name[uk]": "Синхронізація буфера обміну",
+        "Name[uz]": "Vaqtinçalik xotirani sinxronlaş",
         "Name[zh_CN]": "剪贴板同步",
         "Name[zh_TW]": "剪貼簿同步"
     },

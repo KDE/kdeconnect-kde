@@ -55,6 +55,7 @@
                 "Name[ta]": "நிக்கோலஸ் ஃபெல்லா",
                 "Name[tr]": "Nicolas Fella",
                 "Name[uk]": "Nicolas Fella",
+                "Name[uz]": "Nicolas Fella",
                 "Name[zh_CN]": "Nicolas Fella",
                 "Name[zh_TW]": "Nicolas Fella"
             }
@@ -109,6 +110,7 @@
         "Description[ta]": "இணைந்துள்ள சாதனத்தின் ஒலியளவை மாற்ற விடும்",
         "Description[tr]": "Bağlı aygıtın ses düzeyini denetleyin",
         "Description[uk]": "Керування томом сховища даних на з'єднаному пристрої",
+        "Description[uz]": "Ulangan qurilmaning ovoz balandligini boşqariş",
         "Description[zh_CN]": "控制连接设备的音量",
         "Description[zh_TW]": "控制連線裝置的音量",
         "EnabledByDefault": true,
@@ -148,6 +150,7 @@
         "Name[ta]": "தொலை ஒலியளவு கட்டுப்பாடு",
         "Name[tr]": "Uzaktan Sesi Ayarla",
         "Name[uk]": "Віддалене керування гучністю",
+        "Name[uz]": "Masofaviy ovoz balandligini boşqariş",
         "Name[zh_CN]": "远程音量控制",
         "Name[zh_TW]": "遠端音量控制"
     },
