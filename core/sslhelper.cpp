@@ -42,7 +42,7 @@ QSslKey generateEcPrivateKey()
     }
 
     // Set the curve.
-    if (EVP_PKEY_CTX_set_ec_paramgen_curve_nid(pctx.get(), NID_X9_62_prime256v1) <= 0) {
+    if (EVP_PKEY_CTX_set_ec_paramgen_curve_nid(pctx.get(), NID_secp384r1) <= 0) {
         qCWarning(KDECONNECT_CORE) << "Generate EC Private Key failed to set curve " << getSslError();
         return QSslKey();
     }
