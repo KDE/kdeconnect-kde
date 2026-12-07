@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-26 00:49+0000\n"
-"PO-Revision-Date: 2026-08-25 20:05+0300\n"
+"PO-Revision-Date: 2026-11-05 14:50+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -250,10 +250,9 @@ msgid "Display this device's id and exit"
 msgstr "Näyttää tämän laitteen tunnisteen ja lopettaa"
 
 #: kdeconnect-cli.cpp:104
-#, fuzzy, kde-format
-#| msgid "Mount filesystem of a said device"
+#, kde-format
 msgid "Browse the filesystem of a said device"
-msgstr "Liitä annetun laitteen tiedostojärjestelmä"
+msgstr "Selaa annetun laitteen tiedostojärjestelmää"
 
 #: kdeconnect-cli.cpp:106
 #, kde-format
