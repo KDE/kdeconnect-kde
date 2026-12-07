@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-24 01:03+0000\n"
-"PO-Revision-Date: 2026-08-25 20:06+0300\n"
+"PO-Revision-Date: 2026-11-05 14:50+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -271,13 +271,13 @@ msgstr "Valitse tiedosto"
 #, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
-msgstr ""
+msgstr "Avaa laiteluettelo"
 
 #: qml/Main.qml:94
 #, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
-msgstr ""
+msgstr "Sulje laiteluettelo"
 
 #: qml/Main.qml:113
 #, kde-format
@@ -378,11 +378,10 @@ msgid "Notifications"
 msgstr "Ilmoitukset"
 
 #: qml/NotificationPanel.qml:33
-#, fuzzy, kde-format
-#| msgid "Notifications"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "No notifications"
-msgstr "Ilmoitukset"
+msgstr "Ei ilmoituksia"
 
 #: qml/NotificationPanel.qml:173
 #, kde-format
@@ -511,10 +510,9 @@ msgid "KDE Connect iOS App"
 msgstr "KDE Connectin iOS-sovellus"
 
 #: qml/WelcomePage.qml:69
-#, fuzzy, kde-format
-#| msgid "Apple Store"
+#, kde-format
 msgid "App Store"
-msgstr "Apple-kauppa"
+msgstr "Sovelluskauppa"
 
 #~ msgid "Mobile Network: No signal"
 #~ msgstr "Mobiiliverkko: ei kenttää"

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-app\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-24 01:03+0000\n"
-"PO-Revision-Date: 2026-11-07 22:56+0100\n"
+"PO-Revision-Date: 2026-12-06 09:54+0100\n"
 "Last-Translator: Víctor Rodrigo Córdoba <vrcordoba@gmail.com>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -97,22 +97,22 @@ msgstr "Deconocido"
 #: qml/ConnectivityInfo.qml:34
 #, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "SIM %1"
 
 #: qml/ConnectivityInfo.qml:36
 #, kde-format
 msgid "%1: No signal"
-msgstr ""
+msgstr "%1: Sin señal"
 
 #: qml/ConnectivityInfo.qml:37
 #, kde-format
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: qml/ConnectivityInfo.qml:44
 #, kde-format
 msgid "No signal"
-msgstr ""
+msgstr "Sin señal"
 
 #: qml/DevicePage.qml:54
 #, kde-format
@@ -223,10 +223,9 @@ msgid "Use device as an external monitor"
 msgstr "Usar dispositivo como monitor externo"
 
 #: qml/DevicePage.qml:314
-#, fuzzy, kde-format
-#| msgid "Address: %1 via %2"
+#, kde-format
 msgid "Address: %1"
-msgstr "Dirección: %1 via %2"
+msgstr "Dirección: %1"
 
 #: qml/DevicePage.qml:334
 #, kde-format
@@ -515,9 +514,3 @@ msgstr "KDE Connect iOS App"
 #, kde-format
 msgid "App Store"
 msgstr "Tienda de aplicaciones"
-
-#~ msgid "Mobile Network: No signal"
-#~ msgstr "Red móvil: Sin señal"
-
-#~ msgid "Mobile Network: %1"
-#~ msgstr "Red móvil: %1"
