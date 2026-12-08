@@ -58,9 +58,9 @@ msgid "KDE Connect Daemon"
 msgstr "Δαίμων KDE Connect"
 
 #: kdeconnectd.cpp:80
-#, kde-format
+#, fuzzy, kde-format
 msgid "© 2015–2025 KDE Connect Team"
-msgstr ""
+msgstr "© 2015–2025 Ομάδα του KDE Connect"
 
 #: kdeconnectd.cpp:106
 #, kde-format

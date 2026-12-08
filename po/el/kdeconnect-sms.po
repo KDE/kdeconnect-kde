@@ -28,10 +28,10 @@ msgid "Your emails"
 msgstr "sstavra@gmail.com"
 
 #: attachmentshelper.cpp:36
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "Caption/title for attachment download/save window"
 msgid "Download attachment"
-msgstr ""
+msgstr "Λήψη συνημμένου"
 
 #: conversationlistmodel.cpp:206
 #, kde-format
@@ -82,7 +82,7 @@ msgstr "Στιγμιαία μηνύματα SMS"
 #, fuzzy, kde-format
 #| msgid "(C) 2018-2022, KDE Connect Team"
 msgid "© 2018–2025 KDE Connect Team"
-msgstr "(C) 2018-2022, η ομάδα του KDE Connect"
+msgstr "© 2018–2025 Ομάδα του KDE Connect"
 
 #: main.cpp:90
 #, kde-format
@@ -125,9 +125,9 @@ msgid "Open with default"
 msgstr "Άνοιγμα με το προκαθορισμένο"
 
 #: qml/AttachmentViewer.qml:28
-#, kde-format
+#, fuzzy, kde-format
 msgid "Download attachment…"
-msgstr ""
+msgstr "Λήψη συνημμένου…"
 
 #: qml/ConversationList.qml:24
 #, kde-format
@@ -143,18 +143,22 @@ msgstr ""
 "περιηγηθείτε στα περιεχόμενα της προσωρινής μνήμης"
 
 #: qml/ConversationList.qml:49
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Loading conversations from device. If this takes a long time, please wake up "
 "your device and then click Refresh."
 msgstr ""
+"Φόρτωση συνομιλιών από τη συσκευή. Αν αργεί, βγάλτε τη συσκευή από την "
+"αδράνεια και πατήστε «Ανανέωση»."
 
 #: qml/ConversationList.qml:57
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Tip: If you plug in your device, it should not go into doze mode and should "
 "load quickly."
 msgstr ""
+"Συμβουλή: Αν συνδέσετε τη συσκευή σας στο ρεύμα, θα παραμείνει ενεργή και η "
+"φόρτωση θα γίνει γρήγορα."
 
 #: qml/ConversationList.qml:65 qml/Main.qml:98
 #, kde-format
@@ -175,7 +179,7 @@ msgstr "Ακύρωση"
 #, fuzzy, kde-format
 #| msgid "Start new conversation"
 msgid "Search or start a conversation"
-msgstr "Έναρξη νέας συνομιλίας"
+msgstr "Αναζήτηση ή έναρξη συνομιλίας"
 
 #: qml/ConversationList.qml:144
 #, kde-format
@@ -188,19 +192,19 @@ msgstr "Έναρξη νέας συνομιλίας"
 #| msgid "No matches"
 msgctxt "Placeholder message text when no messages are found"
 msgid "No Matches"
-msgstr "Χωρίς αποτέλεσμα"
+msgstr "Κανένα αποτέλεσμα"
 
 #: qml/ConversationList.qml:204
 #, fuzzy, kde-format
 #| msgid "Start new conversation"
 msgctxt "@info:placeholder"
 msgid "No Conversations"
-msgstr "Έναρξη νέας συνομιλίας"
+msgstr "Καμία συνομιλία"
 
 #: qml/Main.qml:93
-#, kde-format
+#, fuzzy, kde-format
 msgid "Devices"
-msgstr ""
+msgstr "Συσκευές"
 
 #: qml/Main.qml:106
 #, kde-format
@@ -211,7 +215,7 @@ msgstr "Σχετικά"
 #, fuzzy, kde-format
 #| msgid "About"
 msgid "About KDE"
-msgstr "Σχετικά"
+msgstr "Σχετικά με το KDE"
 
 #: qml/MessageAttachments.qml:114
 #, kde-format
@@ -232,26 +236,26 @@ msgstr "Υπέρβαση του μέγιστου ορίου μεγέθους τ�
 #, fuzzy, kde-format
 #| msgid "Send a message"
 msgid "Send a message…"
-msgstr "Στείλτε ένα μήνυμα"
+msgstr "Αποστολή μηνύματος…"
 
 #: qml/SendingArea.qml:127
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid "Attach an image or file"
-msgstr ""
+msgstr "Επισύναψη εικόνας ή αρχείου"
 
 #: qml/SendingArea.qml:152
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid "Clear attachments"
-msgstr ""
+msgstr "Εκκαθάριση συνημμένων"
 
 #: qml/SendingArea.qml:181
 #, fuzzy, kde-format
 #| msgid "Send a message"
 msgctxt "@info:tooltip"
 msgid "Send message"
-msgstr "Στείλτε ένα μήνυμα"
+msgstr "Αποστολή μηνύματος"
 
 #~ msgid "Copy Message"
 #~ msgstr "Αντιγραφή μηνύματος"

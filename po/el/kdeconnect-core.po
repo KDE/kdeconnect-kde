@@ -29,9 +29,9 @@ msgid "Failed to send packet to %1"
 msgstr "Αποτυχία αποστολής πακέτου στο %1"
 
 #: backends/lan/compositeuploadjob.cpp:304
-#, kde-format
+#, fuzzy, kde-format
 msgid "Timeout waiting for receiver to connect"
-msgstr ""
+msgstr "Έληξε ο χρόνος αναμονής για σύνδεση του παραλήπτη"
 
 #: backends/lan/compositeuploadjob.cpp:357
 #, kde-format
@@ -47,12 +47,12 @@ msgstr "Αρχείο"
 #, fuzzy, kde-format
 #| msgid "Could not store certificate file: %1"
 msgid "Could not open source file: %1"
-msgstr "Αδυναμία αποθήκευσης αρχείου πιστοποιητικού: %1"
+msgstr "Αδυναμία ανοίγματος πηγαίου αρχείου: %1"
 
 #: backends/pairinghandler.cpp:57
-#, kde-format
+#, fuzzy, kde-format
 msgid "Device clocks are out of sync"
-msgstr ""
+msgstr "Τα ρολόγια των συσκευών δεν είναι συγχρονισμένα"
 
 #: backends/pairinghandler.cpp:76
 #, kde-format
@@ -80,9 +80,9 @@ msgid "Timed out"
 msgstr "Λήξη χρονικού περιθωρίου"
 
 #: backends/pairinghandler.cpp:191
-#, kde-format
+#, fuzzy, kde-format
 msgid "Pairing is not in progress"
-msgstr ""
+msgstr "Η σύζευξη δεν είναι σε εξέλιξη"
 
 #: compositefiletransferjob.cpp:47
 #, kde-format
@@ -117,9 +117,9 @@ msgstr ""
 "%1\n"
 
 #: device.cpp:513
-#, kde-format
+#, fuzzy, kde-format
 msgid "Protocol version: %1\n"
-msgstr ""
+msgstr "Έκδοση πρωτοκόλλου: %1\n"
 
 #: filetransferjob.cpp:55
 #, kde-format
@@ -130,7 +130,7 @@ msgstr "Το αρχείο υπάρχει ήδη"
 #, fuzzy, kde-format
 #| msgid "Could not store certificate file: %1"
 msgid "Could not create destination file: %1"
-msgstr "Αδυναμία αποθήκευσης αρχείου πιστοποιητικού: %1"
+msgstr "Αδυναμία δημιουργίας αρχείου προορισμού: %1"
 
 #: filetransferjob.cpp:146
 #, kde-format
@@ -146,7 +146,7 @@ msgstr "Αποτυχία εκκίνησης του KDE Connect"
 #, fuzzy, kde-format
 #| msgid "Could not store private key file: %1"
 msgid "Could not generate the private key."
-msgstr "Αδυναμία αποθήκευσης ιδιωτικού κλειδιού: %1"
+msgstr "Αδυναμία δημιουργίας του ιδιωτικού κλειδιού."
 
 #: kdeconnectconfig.cpp:452
 #, kde-format
@@ -157,7 +157,7 @@ msgstr "Αδυναμία αποθήκευσης ιδιωτικού κλειδι�
 #, fuzzy, kde-format
 #| msgid "Could not store certificate file: %1"
 msgid "Could not generate the device certificate."
-msgstr "Αδυναμία αποθήκευσης αρχείου πιστοποιητικού: %1"
+msgstr "Αδυναμία δημιουργίας του πιστοποιητικού της συσκευής."
 
 #: kdeconnectconfig.cpp:483
 #, kde-format

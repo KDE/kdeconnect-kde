@@ -34,9 +34,9 @@ msgid "Browse device"
 msgstr "Περιήγηση συσκευής"
 
 #: deviceindicator.cpp:70
-#, kde-format
+#, fuzzy, kde-format
 msgid "Send clipboard"
-msgstr ""
+msgstr "Αποστολή προχείρου"
 
 #: deviceindicator.cpp:84
 #, kde-format
@@ -48,13 +48,13 @@ msgstr "Ήχος συσκευής"
 #, fuzzy, kde-format
 #| msgid "Send a file/URL"
 msgid "Send files"
-msgstr "Αποστολή αρχείου/URL"
+msgstr "Αποστολή αρχείων"
 
 #: deviceindicator.cpp:124
 #, fuzzy, kde-format
 #| msgid "SMS Messages..."
 msgid "SMS Messages…"
-msgstr "SMS μηνύματα..."
+msgstr "Μηνύματα SMS…"
 
 #: deviceindicator.cpp:137
 #, kde-format
@@ -91,25 +91,25 @@ msgid "KDE Connect Indicator tool"
 msgstr "Εργαλείο ένδειξης του KDE Connect"
 
 #: main.cpp:89
-#, kde-format
+#, fuzzy, kde-format
 msgid "© 2016–2025 KDE Connect Team"
-msgstr ""
+msgstr "© 2016–2025 Ομάδα του KDE Connect"
 
 #: main.cpp:90
 #, fuzzy, kde-format
 #| msgid "(C) 2016 Aleix Pol Gonzalez"
 msgid "Aleix Pol Gonzalez"
-msgstr "(C) 2016 Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
 
 #: main.cpp:91
-#, kde-format
+#, fuzzy, kde-format
 msgid "Albert Vaca Cintora"
-msgstr ""
+msgstr "Albert Vaca Cintora"
 
 #: main.cpp:142
-#, kde-format
+#, fuzzy, kde-format
 msgid "Open app"
-msgstr ""
+msgstr "Άνοιγμα εφαρμογής"
 
 #: main.cpp:159
 #, kde-format

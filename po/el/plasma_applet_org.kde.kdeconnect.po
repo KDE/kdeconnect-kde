@@ -39,9 +39,9 @@ msgid "Unknown"
 msgstr "Άγνωστο"
 
 #: package/contents/ui/Connectivity.qml:62
-#, kde-format
+#, fuzzy, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "SIM %1"
 
 #: package/contents/ui/Connectivity.qml:66
 #, kde-format
@@ -53,7 +53,7 @@ msgstr "Χωρίς σήμα"
 #| msgid "Paired device is unavailable"
 #| msgid_plural "All paired devices are unavailable"
 msgid "Virtual Monitor is not available"
-msgstr "Η συζευγμένη συσκευή δεν είναι διαθέσιμη"
+msgstr "Η εικονική οθόνη δεν είναι διαθέσιμη"
 
 #: package/contents/ui/DeviceDelegate.qml:94
 #, kde-format
@@ -66,9 +66,9 @@ msgid "Share file"
 msgstr "Διαμοιρασμός αρχείου"
 
 #: package/contents/ui/DeviceDelegate.qml:119
-#, kde-format
+#, fuzzy, kde-format
 msgid "Send Clipboard"
-msgstr ""
+msgstr "Αποστολή προχείρου"
 
 #: package/contents/ui/DeviceDelegate.qml:130
 #, kde-format
@@ -96,9 +96,9 @@ msgid "Drop a file to transfer it onto your phone."
 msgstr "Εναποθέστε ένα αρχείο για να το μεταφέρετε στο τηλέφωνό σας."
 
 #: package/contents/ui/DeviceDelegate.qml:238
-#, kde-format
+#, fuzzy, kde-format
 msgid "Virtual Display"
-msgstr ""
+msgstr "Εικονική οθόνη"
 
 #: package/contents/ui/DeviceDelegate.qml:296
 #, kde-format
@@ -107,15 +107,15 @@ msgid "%1%"
 msgstr "%1%"
 
 #: package/contents/ui/DeviceDelegate.qml:309
-#, kde-format
+#, fuzzy, kde-format
 msgid "More options…"
-msgstr ""
+msgstr "Περισσότερες επιλογές…"
 
 #: package/contents/ui/DeviceDelegate.qml:348
 #, fuzzy, kde-format
 #| msgid "Notifications:"
 msgid "Notifications"
-msgstr "Ειδοποιήσεις:"
+msgstr "Ειδοποιήσεις"
 
 #: package/contents/ui/DeviceDelegate.qml:360
 #, kde-format
@@ -138,20 +138,20 @@ msgid "Dismiss"
 msgstr "Απόρριψη"
 
 #: package/contents/ui/DeviceDelegate.qml:652
-#, kde-format
+#, fuzzy, kde-format
 msgid "Cancel"
-msgstr ""
+msgstr "Ακύρωση"
 
 #: package/contents/ui/DeviceDelegate.qml:667
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
-msgstr ""
+msgstr "Απάντηση προς %1…"
 
 #: package/contents/ui/DeviceDelegate.qml:685
-#, kde-format
+#, fuzzy, kde-format
 msgid "Send"
-msgstr ""
+msgstr "Αποστολή"
 
 #: package/contents/ui/DeviceDelegate.qml:717
 #, kde-format

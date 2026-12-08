@@ -24,9 +24,9 @@ msgid "KDE Connect"
 msgstr "KDE Connect"
 
 #: main.cpp:36
-#, kde-format
+#, fuzzy, kde-format
 msgid "© 2015–2025 KDE Connect Team"
-msgstr ""
+msgstr "© 2015–2025 Ομάδα του KDE Connect"
 
 #: main.cpp:37
 #, kde-format
@@ -34,9 +34,9 @@ msgid "Aleix Pol Gonzalez"
 msgstr "Aleix Pol Gonzalez"
 
 #: main.cpp:38
-#, kde-format
+#, fuzzy, kde-format
 msgid "Albert Vaca Cintora"
-msgstr ""
+msgstr "Albert Vaca Cintora"
 
 #: main.cpp:39
 #, kde-format
@@ -51,22 +51,23 @@ msgid "Your emails"
 msgstr "sstavra@gmail.com"
 
 #: main.cpp:70
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info:shell"
 msgid "Device id to open the app in"
 msgstr ""
+"Αναγνωριστικό της συσκευής που θα εμφανιστεί κατά το άνοιγμα της εφαρμογής"
 
 #: main.cpp:73
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info:shell"
 msgid "Configuration module to show, requires --device to be set."
-msgstr ""
+msgstr "Άρθρωμα διαμόρφωσης προς εμφάνιση. Απαιτείται η επιλογή --device."
 
 #: main.cpp:77
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "command line description"
 msgid "Replace an existing instance"
-msgstr ""
+msgstr "Αντικατάσταση μιας υπάρχουσας εκτελούμενης διεργασίας"
 
 #: main.cpp:80
 #, kde-format
@@ -74,44 +75,44 @@ msgid "URL to share"
 msgstr "URL για διαμοιρασμό"
 
 #: qml/BatteryInfo.qml:26
-#, kde-format
+#, fuzzy, kde-format
 msgid "Battery: No info"
-msgstr ""
+msgstr "Μπαταρία: δεν υπάρχουν πληροφορίες"
 
 #: qml/BatteryInfo.qml:28
-#, kde-format
+#, fuzzy, kde-format
 msgid "Battery: %1% (Charging)"
-msgstr ""
+msgstr "Μπαταρία: %1% (Φορτίζει)"
 
 #: qml/BatteryInfo.qml:30
-#, kde-format
+#, fuzzy, kde-format
 msgid "Battery: %1%"
-msgstr ""
+msgstr "Μπαταρία: %1%"
 
 #: qml/ConnectivityInfo.qml:20
-#, kde-format
+#, fuzzy, kde-format
 msgid "Unknown"
-msgstr ""
+msgstr "Άγνωστο"
 
 #: qml/ConnectivityInfo.qml:34
-#, kde-format
+#, fuzzy, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "SIM %1"
 
 #: qml/ConnectivityInfo.qml:36
-#, kde-format
+#, fuzzy, kde-format
 msgid "%1: No signal"
-msgstr ""
+msgstr "%1: Χωρίς σήμα"
 
 #: qml/ConnectivityInfo.qml:37
-#, kde-format
+#, fuzzy, kde-format
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: qml/ConnectivityInfo.qml:44
-#, kde-format
+#, fuzzy, kde-format
 msgid "No signal"
-msgstr ""
+msgstr "Χωρίς σήμα"
 
 #: qml/DevicePage.qml:54
 #, kde-format
@@ -129,23 +130,23 @@ msgid "Plugin Settings"
 msgstr "Ρυθμίσεις προσθέτου"
 
 #: qml/DevicePage.qml:83
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@title:group device page section header"
 msgid "Actions"
-msgstr ""
+msgstr "Ενέργειες"
 
 #: qml/DevicePage.qml:85
 #, fuzzy, kde-format
 #| msgid "Remote Control"
 msgctxt "@title:group device page section header"
 msgid "Controls"
-msgstr "Τηλεχειριστήριο"
+msgstr "Χειριστήρια"
 
 #: qml/DevicePage.qml:87
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@title:group device page section header"
 msgid "Information"
-msgstr ""
+msgstr "Πληροφορίες"
 
 #: qml/DevicePage.qml:184
 #, kde-format
@@ -153,9 +154,9 @@ msgid "Multimedia control"
 msgstr "Συστατικό ελέγχου πολυμέσων"
 
 #: qml/DevicePage.qml:192
-#, kde-format
+#, fuzzy, kde-format
 msgid "Notifications"
-msgstr ""
+msgstr "Ειδοποιήσεις"
 
 #: qml/DevicePage.qml:200
 #, kde-format
@@ -178,9 +179,9 @@ msgid "Volume control"
 msgstr "Έλεγχος έντασης"
 
 #: qml/DevicePage.qml:235
-#, kde-format
+#, fuzzy, kde-format
 msgid "SMS Messages"
-msgstr ""
+msgstr "Μηνύματα SMS"
 
 #: qml/DevicePage.qml:243 qml/mousepad.qml:44
 #, kde-format
@@ -198,9 +199,9 @@ msgid "Find Device"
 msgstr "Εύρεση συσκευής"
 
 #: qml/DevicePage.qml:259
-#, kde-format
+#, fuzzy, kde-format
 msgid "Send Clipboard"
-msgstr ""
+msgstr "Αποστολή προχείρου"
 
 #: qml/DevicePage.qml:267
 #, kde-format
@@ -208,30 +209,30 @@ msgid "Share File"
 msgstr "Διαμοιρασμός αρχείου"
 
 #: qml/DevicePage.qml:275
-#, kde-format
+#, fuzzy, kde-format
 msgid "Browse this device"
-msgstr ""
+msgstr "Περιήγηση στα αρχεία αυτής της συσκευής"
 
 #: qml/DevicePage.qml:283
-#, kde-format
+#, fuzzy, kde-format
 msgid "Stop virtual monitor session"
-msgstr ""
+msgstr "Διακοπή συνεδρίας εικονικής οθόνης"
 
 #: qml/DevicePage.qml:283
-#, kde-format
+#, fuzzy, kde-format
 msgid "Use device as an external monitor"
-msgstr ""
+msgstr "Χρήση συσκευής ως εξωτερικής οθόνης"
 
 #: qml/DevicePage.qml:314
-#, kde-format
+#, fuzzy, kde-format
 msgid "Address: %1"
-msgstr ""
+msgstr "Διεύθυνση: %1"
 
 #: qml/DevicePage.qml:334
 #, fuzzy, kde-format
 #| msgid "This device is not paired"
 msgid "This device is not paired."
-msgstr "Αυτή η συσκευή δεν είναι σε σύζευξη"
+msgstr "Αυτή η συσκευή δεν έχει συζευχθεί."
 
 #: qml/DevicePage.qml:338
 #, kde-format
@@ -245,7 +246,9 @@ msgstr "Ζεύγος"
 msgid ""
 "Pair requested\n"
 "Key: "
-msgstr "Ζητήθυηκε σύζευξη"
+msgstr ""
+"Ζητήθηκε σύζευξη\n"
+"Κλειδί: "
 
 #: qml/DevicePage.qml:360
 #, kde-format
@@ -268,35 +271,35 @@ msgid "Please choose a file"
 msgstr "Επιλέξτε αρχείο"
 
 #: qml/Main.qml:93
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
-msgstr ""
+msgstr "Άνοιγμα λίστας συσκευών"
 
 #: qml/Main.qml:94
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
-msgstr ""
+msgstr "Κλείσιμο λίστας συσκευών"
 
 #: qml/Main.qml:113
 #, fuzzy, kde-format
 #| msgid "Find Device"
 msgid "Devices"
-msgstr "Εύρεση συσκευής"
+msgstr "Συσκευές"
 
 #: qml/Main.qml:121
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:button"
 msgid "Refresh"
-msgstr ""
+msgstr "Ανανέωση"
 
 #: qml/Main.qml:124
 #, fuzzy, kde-format
 #| msgid "Find Device"
 msgctxt "@action:button accessible"
 msgid "Refresh Devices"
-msgstr "Εύρεση συσκευής"
+msgstr "Ανανέωση συσκευών"
 
 #: qml/Main.qml:160
 #, kde-format
@@ -323,13 +326,13 @@ msgstr "Δεν βρέθηκαν συσκευές"
 #| msgid "Plugin Settings"
 msgctxt "@action:button"
 msgid "Settings"
-msgstr "Ρυθμίσεις προσθέτου"
+msgstr "Ρυθμίσεις"
 
 #: qml/Main.qml:263
 #, fuzzy, kde-format
 #| msgid "Plugin Settings"
 msgid "Settings"
-msgstr "Ρυθμίσεις προσθέτου"
+msgstr "Ρυθμίσεις"
 
 #: qml/mousepad.qml:16
 #, kde-format
@@ -341,26 +344,26 @@ msgstr "Τηλεχειριστήριο"
 #| msgid "Press the left and right mouse buttons at the same time to unlock"
 msgid "Press %1 or the left and right mouse buttons at the same time to unlock"
 msgstr ""
-"Πιέστε ταυτόχρονα το αριστερό και το δεξί κουμπί του ποντικιού για να "
+"Πιέστε %1 ή το αριστερό και το δεξί κουμπί του ποντικιού ταυτόχρονα για να "
 "ξεκλειδώσετε"
 
 #: qml/mousepad.qml:213
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:button accessible"
 msgid "Left Click"
-msgstr ""
+msgstr "Αριστερό κλικ"
 
 #: qml/mousepad.qml:222
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:button accessible"
 msgid "Middle Click"
-msgstr ""
+msgstr "Μεσαίο κλικ"
 
 #: qml/mousepad.qml:231
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:button accessible"
 msgid "Right Click"
-msgstr ""
+msgstr "Δεξί κλικ"
 
 #: qml/mpris.qml:20
 #, kde-format
@@ -378,43 +381,43 @@ msgid "%1 - %2"
 msgstr "%1 - %2"
 
 #: qml/NotificationPanel.qml:21
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Notifications"
-msgstr ""
+msgstr "Ειδοποιήσεις"
 
 #: qml/NotificationPanel.qml:33
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info:placeholder"
 msgid "No notifications"
-msgstr ""
+msgstr "Καμία ειδοποίηση"
 
 #: qml/NotificationPanel.qml:173
-#, kde-format
+#, fuzzy, kde-format
 msgid "Reply"
-msgstr ""
+msgstr "Απάντηση"
 
 #: qml/NotificationPanel.qml:188
-#, kde-format
+#, fuzzy, kde-format
 msgid "Dismiss"
-msgstr ""
+msgstr "Απόρριψη"
 
 #: qml/NotificationPanel.qml:215
-#, kde-format
+#, fuzzy, kde-format
 msgid "Cancel"
-msgstr ""
+msgstr "Ακύρωση"
 
 #: qml/NotificationPanel.qml:233
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
-msgstr ""
+msgstr "Απάντηση προς %1…"
 
 #: qml/NotificationPanel.qml:252
 #, fuzzy, kde-format
 #| msgid "Send Ping"
 msgid "Send"
-msgstr "Αποστολή ping"
+msgstr "Αποστολή"
 
 #: qml/presentationRemote.qml:22
 #, kde-format
@@ -422,16 +425,16 @@ msgid "Enable Full-Screen"
 msgstr "Ενεργοποίηση πλήρους οθόνης"
 
 #: qml/presentationRemote.qml:39
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:button accessible"
 msgid "Previous Slide"
-msgstr ""
+msgstr "Προηγούμενη διαφάνεια"
 
 #: qml/presentationRemote.qml:47
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:button accessible"
 msgid "Next Slide"
-msgstr ""
+msgstr "Επόμενη διαφάνεια"
 
 #: qml/runcommand.qml:23
 #, kde-format
@@ -453,78 +456,79 @@ msgstr "Δεν ορίστηκαν εντολές"
 #| msgid "Plugin Settings"
 msgctxt "@title:window"
 msgid "Settings"
-msgstr "Ρυθμίσεις προσθέτου"
+msgstr "Ρυθμίσεις"
 
 #: qml/Settings.qml:27
-#, kde-format
+#, fuzzy, kde-format
 msgid "Device name"
-msgstr ""
+msgstr "Όνομα συσκευής"
 
 #: qml/Settings.qml:39
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@title:group"
 msgid "Backends"
-msgstr ""
+msgstr "Συστήματα υποστήριξης"
 
 #: qml/Settings.qml:72
 #, fuzzy, kde-format
 #| msgid "KDE Connect"
 msgid "About KDE Connect"
-msgstr "KDE Connect"
+msgstr "Σχετικά με το KDE Connect"
 
 #: qml/Settings.qml:80
 #, fuzzy, kde-format
 #| msgid "KDE Connect"
 msgid "About KDE"
-msgstr "KDE Connect"
+msgstr "Σχετικά με το KDE"
 
 #: qml/Settings.qml:91
-#, kde-format
+#, fuzzy, kde-format
 msgid "Close"
-msgstr ""
+msgstr "Κλείσιμο"
 
 #: qml/WelcomePage.qml:27
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@title"
 msgid "No Device Selected"
-msgstr ""
+msgstr "Δεν έχει επιλεγεί συσκευή"
 
 #: qml/WelcomePage.qml:35
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info"
 msgid "Make sure to install KDE Connect on your other devices."
 msgstr ""
+"Βεβαιωθείτε ότι έχετε εγκαταστήσει το KDE Connect στις άλλες συσκευές σας."
 
 #: qml/WelcomePage.qml:44
 #, fuzzy, kde-format
 #| msgid "KDE Connect"
 msgctxt "@title:context"
 msgid "KDE Connect Android App"
-msgstr "KDE Connect"
+msgstr "Εφαρμογή KDE Connect για Android"
 
 #: qml/WelcomePage.qml:51
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "Android Application Store"
 msgid "F-Droid"
-msgstr ""
+msgstr "F-Droid"
 
 #: qml/WelcomePage.qml:58
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "Android Application Store"
 msgid "Play Store"
-msgstr ""
+msgstr "Play Store"
 
 #: qml/WelcomePage.qml:64
 #, fuzzy, kde-format
 #| msgid "KDE Connect"
 msgctxt "@title:context"
 msgid "KDE Connect iOS App"
-msgstr "KDE Connect"
+msgstr "Εφαρμογή KDE Connect για iOS"
 
 #: qml/WelcomePage.qml:69
-#, kde-format
+#, fuzzy, kde-format
 msgid "App Store"
-msgstr ""
+msgstr "App Store"
 
 #~ msgid "(c) 2015, Aleix Pol Gonzalez"
 #~ msgstr "(c) 2015, Aleix Pol Gonzalez"

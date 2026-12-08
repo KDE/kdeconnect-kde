@@ -42,13 +42,13 @@ msgstr "Η %0 δεν έχει πρόσθετο απομακρυσμένου συ
 #, fuzzy, kde-format
 #| msgid "Listing devices..."
 msgid "Listing devices…"
-msgstr "Προβολή συσκευών..."
+msgstr "Εμφάνιση λίστας συσκευών…"
 
 #: kiokdeconnect.cpp:251
 #, fuzzy, kde-format
 #| msgid "Accessing device..."
 msgid "Accessing device…"
-msgstr "Πρόσβαση στη συσκευή..."
+msgstr "Πρόσβαση στη συσκευή…"
 
 #: kiokdeconnect.cpp:326
 #, kde-format
@@ -56,14 +56,14 @@ msgid "Could not contact background service."
 msgstr "Αδυναμία επικοινωνίας με την υπηρεσία παρασκηνίου."
 
 #: kiokdeconnect.cpp:353
-#, kde-format
+#, fuzzy, kde-format
 msgid "KDE Connect"
-msgstr ""
+msgstr "KDE Connect"
 
 #: kiokdeconnect.cpp:369
-#, kde-format
+#, fuzzy, kde-format
 msgid "Failed to get mount point: %1"
-msgstr ""
+msgstr "Αδυναμία εύρεσης του σημείου προσάρτησης: %1"
 
 #~ msgid "Could not mount device filesystem"
 #~ msgstr "Αδυναμία προσάρτησης του συστήματος αρχείων της συσκευής"

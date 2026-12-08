@@ -2,7 +2,7 @@
 # Copyright (C) 2026 KDE Community
 # This file is distributed under the same license as the package.
 #
-# SPDX-FileCopyrightText: 2026 Mirzobek İdiyev <idiyevmh@gmail.com>
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-app\n"
@@ -419,13 +419,13 @@ msgstr "Töliq ekranni yoqiş"
 #, kde-format
 msgctxt "@action:button accessible"
 msgid "Previous Slide"
-msgstr "&Oldingi slayd"
+msgstr "Oldingi slayd"
 
 #: qml/presentationRemote.qml:47
 #, kde-format
 msgctxt "@action:button accessible"
 msgid "Next Slide"
-msgstr "&Keyingi slayd"
+msgstr "Keyingi slayd"
 
 #: qml/runcommand.qml:23
 #, kde-format

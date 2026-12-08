@@ -47,9 +47,9 @@ msgid "KDE Connect CLI tool"
 msgstr "Εργαλείο γραμμής εντολών KDE Connect"
 
 #: kdeconnect-cli.cpp:59
-#, kde-format
+#, fuzzy, kde-format
 msgid "© 2015–2025, KDE Connect Team"
-msgstr ""
+msgstr "© 2015–2025 Ομάδα του KDE Connect"
 
 #: kdeconnect-cli.cpp:60
 #, kde-format
@@ -72,26 +72,26 @@ msgid "List available (paired and reachable) devices"
 msgstr "Λίστα διαθέσιμων (συζευγμένων και μη) συσκευών"
 
 #: kdeconnect-cli.cpp:70
-#, kde-format
+#, fuzzy, kde-format
 msgid "List all backends and status"
-msgstr ""
+msgstr "Εμφάνιση όλων των συστημάτων υποστήριξης και της κατάστασής τους"
 
 #: kdeconnect-cli.cpp:71
 #, fuzzy, kde-format
 #| msgid "Unlock the specified device"
 msgid "Enable the specified backend"
-msgstr "Ξεκλείδωμα της καθορισμένης συσκευής"
+msgstr "Ενεργοποίηση του συγκεκριμένου συστήματος υποστήριξης"
 
 #: kdeconnect-cli.cpp:71 kdeconnect-cli.cpp:72
-#, kde-format
+#, fuzzy, kde-format
 msgid "backend"
-msgstr ""
+msgstr "Σύστημα υποστήριξης"
 
 #: kdeconnect-cli.cpp:72
 #, fuzzy, kde-format
 #| msgid "Unlock the specified device"
 msgid "Disable the specified backend"
-msgstr "Ξεκλείδωμα της καθορισμένης συσκευής"
+msgstr "Απενεργοποίηση του συγκεκριμένου συστήματος υποστήριξης"
 
 #: kdeconnect-cli.cpp:74
 #, kde-format
@@ -129,25 +129,25 @@ msgstr "Αναζήτηση συσκευών στο δίκτυο και αναδ�
 #, fuzzy, kde-format
 #| msgid "Request pairing to a said device"
 msgid "Request pairing with device"
-msgstr "Αίτημα σύζευξης σε δοθείσα συσκευή"
+msgstr "Αίτημα σύζευξης με συσκευή"
 
 #: kdeconnect-cli.cpp:81
 #, fuzzy, kde-format
 #| msgid "Find the said device by ringing it."
 msgid "Find device by ringing it"
-msgstr "Αναζήτηση της δοθείσας συσκευής με κλήση."
+msgstr "Εντοπισμός της συσκευής με ηχητικό σήμα"
 
 #: kdeconnect-cli.cpp:82
 #, fuzzy, kde-format
 #| msgid "waiting for device..."
 msgid "Unpair from device"
-msgstr "αναμονή για συσκευή..."
+msgstr "Διαχωρισμός από τη συσκευή"
 
 #: kdeconnect-cli.cpp:83
 #, fuzzy, kde-format
 #| msgid "Sends a ping to said device"
 msgid "Send ping to device"
-msgstr "Αποστέλλει ping σε δοθείσα συσκευή"
+msgstr "Αποστολή ping στη συσκευή"
 
 #: kdeconnect-cli.cpp:84
 #, kde-format
@@ -163,25 +163,25 @@ msgstr "Μήνυμα"
 #, fuzzy, kde-format
 #| msgid "Sends a ping to said device"
 msgid "Send clipboard to device"
-msgstr "Αποστέλλει ping σε δοθείσα συσκευή"
+msgstr "Αποστολή προχείρου στη συσκευή"
 
 #: kdeconnect-cli.cpp:86
 #, fuzzy, kde-format
 #| msgid "Share a file/URL to a said device"
 msgid "Share file/URL to device"
-msgstr "Διαμοιρασμός αρχείου/URL σε δοθείσα συσκευή"
+msgstr "Κοινοποίηση αρχείου/URL στη συσκευή"
 
 #: kdeconnect-cli.cpp:87
 #, fuzzy, kde-format
 #| msgid "Share text to a said device"
 msgid "Share text to device"
-msgstr "Διαμοιρασμός κειμένου σε δοθείσα συσκευή"
+msgstr "Κοινοποίηση κειμένου στη συσκευή"
 
 #: kdeconnect-cli.cpp:88
 #, fuzzy, kde-format
 #| msgid "Display the notifications on a said device"
 msgid "Display notifications on device"
-msgstr "Εμφάνιση των ειδοποιήσεων σε δοθείσα συσκευή"
+msgstr "Εμφάνιση ειδοποιήσεων στη συσκευή"
 
 #: kdeconnect-cli.cpp:89
 #, kde-format
@@ -216,14 +216,13 @@ msgstr "αριθμός τηλεφώνου"
 msgid ""
 "File URLs to send attachments with the message (can be passed multiple times)"
 msgstr ""
-"Τα url του αρχείου για την αποστολή συνημμένων με το μήνυμα (μπορούν να "
-"δοθούν πολλές φορές)"
+"URL αρχείων που θα επισυναφθούν στο μήνυμα (μπορούν να δοθούν πολλές φορές)"
 
 #: kdeconnect-cli.cpp:95
 #, fuzzy, kde-format
 #| msgid "file urls"
 msgid "file URLs"
-msgstr "τα url του αρχείου"
+msgstr "URL αρχείων"
 
 #: kdeconnect-cli.cpp:96
 #, kde-format
@@ -239,25 +238,25 @@ msgstr "Όνομα συσκευής"
 #, fuzzy, kde-format
 #| msgid "Get encryption info about said device"
 msgid "Get encryption info about device"
-msgstr "Ανάκτηση πληροφοριών κρυπτογράφησης για τη δοθείσα συσκευή"
+msgstr "Ανάκτηση πληροφοριών κρυπτογράφησης για τη συσκευή"
 
 #: kdeconnect-cli.cpp:99
 #, fuzzy, kde-format
 #| msgid "Lists remote commands and their ids"
 msgid "List remote commands and their ids"
-msgstr "Καταγράφει απομακρυσμένες εντολές με τον κωδικό τους"
+msgstr "Απαρίθμηση απομακρυσμένων εντολών με το αναγνωριστικό τους"
 
 #: kdeconnect-cli.cpp:100
 #, fuzzy, kde-format
 #| msgid "Executes a remote command by id"
 msgid "Execute remote command by id"
-msgstr "Εκτελεί μια απομακρυσμένη εντολή με βάση τον κωδικό της"
+msgstr "Εκτέλεση μιας απομακρυσμένης εντολής βάσει αναγνωριστικού"
 
 #: kdeconnect-cli.cpp:101
 #, fuzzy, kde-format
 #| msgid "Sends keys to a said device"
 msgid "Send keys to device"
-msgstr "Αποστέλλει πληκτρολογήσεις σε δοθείσα συσκευή"
+msgstr "Αποστολή πληκτρολογήσεων στη συσκευή"
 
 #: kdeconnect-cli.cpp:102
 #, kde-format
@@ -268,18 +267,18 @@ msgstr "Εμφάνιση της ταυτότητας αυτής της συσκ�
 #, fuzzy, kde-format
 #| msgid "Sends keys to a said device"
 msgid "Browse the filesystem of a said device"
-msgstr "Αποστέλλει πληκτρολογήσεις σε δοθείσα συσκευή"
+msgstr "Περιήγηση στο σύστημα αρχείων της συσκευής"
 
 #: kdeconnect-cli.cpp:106
 #, fuzzy, kde-format
 #| msgid "Sends keys to a said device"
 msgid "Mount filesystem of a said device"
-msgstr "Αποστέλλει πληκτρολογήσεις σε δοθείσα συσκευή"
+msgstr "Προσάρτηση του συστήματος αρχείων της συσκευής"
 
 #: kdeconnect-cli.cpp:107
-#, kde-format
+#, fuzzy, kde-format
 msgid "Print mount point for the filesystem of a said device"
-msgstr ""
+msgstr "Εμφάνιση του σημείου προσάρτησης του συστήματος αρχείων της συσκευής"
 
 #: kdeconnect-cli.cpp:155
 #, kde-format
@@ -297,10 +296,10 @@ msgid "(paired)"
 msgstr "(συζευγμένη)"
 
 #: kdeconnect-cli.cpp:162
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "How a device is connected, eg: via <ip address>"
 msgid "via %1"
-msgstr ""
+msgstr "μέσω %1"
 
 #: kdeconnect-cli.cpp:168
 #, kde-format
@@ -324,7 +323,7 @@ msgstr "(ασύζευκτη)"
 #| msgid "Shared %1"
 msgctxt "A file or URL was shared"
 msgid "Shared %1"
-msgstr "Διαμοιρασμένο: %1"
+msgstr "Κοινοποιήθηκε %1"
 
 #: kdeconnect-cli.cpp:260
 #, kde-format
@@ -347,7 +346,7 @@ msgstr "Αίτημα ξεκλειδώματος του %1."
 #, fuzzy, kde-format
 #| msgid "waiting for device..."
 msgid "waiting for device…"
-msgstr "αναμονή για συσκευή..."
+msgstr "αναμονή για συσκευή…"
 
 #: kdeconnect-cli.cpp:297
 #, kde-format
@@ -370,9 +369,9 @@ msgid "Already not paired"
 msgstr "Ήδη μη συζευγμένη"
 
 #: kdeconnect-cli.cpp:313
-#, kde-format
+#, fuzzy, kde-format
 msgid "Successfully unpaired"
-msgstr ""
+msgstr "Διαχωρίστηκε επιτυχώς"
 
 #: kdeconnect-cli.cpp:371
 #, kde-format

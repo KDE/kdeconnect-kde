@@ -2,7 +2,7 @@
 # Copyright (C) 2026 KDE Community
 # This file is distributed under the same license as the package.
 #
-# SPDX-FileCopyrightText: 2026 Mirzobek İdiyev <idiyevmh@gmail.com>
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-sms\n"
@@ -38,7 +38,7 @@ msgstr "Biriktirilgan faylni yuklab oliş"
 #, kde-format
 msgctxt "Used as a text placeholder when the most-recent message is an image"
 msgid "Picture"
-msgstr "&Rasm"
+msgstr "Rasm"
 
 #: conversationlistmodel.cpp:208
 #, kde-format
