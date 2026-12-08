@@ -36,13 +36,11 @@ void FindThisDevicePlugin::receivePacket(const NetworkPacket & /*np*/)
         return;
     }
 
-    QMediaPlayer *player = new QMediaPlayer;
-    auto audioOutput = new QAudioOutput();
-    audioOutput->setVolume(100);
+    QMediaPlayer *player = new QMediaPlayer(this);
+    auto audioOutput = new QAudioOutput(player);
+    audioOutput->setVolume(1.0);
     player->setSource(soundURL);
     player->setAudioOutput(audioOutput);
-    connect(player, &QMediaPlayer::playingChanged, player, &QObject::deleteLater);
-    player->play();
 
 #ifndef Q_OS_WIN
     const auto sinks = PulseAudioQt::Context::instance()->sinks();
@@ -53,15 +51,23 @@ void FindThisDevicePlugin::receivePacket(const NetworkPacket & /*np*/)
             mutedSinks.append(sink);
         }
     }
-    connect(player, &QMediaPlayer::playbackStateChanged, this, [mutedSinks] {
+    connect(player, &QObject::destroyed, this, [mutedSinks] {
         for (auto sink : std::as_const(mutedSinks)) {
             sink->setMuted(true);
         }
     });
 #endif
 
+    connect(player, &QMediaPlayer::playingChanged, player, [player](bool playing) {
+        if (!playing) {
+            player->deleteLater();
+        }
+    });
+    connect(player, &QMediaPlayer::errorOccurred, player, [player](QMediaPlayer::Error, const QString &errorString) {
+        qCWarning(KDECONNECT_PLUGIN_FINDTHISDEVICE) << "Failed to play ring tone:" << errorString;
+        player->deleteLater();
+    });
     player->play();
-    connect(player, &QMediaPlayer::playingChanged, player, &QObject::deleteLater);
     // TODO: ensure to use built-in loudspeakers
 }
 
