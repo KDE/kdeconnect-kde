@@ -61,3 +61,8 @@ QUrl FindThisDeviceHelper::soundUrl(const QString &path)
 {
     return QUrl::fromLocalFile(KShell::tildeExpand(path));
 }
+
+QString FindThisDeviceHelper::localPath(const QUrl &url)
+{
+    return url.toLocalFile();
+}

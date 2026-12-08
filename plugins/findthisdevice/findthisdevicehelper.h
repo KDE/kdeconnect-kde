@@ -20,4 +20,5 @@ public:
     static Q_INVOKABLE QString defaultSound();
     Q_INVOKABLE bool pathExists(const QString &path);
     static Q_INVOKABLE QUrl soundUrl(const QString &path);
+    static Q_INVOKABLE QString localPath(const QUrl &url);
 };

@@ -27,9 +27,9 @@ Kirigami.ScrollablePage {
     Kirigami.FormLayout {
         Dialogs.FileDialog {
             id: fileDialog
-            selectedFile: "file://" + path.text
+            selectedFile: FindThisDevice.FindThisDeviceHelper.soundUrl(path.text)
             onAccepted: {
-                path.text = selectedFile.toString().replace("file://", "")
+                path.text = FindThisDevice.FindThisDeviceHelper.localPath(selectedFile)
             }
         }
 
