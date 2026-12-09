@@ -27,6 +27,7 @@ target_link_libraries(kdeconnect_mousepad kdeconnectcore kdeconnectdbusinterface
 
 if (WIN32)
     target_sources(kdeconnect_mousepad PUBLIC windowsremoteinput.cpp)
+    target_link_libraries(kdeconnect_mousepad shcore)
 endif()
 
 if(WITH_X11)
