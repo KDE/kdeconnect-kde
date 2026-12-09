@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-21 10:20+0000\n"
-"PO-Revision-Date: 2026-03-15 22:26+0200\n"
+"PO-Revision-Date: 2026-12-05 13:33+0200\n"
 "Last-Translator: Moo <<>>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
 "Language: lt\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n"
 "%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
 #: package/contents/ui/Battery.qml:35
 #, kde-format
@@ -42,7 +42,7 @@ msgstr "Nežinoma"
 #: package/contents/ui/Connectivity.qml:62
 #, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "SIM kortelė %1"
 
 #: package/contents/ui/Connectivity.qml:66
 #, kde-format
