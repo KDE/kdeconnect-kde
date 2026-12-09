@@ -11,6 +11,7 @@
 #include <QTimer>
 
 #include <Windows.h>
+#include <shellscalingapi.h>
 
 // Translation table to keep in sync within all the implementations
 int SpecialKeysMap[] = {
@@ -235,11 +236,19 @@ bool WindowsRemoteInput::handlePacket(const NetworkPacket &np)
     } else { // Is a mouse move event
         if (dx || dy) {
             POINT point;
-            if (GetCursorPos(&point)) {
-                return SetCursorPos(point.x + (int)dx, point.y + (int)dy);
-            } else {
+            if (!GetCursorPos(&point)) {
                 return false;
             }
+            // Cursor positions are in physical pixels, scale the delta so speed doesn't depend on the display scaling
+            UINT dpiX = USER_DEFAULT_SCREEN_DPI;
+            UINT dpiY = USER_DEFAULT_SCREEN_DPI;
+            HMONITOR monitor = MonitorFromPoint(point, MONITOR_DEFAULTTONEAREST);
+            if (FAILED(GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &dpiX, &dpiY))) {
+                dpiX = dpiY = USER_DEFAULT_SCREEN_DPI;
+            }
+            int moveX = (int)(dx * dpiX / USER_DEFAULT_SCREEN_DPI);
+            int moveY = (int)(dy * dpiY / USER_DEFAULT_SCREEN_DPI);
+            return SetCursorPos(point.x + moveX, point.y + moveY);
         } else if ((np.has(QStringLiteral("x")) || np.has(QStringLiteral("y")))) {
             return SetCursorPos((int)x, (int)y);
         }
