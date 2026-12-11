@@ -8,6 +8,7 @@
 #include "core_debug.h"
 
 #include <memory>
+#include <optional>
 
 #ifndef Q_OS_WIN
 #include <netdb.h>
@@ -232,6 +233,7 @@ QList<QHostAddress> LanLinkProvider::getBroadcastAddresses()
 void LanLinkProvider::sendUdpDiscoveryPacket(const QList<QHostAddress> &addresses)
 {
     // Broadcast from every local IP address to reach all networks
+    std::optional<QByteArray> payload;
     QUdpSocket sendSocket;
     sendSocket.setProxy(QNetworkProxy::NoProxy);
     for (const QNetworkInterface &iface : QNetworkInterface::allInterfaces()) {
@@ -239,23 +241,18 @@ void LanLinkProvider::sendUdpDiscoveryPacket(const QList<QHostAddress> &addresse
             for (const QNetworkAddressEntry &ifaceAddress : iface.addressEntries()) {
                 QHostAddress sourceAddress = ifaceAddress.ip();
                 if (sourceAddress.protocol() == QAbstractSocket::IPv4Protocol && sourceAddress != QHostAddress::LocalHost) {
+                    if (!payload) {
+                        payload = KdeConnectConfig::instance().deviceInfo().toUdpDiscoveryPacket(m_tcpPort).serialize();
+                    }
                     qCDebug(KDECONNECT_CORE) << "Broadcasting as" << sourceAddress;
                     sendSocket.bind(sourceAddress);
-                    sendUdpDiscoveryPacket(sendSocket, addresses);
+                    for (const auto &address : addresses) {
+                        sendSocket.writeDatagram(*payload, address, UDP_PORT);
+                    }
                     sendSocket.close();
                 }
             }
         }
-    }
-}
-
-void LanLinkProvider::sendUdpDiscoveryPacket(QUdpSocket &socket, const QList<QHostAddress> &addresses)
-{
-    DeviceInfo myDeviceInfo = KdeConnectConfig::instance().deviceInfo();
-    NetworkPacket discoveryPacket = myDeviceInfo.toUdpDiscoveryPacket(m_tcpPort);
-    const QByteArray payload = discoveryPacket.serialize();
-    for (auto &address : addresses) {
-        socket.writeDatagram(payload, address, UDP_PORT);
     }
 }
 

@@ -97,7 +97,6 @@ private:
     void addLink(QSslSocket *socket, const DeviceInfo &deviceInfo);
     QList<QHostAddress> getBroadcastAddresses();
     void sendUdpDiscoveryPacket(const QList<QHostAddress> &addresses);
-    void sendUdpDiscoveryPacket(QUdpSocket &socket, const QList<QHostAddress> &addresses);
     void broadcastUdpDiscoveryPacket();
     bool isProtocolDowngrade(const QString &deviceId, int protocolVersion) const;
     bool rateLimitByIp(const QHostAddress &address);
