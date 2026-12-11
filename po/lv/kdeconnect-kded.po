@@ -55,7 +55,7 @@ msgstr "Noraidīt"
 #: kdeconnectd.cpp:76 kdeconnectd.cpp:78
 #, kde-format
 msgid "KDE Connect Daemon"
-msgstr "„KDE Conncect“ dēmons"
+msgstr "„KDE Connect“ dēmons"
 
 #: kdeconnectd.cpp:80
 #, kde-format

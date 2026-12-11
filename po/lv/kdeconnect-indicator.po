@@ -86,7 +86,7 @@ msgstr "„KDE Connect“ indikators"
 #: main.cpp:87
 #, kde-format
 msgid "KDE Connect Indicator tool"
-msgstr "KDE Connect indikatora rīks"
+msgstr "„KDE Connect“ indikatora rīks"
 
 #: main.cpp:89
 #, kde-format
@@ -111,7 +111,7 @@ msgstr "Atvērt lietotni"
 #: main.cpp:159
 #, kde-format
 msgid "Pairing requests"
-msgstr "Sapārošanas pieprasījums"
+msgstr "Sapārošanas pieprasījumi"
 
 #: main.cpp:165
 #, kde-format

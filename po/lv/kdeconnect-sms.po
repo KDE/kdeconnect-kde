@@ -139,8 +139,8 @@ msgstr "Nav pieejamu ierīču"
 msgid ""
 "No new messages can be sent or received, but you can browse cached content"
 msgstr ""
-"Nav saņemti vai nosūtīti jauni ziņojumi, tomēr varat pārlūkot kešatmiņā "
-"uzkrāto saturu"
+"Jaunus ziņojumus nevar nosūtīt vai saņemt, tomēr varat pārlūkot kešatmiņā "
+"saglabāto saturu"
 
 #: qml/ConversationList.qml:49
 #, kde-format
