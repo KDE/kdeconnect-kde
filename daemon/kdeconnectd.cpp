@@ -29,6 +29,26 @@
 #include "kdeconnect-version.h"
 #include <core/processhelper.h>
 
+#if defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+static void warnIfNoGraphicalEnvironment(int argc, char **argv)
+{
+    if (qEnvironmentVariableIsSet("QT_QPA_PLATFORM")) {
+        return;
+    }
+    for (int i = 0; i < argc; i++) {
+        if (qstrcmp(argv[i], "-platform") == 0 || qstrcmp(argv[i], "--platform") == 0 || QByteArray(argv[i]).startsWith("-platform=")
+            || QByteArray(argv[i]).startsWith("--platform=")) {
+            return;
+        }
+    }
+    // libwayland falls back to the wayland-0 socket if WAYLAND_DISPLAY is not set
+    if (qgetenv("XDG_SESSION_TYPE") != "wayland" && !qEnvironmentVariableIsSet("WAYLAND_DISPLAY") && !qEnvironmentVariableIsSet("DISPLAY")) {
+        qWarning("Failed to detect a graphical environment. If you are trying to use KDE Connect without a UI, please run: QT_QPA_PLATFORM=offscreen %s",
+                 argv[0]);
+    }
+}
+#endif
+
 int main(int argc, char *argv[])
 {
 #ifdef Q_OS_WIN
@@ -39,6 +59,9 @@ int main(int argc, char *argv[])
     }
 #endif
 
+#if defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+    warnIfNoGraphicalEnvironment(argc, argv);
+#endif
     QGuiApplication::setQuitLockEnabled(false);
 
     // kdeconnectd is autostarted, so disable session management to speed up startup
