@@ -29,29 +29,6 @@
 #include "kdeconnect-version.h"
 #include <core/processhelper.h>
 
-// Copied from plasma-workspace/libkworkspace/kworkspace.cpp
-static void detectPlatform(int argc, char **argv)
-{
-    if (qEnvironmentVariableIsSet("QT_QPA_PLATFORM")) {
-        return;
-    }
-    for (int i = 0; i < argc; i++) {
-        if (qstrcmp(argv[i], "-platform") == 0 || qstrcmp(argv[i], "--platform") == 0 || QByteArray(argv[i]).startsWith("-platform=")
-            || QByteArray(argv[i]).startsWith("--platform=")) {
-            return;
-        }
-    }
-    const QByteArray sessionType = qgetenv("XDG_SESSION_TYPE");
-    if (sessionType.isEmpty()) {
-        return;
-    }
-    if (qstrcmp(sessionType.constData(), "wayland") == 0) {
-        qputenv("QT_QPA_PLATFORM", "wayland");
-    } else if (qstrcmp(sessionType.constData(), "x11") == 0) {
-        qputenv("QT_QPA_PLATFORM", "xcb");
-    }
-}
-
 int main(int argc, char *argv[])
 {
 #ifdef Q_OS_WIN
@@ -62,7 +39,6 @@ int main(int argc, char *argv[])
     }
 #endif
 
-    detectPlatform(argc, argv);
     QGuiApplication::setQuitLockEnabled(false);
 
     // kdeconnectd is autostarted, so disable session management to speed up startup
