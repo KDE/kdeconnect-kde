@@ -80,12 +80,23 @@ void NotificationsModel::setDeviceId(const QString &deviceId)
     Q_EMIT deviceIdChanged(deviceId);
 }
 
-NotificationDbusInterface *NotificationsModel::createNotificationInterface(const QString &id)
+NotificationsModel::NotificationData NotificationsModel::createNotification(const QString &id)
 {
-    NotificationDbusInterface *dbusInterface = new NotificationDbusInterface(m_deviceId, id, this);
-    m_data.insert(dbusInterface, NotificationData());
-    fetchNotificationData(dbusInterface);
-    return dbusInterface;
+    NotificationData data;
+    data.dbusInterface = new NotificationDbusInterface(m_deviceId, id, this);
+    fetchNotificationData(data.dbusInterface);
+    return data;
+}
+
+int NotificationsModel::rowForId(const QString &id) const
+{
+    for (int i = 0; i < m_notifications.size(); ++i) {
+        // notificationId() is not a dbus call, this is okay to do in a loop
+        if (m_notifications[i].dbusInterface->notificationId() == id) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 void NotificationsModel::fetchNotificationData(NotificationDbusInterface *notification)
@@ -105,12 +116,12 @@ void NotificationsModel::fetchNotificationData(NotificationDbusInterface *notifi
             qCWarning(KDECONNECT_MODELS) << "Could not read notification" << notification->notificationId() << reply.error();
             return;
         }
-        const int row = m_notificationList.indexOf(notification);
+        const int row = rowForId(notification->notificationId());
         if (row < 0) {
             return;
         }
         const QVariantMap properties = reply.value();
-        NotificationData &data = m_data[notification];
+        NotificationData &data = m_notifications[row];
         data.internalId = properties.value(QStringLiteral("internalId")).toString();
         data.appName = properties.value(QStringLiteral("appName")).toString();
         data.ticker = properties.value(QStringLiteral("ticker")).toString();
@@ -126,22 +137,20 @@ void NotificationsModel::fetchNotificationData(NotificationDbusInterface *notifi
 void NotificationsModel::notificationAdded(const QString &id)
 {
     beginInsertRows(QModelIndex(), 0, 0);
-    m_notificationList.prepend(createNotificationInterface(id));
+    m_notifications.prepend(createNotification(id));
     endInsertRows();
 }
 
 void NotificationsModel::notificationRemoved(const QString &id)
 {
-    for (int i = 0; i < m_notificationList.size(); ++i) {
-        if (m_notificationList[i]->notificationId() == id) {
-            beginRemoveRows(QModelIndex(), i, i);
-            m_data.remove(m_notificationList[i]);
-            m_notificationList.takeAt(i)->deleteLater();
-            endRemoveRows();
-            return;
-        }
+    const int row = rowForId(id);
+    if (row < 0) {
+        qCWarning(KDECONNECT_MODELS) << "Attempted to remove unknown notification: " << id;
+        return;
     }
-    qCWarning(KDECONNECT_MODELS) << "Attempted to remove unknown notification: " << id;
+    beginRemoveRows(QModelIndex(), row, row);
+    m_notifications.takeAt(row).dbusInterface->deleteLater();
+    endRemoveRows();
 }
 
 void NotificationsModel::refreshNotificationList()
@@ -181,19 +190,18 @@ void NotificationsModel::receivedNotifications(QDBusPendingCallWatcher *watcher)
 
     beginInsertRows(QModelIndex(), 0, notificationIds.size() - 1);
     for (const QString &notificationId : notificationIds) {
-        m_notificationList.append(createNotificationInterface(notificationId));
+        m_notifications.append(createNotification(notificationId));
     }
     endInsertRows();
 }
 
 QVariant NotificationsModel::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid() || index.row() < 0 || index.row() >= m_notificationList.count()) {
+    if (!index.isValid() || index.row() < 0 || index.row() >= m_notifications.count()) {
         return QVariant();
     }
 
-    NotificationDbusInterface *notification = m_notificationList[index.row()];
-    const NotificationData data = m_data.value(notification);
+    const NotificationData &data = m_notifications[index.row()];
 
     switch (role) {
     case IconModelRole:
@@ -207,7 +215,7 @@ QVariant NotificationsModel::data(const QModelIndex &index, int role) const
     case AppNameModelRole:
         return data.appName;
     case DbusInterfaceRole:
-        return QVariant::fromValue<QObject *>(notification);
+        return QVariant::fromValue<QObject *>(data.dbusInterface);
     case DismissableModelRole:
         return data.dismissable;
     case RepliableModelRole:
@@ -230,11 +238,11 @@ NotificationDbusInterface *NotificationsModel::getNotification(const QModelIndex
     }
 
     int row = index.row();
-    if (row < 0 || row >= m_notificationList.size()) {
+    if (row < 0 || row >= m_notifications.size()) {
         return nullptr;
     }
 
-    return m_notificationList[row];
+    return m_notifications[row].dbusInterface;
 }
 
 int NotificationsModel::rowCount(const QModelIndex &parent) const
@@ -244,7 +252,7 @@ int NotificationsModel::rowCount(const QModelIndex &parent) const
         return 0;
     }
 
-    return m_notificationList.count();
+    return m_notifications.count();
 }
 
 bool NotificationsModel::isAnyDismissable() const
@@ -254,7 +262,7 @@ bool NotificationsModel::isAnyDismissable() const
 
 void NotificationsModel::updateAnyDismissable()
 {
-    const bool anyDismissable = std::any_of(m_data.cbegin(), m_data.cend(), [](const NotificationData &data) {
+    const bool anyDismissable = std::any_of(m_notifications.cbegin(), m_notifications.cend(), [](const NotificationData &data) {
         return data.dismissable;
     });
     if (anyDismissable != m_anyDismissable) {
@@ -265,31 +273,30 @@ void NotificationsModel::updateAnyDismissable()
 
 void NotificationsModel::dismissAll()
 {
-    for (NotificationDbusInterface *notification : std::as_const(m_notificationList)) {
-        if (m_data.value(notification).dismissable) {
-            notification->dismiss();
+    for (const NotificationData &data : std::as_const(m_notifications)) {
+        if (data.dismissable) {
+            data.dbusInterface->dismiss();
         }
     }
 }
 
 void NotificationsModel::clearNotifications()
 {
-    if (!m_notificationList.isEmpty()) {
-        beginRemoveRows(QModelIndex(), 0, m_notificationList.size() - 1);
-        qDeleteAll(m_notificationList);
-        m_notificationList.clear();
-        m_data.clear();
+    if (!m_notifications.isEmpty()) {
+        beginRemoveRows(QModelIndex(), 0, m_notifications.size() - 1);
+        for (const NotificationData &data : std::as_const(m_notifications)) {
+            delete data.dbusInterface;
+        }
+        m_notifications.clear();
         endRemoveRows();
     }
 }
 
 void NotificationsModel::notificationUpdated(const QString &id)
 {
-    for (NotificationDbusInterface *notification : std::as_const(m_notificationList)) {
-        if (notification->notificationId() == id) {
-            fetchNotificationData(notification);
-            return;
-        }
+    const int row = rowForId(id);
+    if (row >= 0) {
+        fetchNotificationData(m_notifications[row].dbusInterface);
     }
 }
 

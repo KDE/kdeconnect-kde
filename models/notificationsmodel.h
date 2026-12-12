@@ -71,6 +71,7 @@ Q_SIGNALS:
 
 private:
     struct NotificationData {
+        NotificationDbusInterface *dbusInterface = nullptr;
         QString internalId;
         QString appName;
         QString ticker;
@@ -82,12 +83,12 @@ private:
     };
 
     void updateAnyDismissable();
-    NotificationDbusInterface *createNotificationInterface(const QString &id);
+    NotificationData createNotification(const QString &id);
+    int rowForId(const QString &id) const;
     void fetchNotificationData(NotificationDbusInterface *notification);
 
     DeviceNotificationsDbusInterface *m_dbusInterface;
-    QList<NotificationDbusInterface *> m_notificationList;
-    QHash<NotificationDbusInterface *, NotificationData> m_data;
+    QList<NotificationData> m_notifications;
     bool m_anyDismissable = false;
     QString m_deviceId;
 };
