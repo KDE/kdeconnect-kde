@@ -718,8 +718,13 @@ Announcer::Announcer(const QString &instanceName, const QString &serviceType, ui
         self.serviceType.append('.');
     }
     self.serviceInstance = instanceName.toLatin1() + '.' + self.serviceType;
-    self.hostname = QHostInfo::localHostName().toLatin1();
-    self.hostname.append(self.hostname.endsWith(".local") ? "." : ".local.");
+    QString hostname = QHostInfo::localHostName();
+    if (hostname.endsWith(QLatin1String(".local"))) {
+        hostname.chop(6);
+    }
+    // DNS labels can't be longer than 63 bytes
+    hostname.truncate(63);
+    self.hostname = hostname.toLatin1() + ".local.";
     self.port = port;
     detectHostAddresses();
 }
