@@ -117,6 +117,10 @@ void NotificationsPlugin::addNotification(Notification *noti)
     m_notifications[publicId] = noti;
     m_internalIdToPublicId[internalId] = publicId;
 
+    connect(noti, &Notification::ready, this, [this, publicId] {
+        Q_EMIT notificationUpdated(publicId);
+    });
+
     QDBusConnection::sessionBus().registerObject(device()->dbusPath() + QStringLiteral("/notifications/") + publicId,
                                                  noti,
                                                  QDBusConnection::ExportScriptableContents);
