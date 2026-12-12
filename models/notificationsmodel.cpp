@@ -72,6 +72,7 @@ void NotificationsModel::setDeviceId(const QString &deviceId)
 
     connect(m_dbusInterface, &OrgKdeKdeconnectDeviceNotificationsInterface::notificationPosted, this, &NotificationsModel::notificationAdded);
     connect(m_dbusInterface, &OrgKdeKdeconnectDeviceNotificationsInterface::notificationRemoved, this, &NotificationsModel::notificationRemoved);
+    connect(m_dbusInterface, &OrgKdeKdeconnectDeviceNotificationsInterface::notificationUpdated, this, &NotificationsModel::notificationUpdated);
     connect(m_dbusInterface, &OrgKdeKdeconnectDeviceNotificationsInterface::allNotificationsRemoved, this, &NotificationsModel::clearNotifications);
 
     refreshNotificationList();
@@ -82,7 +83,6 @@ void NotificationsModel::setDeviceId(const QString &deviceId)
 NotificationDbusInterface *NotificationsModel::createNotificationInterface(const QString &id)
 {
     NotificationDbusInterface *dbusInterface = new NotificationDbusInterface(m_deviceId, id, this);
-    connect(dbusInterface, &NotificationDbusInterface::ready, this, &NotificationsModel::notificationUpdated);
     m_data.insert(dbusInterface, NotificationData());
     fetchNotificationData(dbusInterface);
     return dbusInterface;
@@ -283,13 +283,14 @@ void NotificationsModel::clearNotifications()
     }
 }
 
-void NotificationsModel::notificationUpdated()
+void NotificationsModel::notificationUpdated(const QString &id)
 {
-    NotificationDbusInterface *notification = qobject_cast<NotificationDbusInterface *>(sender());
-    if (!notification || !m_notificationList.contains(notification)) {
-        return;
+    for (NotificationDbusInterface *notification : std::as_const(m_notificationList)) {
+        if (notification->notificationId() == id) {
+            fetchNotificationData(notification);
+            return;
+        }
     }
-    fetchNotificationData(notification);
 }
 
 #include "moc_notificationsmodel.cpp"
