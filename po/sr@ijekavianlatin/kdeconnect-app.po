@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-24 01:03+0000\n"
-"PO-Revision-Date: 2026-11-16 12:41+0100\n"
+"PO-Revision-Date: 2026-12-11 18:18+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@ijekavianlatin\n"
@@ -95,22 +95,22 @@ msgstr "nepoznato"
 #: qml/ConnectivityInfo.qml:34
 #, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "SIM %1"
 
 #: qml/ConnectivityInfo.qml:36
 #, kde-format
 msgid "%1: No signal"
-msgstr ""
+msgstr "%1: nema signala"
 
 #: qml/ConnectivityInfo.qml:37
 #, kde-format
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: qml/ConnectivityInfo.qml:44
 #, kde-format
 msgid "No signal"
-msgstr ""
+msgstr "Nema signala"
 
 #: qml/DevicePage.qml:54
 #, kde-format
@@ -511,9 +511,3 @@ msgstr "Program KDE‑konekcije za iOS"
 #, kde-format
 msgid "App Store"
 msgstr "App Store"
-
-#~ msgid "Mobile Network: No signal"
-#~ msgstr "Mobilna mreža: nema signala"
-
-#~ msgid "Mobile Network: %1"
-#~ msgstr "Mobilna mreža: %1"
