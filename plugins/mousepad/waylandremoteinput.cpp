@@ -515,7 +515,9 @@ bool WaylandRemoteInput::handlePacket(const NetworkPacket &np)
     const bool isSingleHold = np.get<bool>(QStringLiteral("singlehold"), false);
     const bool isSingleRelease = np.get<bool>(QStringLiteral("singlerelease"), false);
     const bool isScroll = np.get<bool>(QStringLiteral("scroll"), false);
-    const QString key = np.get<QString>(QStringLiteral("key"), QLatin1String(""));
+    QString key = np.get<QString>(QStringLiteral("key"), QLatin1String(""));
+    // Some clients send "\0" for keys without a character, which libeis rejects
+    key.remove(QChar(u'\0'));
     const int specialKey = np.get<int>(QStringLiteral("specialKey"), 0);
     bool validSpecialKey = (specialKey > 0 && specialKey < (int)std::size(SpecialKeysMap));
 
