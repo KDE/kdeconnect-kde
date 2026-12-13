@@ -279,6 +279,7 @@ void RemoteDesktopSession::connectToEi(int fd)
 void RemoteDesktopSession::handleEiEvents()
 {
     ei_dispatch(m_ei);
+    bool connected = true;
     while (auto event = ei_get_event(m_ei)) {
         const auto type = ei_event_get_type(event);
         switch (type) {
@@ -287,6 +288,7 @@ void RemoteDesktopSession::handleEiEvents()
             break;
         case EI_EVENT_DISCONNECT:
             qCWarning(KDECONNECT_PLUGIN_MOUSEPAD) << "Disconnected from ei";
+            connected = false;
             break;
         case EI_EVENT_SEAT_ADDED: {
             auto seat = ei_event_get_seat(event);
@@ -368,6 +370,10 @@ void RemoteDesktopSession::handleEiEvents()
             break;
         }
         ei_event_unref(event);
+    }
+    if (!connected) {
+        // Start over, a new session will be created on the next packet
+        resetSession();
     }
 }
 
