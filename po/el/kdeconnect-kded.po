@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-13 01:12+0000\n"
 "PO-Revision-Date: 2021-06-14 15:47+0300\n"
 "Last-Translator: Stelios <sstavra@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -52,17 +52,17 @@ msgstr "Αποδοχή"
 msgid "Reject"
 msgstr "Απόρριψη"
 
-#: kdeconnectd.cpp:76 kdeconnectd.cpp:78
+#: kdeconnectd.cpp:75 kdeconnectd.cpp:77
 #, kde-format
 msgid "KDE Connect Daemon"
 msgstr "Δαίμων KDE Connect"
 
-#: kdeconnectd.cpp:80
+#: kdeconnectd.cpp:79
 #, fuzzy, kde-format
 msgid "© 2015–2025 KDE Connect Team"
 msgstr "© 2015–2025 Ομάδα του KDE Connect"
 
-#: kdeconnectd.cpp:106
+#: kdeconnectd.cpp:105
 #, kde-format
 msgid "Replace an existing instance"
 msgstr "Αντικατάσταση μιας υπάρχουσας εκτελούμενης διεργασίας"

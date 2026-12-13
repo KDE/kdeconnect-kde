@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kded\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-13 01:12+0000\n"
 "PO-Revision-Date: 2026-11-16 12:41+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -53,17 +53,17 @@ msgstr "Прихвати"
 msgid "Reject"
 msgstr "Одбаци"
 
-#: kdeconnectd.cpp:76 kdeconnectd.cpp:78
+#: kdeconnectd.cpp:75 kdeconnectd.cpp:77
 #, kde-format
 msgid "KDE Connect Daemon"
 msgstr "КДЕ‑конекцијин демон"
 
-#: kdeconnectd.cpp:80
+#: kdeconnectd.cpp:79
 #, kde-format
 msgid "© 2015–2025 KDE Connect Team"
 msgstr "© 2015–2025, тим КДЕ‑конекције"
 
-#: kdeconnectd.cpp:106
+#: kdeconnectd.cpp:105
 #, kde-format
 msgid "Replace an existing instance"
 msgstr "Замени постојећи примерак"

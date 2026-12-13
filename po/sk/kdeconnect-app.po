@@ -95,22 +95,22 @@ msgstr "Neznáme"
 #: qml/ConnectivityInfo.qml:34
 #, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "SIM %1"
 
 #: qml/ConnectivityInfo.qml:36
 #, kde-format
 msgid "%1: No signal"
-msgstr ""
+msgstr "%1: žiadny signál"
 
 #: qml/ConnectivityInfo.qml:37
 #, kde-format
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: qml/ConnectivityInfo.qml:44
 #, kde-format
 msgid "No signal"
-msgstr ""
+msgstr "Žiadny signál"
 
 #: qml/DevicePage.qml:54
 #, kde-format

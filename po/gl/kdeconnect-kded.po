@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-13 01:12+0000\n"
 "PO-Revision-Date: 2025-06-19 09:41+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.gal>\n"
 "Language-Team: Proxecto Trasno (proxecto@trasno.gal)\n"
@@ -52,17 +52,17 @@ msgstr "Aceptar"
 msgid "Reject"
 msgstr "Rexeitar"
 
-#: kdeconnectd.cpp:76 kdeconnectd.cpp:78
+#: kdeconnectd.cpp:75 kdeconnectd.cpp:77
 #, kde-format
 msgid "KDE Connect Daemon"
 msgstr "Servizo de KDE Connect"
 
-#: kdeconnectd.cpp:80
+#: kdeconnectd.cpp:79
 #, kde-format
 msgid "© 2015–2025 KDE Connect Team"
 msgstr "© 2015-2025 Equipo de KDE Connect"
 
-#: kdeconnectd.cpp:106
+#: kdeconnectd.cpp:105
 #, kde-format
 msgid "Replace an existing instance"
 msgstr "Substituír unha instancia existente"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-13 01:12+0000\n"
 "PO-Revision-Date: 2025-06-26 10:43+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -53,17 +53,17 @@ msgstr "اقبل"
 msgid "Reject"
 msgstr "ارفض"
 
-#: kdeconnectd.cpp:76 kdeconnectd.cpp:78
+#: kdeconnectd.cpp:75 kdeconnectd.cpp:77
 #, kde-format
 msgid "KDE Connect Daemon"
 msgstr "عفريت جسر كِيدِي"
 
-#: kdeconnectd.cpp:80
+#: kdeconnectd.cpp:79
 #, kde-format
 msgid "© 2015–2025 KDE Connect Team"
 msgstr "© 2015–2025 فريق جسر كِيدِي"
 
-#: kdeconnectd.cpp:106
+#: kdeconnectd.cpp:105
 #, kde-format
 msgid "Replace an existing instance"
 msgstr "استبدل نسخة موجودة"

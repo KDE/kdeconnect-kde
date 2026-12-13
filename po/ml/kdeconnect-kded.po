@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-13 01:12+0000\n"
 "PO-Revision-Date: 2020-02-02 13:49+0000\n"
 "Last-Translator: Subin Siby <subins2000@gmail.com>\n"
 "Language-Team: SMC <smc.org.in>\n"
@@ -50,17 +50,17 @@ msgstr "സ്വീകരിക്കുക"
 msgid "Reject"
 msgstr "നിരസിക്കുക"
 
-#: kdeconnectd.cpp:76 kdeconnectd.cpp:78
+#: kdeconnectd.cpp:75 kdeconnectd.cpp:77
 #, kde-format
 msgid "KDE Connect Daemon"
 msgstr "കെ.ഡി.ഇ കണക്ട് ഡീമണ്‍"
 
-#: kdeconnectd.cpp:80
+#: kdeconnectd.cpp:79
 #, kde-format
 msgid "© 2015–2025 KDE Connect Team"
 msgstr ""
 
-#: kdeconnectd.cpp:106
+#: kdeconnectd.cpp:105
 #, kde-format
 msgid "Replace an existing instance"
 msgstr "നിലവിലുള്ള ജാലകത്തിനെ പകരം വക്കുക"
