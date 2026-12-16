@@ -18,8 +18,8 @@
 #include "lanlinkprovider.h"
 #include "plugins/share/shareplugin.h"
 
-// This is a huge size for a single packet, but I'm being conservative given there wasn't a limit before and I don't want to break things
 static const int MAX_PACKET_SIZE = 32 * 1024 * 1024;
+static const int MAX_UNPAIRED_PACKET_SIZE = 64 * 1024;
 
 LanDeviceLink::LanDeviceLink(const DeviceInfo &deviceInfo, LanLinkProvider *parent, QSslSocket *socket)
     : DeviceLink(deviceInfo.id, parent)
@@ -119,9 +119,16 @@ bool LanDeviceLink::sendPacket(NetworkPacket &np)
 
 void LanDeviceLink::dataReceived()
 {
-    if (!m_socket->canReadLine() && m_socket->bytesAvailable() > MAX_PACKET_SIZE) {
-        qCWarning(KDECONNECT_CORE) << "Discarding packet that's too large";
-        m_socket->readAll();
+    if (!m_socket->canReadLine() && m_socket->bytesAvailable() > MAX_UNPAIRED_PACKET_SIZE) {
+        if (!KdeConnectConfig::instance().trustedDevices().contains(deviceId())) {
+            qCWarning(KDECONNECT_CORE) << "Packet from unpaired device is too large, closing connection" << deviceId();
+            m_socket->abort();
+            return;
+        }
+        if (m_socket->bytesAvailable() > MAX_PACKET_SIZE) {
+            qCWarning(KDECONNECT_CORE) << "Discarding packet that's too large";
+            m_socket->readAll();
+        }
     }
     while (m_socket->canReadLine()) {
         const QByteArray serializedPacket = m_socket->readLine();
