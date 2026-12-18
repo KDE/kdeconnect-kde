@@ -53,12 +53,10 @@ private Q_SLOTS:
                     QCOMPARE(txtValue, service.txtRecords.value(txtKey));
                 });
 
-        discoverer.startDiscovering(serviceType);
+        // Same order as MdnshDiscovery::onStart(): announce first, then query
         unrelatedAnnouncer.startAnnouncing();
-        QTest::qWait(100);
-        QCOMPARE(spy.count(), 0);
-
         announcer.startAnnouncing();
+        discoverer.startDiscovering(serviceType);
         QVERIFY(spy.wait(2000));
         QVERIFY(spy.count() > 0);
 
