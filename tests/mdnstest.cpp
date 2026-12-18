@@ -11,6 +11,7 @@
 #include <QStandardPaths>
 #include <QTest>
 
+#include "core/backends/lan/mdns.h"
 #include "core/backends/lan/mdnsh_wrapper.h"
 #include "kdeconnect-version.h"
 
@@ -38,6 +39,9 @@ private Q_SLOTS:
         MdnshWrapper::Announcer unrelatedAnnouncer(QStringLiteral("unrelated"), QStringLiteral("_unrelated._udp.local"), 1234);
 
         MdnshWrapper::Discoverer discoverer;
+        // Multicast responses are received by the announcers, which listen on the mDNS port
+        connect(&announcer, &MdnshWrapper::Announcer::responseReceived, &discoverer, &MdnshWrapper::Discoverer::handleResponse);
+        connect(&unrelatedAnnouncer, &MdnshWrapper::Announcer::responseReceived, &discoverer, &MdnshWrapper::Discoverer::handleResponse);
 
         QSignalSpy spy(&discoverer, &MdnshWrapper::Discoverer::serviceFound);
 
@@ -57,11 +61,116 @@ private Q_SLOTS:
         unrelatedAnnouncer.startAnnouncing();
         announcer.startAnnouncing();
         discoverer.startDiscovering(serviceType);
+        // The answer is received several times (once per Discoverer socket) but reported once
         QVERIFY(spy.wait(2000));
-        QVERIFY(spy.count() > 0);
+        QTest::qWait(100);
+        QCOMPARE(spy.count(), 1);
 
+        // Repeated responses for a known service are not reported again
+        announcer.sendMulticastAnnounce(false);
+        QTest::qWait(100);
+        QCOMPARE(spy.count(), 1);
+
+        // Goodbye records are not reported as discoveries (unrelatedAnnouncer is still listening)
+        announcer.stopAnnouncing();
+        QTest::qWait(100);
+        QCOMPARE(spy.count(), 1);
+
+        // After a goodbye, the service is reported again when it comes back
+        announcer.startAnnouncing();
+        QVERIFY(spy.wait(2000));
+        QTest::qWait(100);
+        QCOMPARE(spy.count(), 2);
+
+        announcer.stopAnnouncing();
         unrelatedAnnouncer.stopAnnouncing();
         discoverer.stopDiscovering();
+    }
+
+    void testAnnounceAfterDiscover()
+    {
+        // A device that starts after our query was sent is found through its announcement
+        QString serviceType = QStringLiteral("_test._udp.local");
+
+        MdnshWrapper::Announcer announcer(QStringLiteral("myinstance"), serviceType, 1716);
+        MdnshWrapper::Announcer unrelatedAnnouncer(QStringLiteral("unrelated"), QStringLiteral("_unrelated._udp.local"), 1234);
+
+        MdnshWrapper::Discoverer discoverer;
+        connect(&announcer, &MdnshWrapper::Announcer::responseReceived, &discoverer, &MdnshWrapper::Discoverer::handleResponse);
+        connect(&unrelatedAnnouncer, &MdnshWrapper::Announcer::responseReceived, &discoverer, &MdnshWrapper::Discoverer::handleResponse);
+
+        QSignalSpy spy(&discoverer, &MdnshWrapper::Discoverer::serviceFound);
+
+        discoverer.startDiscovering(serviceType);
+        unrelatedAnnouncer.startAnnouncing();
+        QTest::qWait(100);
+        QCOMPARE(spy.count(), 0);
+
+        // The announcement is received several times (IPv4 and IPv6, by both announcers) but reported once
+        announcer.startAnnouncing();
+        QVERIFY(spy.wait(2000));
+        QTest::qWait(100);
+        QCOMPARE(spy.count(), 1);
+
+        announcer.stopAnnouncing();
+        unrelatedAnnouncer.stopAnnouncing();
+        discoverer.stopDiscovering();
+    }
+
+    void testAnswerToQuery()
+    {
+        QString serviceType = QStringLiteral("_test._udp.local");
+        QByteArray serviceTypeBytes = serviceType.toLatin1() + '.';
+
+        MdnshWrapper::Announcer announcer(QStringLiteral("myinstance"), serviceType, 1716);
+        MdnshWrapper::Announcer otherAnnouncer(QStringLiteral("other"), QStringLiteral("_other._udp.local"), 1234);
+
+        MdnshWrapper::Discoverer discoverer;
+        connect(&otherAnnouncer, &MdnshWrapper::Announcer::responseReceived, &discoverer, &MdnshWrapper::Discoverer::handleResponse);
+
+        QSignalSpy spy(&discoverer, &MdnshWrapper::Discoverer::serviceFound);
+
+        announcer.startAnnouncing();
+        otherAnnouncer.startAnnouncing();
+
+        // Sent from the mDNS port, so it asks for a multicast answer (on some systems, like macOS, the
+        // queries sent by the Discoverer from other ports don't reach announcers on the same host)
+        sockaddr_in sockAddr;
+        memset(&sockAddr, 0, sizeof(sockAddr));
+        sockAddr.sin_family = AF_INET;
+        sockAddr.sin_port = htons(MDNS_PORT);
+#ifdef __APPLE__
+        sockAddr.sin_len = sizeof(sockAddr);
+#endif
+        int querySocket = mdns_socket_open_ipv4(&sockAddr);
+        QVERIFY(querySocket >= 0);
+        char buffer[2048];
+        auto sendQuery = [&]() {
+            QVERIFY(mdns_query_send(querySocket, MDNS_RECORDTYPE_PTR, serviceTypeBytes.constData(), serviceTypeBytes.size(), buffer, sizeof(buffer), 0) >= 0);
+        };
+
+        // The answers to the Discoverer's own query may or may not arrive, depending on the system
+        discoverer.startDiscovering(serviceType);
+        QTest::qWait(200);
+        int count = spy.count();
+        QVERIFY(count <= 1);
+
+        // A new query reports the service once, even if it's in the cache and answers arrive on several sockets
+        discoverer.sendQuery(serviceType);
+        sendQuery();
+        QVERIFY(spy.wait(2000));
+        QTest::qWait(200);
+        QCOMPARE(spy.count(), count + 1);
+
+        // Answers and announcements in the same burst are not reported again
+        sendQuery();
+        announcer.sendMulticastAnnounce(false);
+        QTest::qWait(200);
+        QCOMPARE(spy.count(), count + 1);
+
+        mdns_socket_close(querySocket);
+        discoverer.stopDiscovering();
+        otherAnnouncer.stopAnnouncing();
         announcer.stopAnnouncing();
     }
 

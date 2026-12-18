@@ -96,6 +96,10 @@ public:
 
     void sendMulticastAnnounce(bool isGoodbye);
 
+Q_SIGNALS:
+    // Responses received via multicast on the mDNS port, which the Discoverer doesn't listen to
+    void responseReceived(const MdnshWrapper::Discoverer::MdnsService &service);
+
 public Q_SLOTS:
     // notify that network interfaces changed since the creation of this Announcer
     void onNetworkChange()
