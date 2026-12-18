@@ -230,8 +230,7 @@ private Q_SLOTS:
         QTemporaryFile temporaryFile;
         QVERIFY(temporaryFile.open());
         const QString missingFilePath = temporaryFile.fileName();
-        temporaryFile.close();
-        QVERIFY(QFile::remove(missingFilePath));
+        QVERIFY(temporaryFile.remove());
 
         QSharedPointer<QFile> input(new QFile(missingFilePath));
         NetworkPacket packet(PACKET_TYPE_SHARE_REQUEST);

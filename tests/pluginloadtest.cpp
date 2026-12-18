@@ -8,7 +8,6 @@
 #include <QSignalSpy>
 #include <QSocketNotifier>
 #include <QStandardPaths>
-#include <QTemporaryFile>
 #include <QTest>
 
 #include "core/daemon.h"
