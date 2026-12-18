@@ -80,7 +80,26 @@ static sockaddr_in6 qHostAddressToSockaddr6(QHostAddress hostAddress)
 // Multicast DNS packets can be up to 9000 bytes (RFC 6762 section 17)
 static const size_t maxReceivedPacketSize = 9000;
 
-// Callback that handles responses to a query
+// Records of one received packet, grouped by owner name so packets that contain several services can be split
+struct MdnsRecords {
+    struct Ptr {
+        QString serviceType; // ie: "_<service-type>._tcp.local."
+        QString instanceKey; // lowercase "<instance-name>._<service-type>._tcp.local."
+        QString name; // The instance-name part
+    };
+    struct Srv {
+        QString hostnameKey; // lowercase "<hostname>.local."
+        uint16_t port;
+    };
+    QVector<Ptr> ptrs;
+    QHash<QString, Srv> srvs; // by instance
+    QHash<QString, QMap<QString, QString>> txts; // by instance
+    QHash<QString, QVector<QHostAddress>> addresses; // by hostname
+    QHostAddress sender;
+    uint32_t senderScopeId = 0;
+};
+
+// Callback that collects the records of a response
 static int query_callback(int sock,
                           const struct sockaddr *from,
                           size_t addrlen,
@@ -100,9 +119,14 @@ static int query_callback(int sock,
     Q_UNUSED(sock);
     Q_UNUSED(addrlen);
     Q_UNUSED(query_id);
-    Q_UNUSED(entry_type);
     Q_UNUSED(rclass);
     Q_UNUSED(name_length);
+
+    MdnsRecords *records = static_cast<MdnsRecords *>(user_data);
+
+    if (entry_type == MDNS_ENTRYTYPE_QUESTION) {
+        return 0;
+    }
 
     // A TTL of zero is a goodbye record: the service is going away
     if (ttl == 0) {
@@ -112,48 +136,49 @@ static int query_callback(int sock,
     // qCDebug(KDECONNECT_CORE) << "Received DNS record of type" << recordTypeToStr(record_type) << "from socket" << sock << "with type" <<
     // entryTypeToStr(entry_type);
 
-    Discoverer::MdnsService *discoveredService = static_cast<Discoverer::MdnsService *>(user_data);
+    if (records->sender.isNull()) {
+        records->sender = QHostAddress(from);
+        if (from->sa_family == AF_INET6) {
+            records->senderScopeId = reinterpret_cast<const sockaddr_in6 *>(from)->sin6_scope_id;
+        }
+    }
+
+    char ownerBuffer[256];
+    const mdns_string_t ownerString = mdns_string_extract(data, size, &name_offset, ownerBuffer, sizeof(ownerBuffer));
+    const QString owner = QString::fromLatin1(ownerString.str, ownerString.length);
 
     switch (record_type) {
     case MDNS_RECORDTYPE_PTR: {
-        char serviceTypeBuffer[256];
-        const mdns_string_t serviceType = mdns_string_extract(data, size, &name_offset, serviceTypeBuffer, sizeof(serviceTypeBuffer));
-        discoveredService->serviceType = QString::fromLatin1(serviceType.str, serviceType.length);
-
+        char instanceBuffer[256];
+        const mdns_string_t instance = mdns_record_parse_ptr(data, size, record_offset, record_length, instanceBuffer, sizeof(instanceBuffer));
         mdns_string_pair_t instanceNamePos = mdns_get_next_substring(data, size, record_offset);
-        discoveredService->name = QString::fromLatin1((char *)data + instanceNamePos.offset, instanceNamePos.length);
-        if (discoveredService->address == QHostAddress::Null) {
-            discoveredService->address = QHostAddress(from); // In case we don't receive a A record, use from as address
-        }
+        records->ptrs.append({owner,
+                              QString::fromLatin1(instance.str, instance.length).toLower(),
+                              QString::fromLatin1((char *)data + instanceNamePos.offset, instanceNamePos.length)});
     } break;
     case MDNS_RECORDTYPE_SRV: {
-        static char nameBuffer[256];
-        mdns_record_srv_t record = mdns_record_parse_srv(data, size, record_offset, record_length, nameBuffer, sizeof(nameBuffer));
-        // We can use the IP to connect so we don't need to store the "<hostname>.local." address.
-        // discoveredService->qualifiedHostname = QString::fromLatin1(record.name.str, record.name.length);
-        discoveredService->port = record.port;
+        char hostnameBuffer[256];
+        mdns_record_srv_t record = mdns_record_parse_srv(data, size, record_offset, record_length, hostnameBuffer, sizeof(hostnameBuffer));
+        records->srvs.insert(owner.toLower(), {QString::fromLatin1(record.name.str, record.name.length).toLower(), record.port});
     } break;
     case MDNS_RECORDTYPE_A: {
         sockaddr_in addr;
         mdns_record_parse_a(data, size, record_offset, record_length, &addr);
-        discoveredService->address = QHostAddress(ntohl(addr.sin_addr.s_addr));
+        records->addresses[owner.toLower()].append(QHostAddress(ntohl(addr.sin_addr.s_addr)));
     } break;
     case MDNS_RECORDTYPE_AAAA: {
-        // Prefer IPv4 if we also got an A record, then link-local IPv6 over other IPv6 addresses
-        const QHostAddress &current = discoveredService->address;
-        if (current.isNull() || (current.protocol() == QAbstractSocket::IPv6Protocol && !current.isLinkLocal())) {
-            sockaddr_in6 addr6;
-            mdns_record_parse_aaaa(data, size, record_offset, record_length, &addr6);
-            discoveredService->address = QHostAddress(addr6.sin6_addr.s6_addr);
-        }
+        sockaddr_in6 addr6;
+        mdns_record_parse_aaaa(data, size, record_offset, record_length, &addr6);
+        records->addresses[owner.toLower()].append(QHostAddress(addr6.sin6_addr.s6_addr));
     } break;
     case MDNS_RECORDTYPE_TXT: {
-        mdns_record_txt_t records[24];
-        size_t parsed = mdns_record_parse_txt(data, size, record_offset, record_length, records, sizeof(records) / sizeof(mdns_record_txt_t));
+        mdns_record_txt_t txtRecords[24];
+        size_t parsed = mdns_record_parse_txt(data, size, record_offset, record_length, txtRecords, sizeof(txtRecords) / sizeof(mdns_record_txt_t));
+        QMap<QString, QString> &txt = records->txts[owner.toLower()];
         for (size_t itxt = 0; itxt < parsed; ++itxt) {
-            QString key = QString::fromLatin1(records[itxt].key.str, records[itxt].key.length);
-            QString value = QString::fromLatin1(records[itxt].value.str, records[itxt].value.length);
-            discoveredService->txtRecords[key] = value;
+            QString key = QString::fromLatin1(txtRecords[itxt].key.str, txtRecords[itxt].key.length);
+            QString value = QString::fromLatin1(txtRecords[itxt].value.str, txtRecords[itxt].value.length);
+            txt[key] = value;
         }
     } break;
     default:
@@ -161,14 +186,56 @@ static int query_callback(int sock,
         break;
     }
 
-    if (discoveredService->address.isLinkLocal() && discoveredService->address.scopeId().isEmpty() && from->sa_family == AF_INET6) {
-        const auto *sender = reinterpret_cast<const sockaddr_in6 *>(from);
-        if (sender->sin6_scope_id != 0) {
-            discoveredService->address.setScopeId(QString::number(sender->sin6_scope_id));
+    return 0;
+}
+
+// Prefer IPv4, then link-local IPv6
+static QHostAddress chooseAddress(const QVector<QHostAddress> &addresses)
+{
+    QHostAddress ipv4;
+    QHostAddress ipv6;
+    for (const QHostAddress &address : addresses) {
+        if (address.protocol() == QAbstractSocket::IPv4Protocol) {
+            if (ipv4.isNull()) {
+                ipv4 = address;
+            }
+        } else if (ipv6.isNull() || (address.isLinkLocal() && !ipv6.isLinkLocal())) {
+            ipv6 = address;
         }
     }
+    return ipv4.isNull() ? ipv6 : ipv4;
+}
 
-    return 0;
+// Build one service for each PTR record, using the SRV, TXT and address records that belong to it
+static QVector<Discoverer::MdnsService> servicesFromRecords(const MdnsRecords &records, const QString &receivingInterface)
+{
+    QVector<Discoverer::MdnsService> services;
+    for (const MdnsRecords::Ptr &ptr : records.ptrs) {
+        Discoverer::MdnsService service;
+        service.name = ptr.name;
+        service.serviceType = ptr.serviceType;
+        service.txtRecords = records.txts.value(ptr.instanceKey);
+
+        const auto srv = records.srvs.constFind(ptr.instanceKey);
+        if (srv != records.srvs.cend()) {
+            service.port = srv->port;
+            service.address = chooseAddress(records.addresses.value(srv->hostnameKey));
+        }
+        if (service.address.isNull()) {
+            service.address = records.sender; // In case we don't receive an A or AAAA record
+        }
+
+        if (service.address.isLinkLocal() && service.address.scopeId().isEmpty()) {
+            if (records.senderScopeId != 0) {
+                service.address.setScopeId(QString::number(records.senderScopeId));
+            } else if (!receivingInterface.isEmpty()) {
+                service.address.setScopeId(receivingInterface);
+            }
+        }
+
+        services.append(service);
+    }
+    return services;
 }
 
 void Discoverer::startDiscovering(const QString &serviceType)
@@ -239,24 +306,21 @@ int Discoverer::listenForQueryResponses(const QByteArray &wantedServiceType)
         const QString ifaceName = it.value();
         QSocketNotifier *socketNotifier = new QSocketNotifier(it.key(), QSocketNotifier::Read);
         QObject::connect(socketNotifier, &QSocketNotifier::activated, this, [this, wantedServiceType, ifaceName](QSocketDescriptor socket) {
-            MdnsService discoveredService;
+            MdnsRecords records;
 
             static char buffer[maxReceivedPacketSize];
-            size_t num_records = mdns_query_recv(socket, buffer, sizeof(buffer), query_callback, &discoveredService, 0);
-            Q_UNUSED(num_records);
-            // qCDebug(KDECONNECT_CORE) << "Discovered service" << discoveredService.name << "at" << discoveredService.address << "in" << num_records <<
-            // "records via socket" << socket;
+            mdns_query_recv(socket, buffer, sizeof(buffer), query_callback, &records, 0);
 
-            if (discoveredService.serviceType.toLatin1().compare(wantedServiceType, Qt::CaseInsensitive) != 0) {
-                return;
-            }
-
-            if (discoveredService.address.isLinkLocal() && discoveredService.address.scopeId().isEmpty()) {
-                discoveredService.address.setScopeId(ifaceName);
-            }
-
-            if (!discoveredService.name.isEmpty() && !discoveredService.address.isNull()) {
-                Q_EMIT serviceFound(discoveredService);
+            const QVector<MdnsService> services = servicesFromRecords(records, ifaceName);
+            for (const MdnsService &service : services) {
+                if (service.serviceType.toLatin1().compare(wantedServiceType, Qt::CaseInsensitive) != 0 || service.name.isEmpty()) {
+                    continue;
+                }
+                // Can't connect without a SRV record or an address
+                if (service.port == 0 || service.address.isNull()) {
+                    continue;
+                }
+                Q_EMIT serviceFound(service);
             }
         });
         responseSocketNotifiers.append(socketNotifier);

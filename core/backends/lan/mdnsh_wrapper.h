@@ -30,7 +30,7 @@ public:
     struct MdnsService {
         QString name; // The instance-name part in "<instance-name>._<service-type>._tcp.local."
         QString serviceType; // ie: "_<service-type>._tcp.local."
-        uint16_t port;
+        uint16_t port = 0;
         QHostAddress address; // IPv4 if available, IPv6 otherwise
         QMap<QString, QString> txtRecords;
     };
