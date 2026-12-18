@@ -162,6 +162,10 @@
   <url type="homepage">https://kdeconnect.kde.org</url>
   <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?format=guided&amp;product=kdeconnect</url>
   <url type="help">https://docs.kde.org/?application=kdeconnect-kde</url>
+  <developer id="kde.org">
+    <name translate="no">KDE</name>
+    <url>https://kde.org</url>
+  </developer>
   <screenshots>
     <screenshot type="default">
       <image>https://cdn.kde.org/screenshots/kdeconnect/plasmoid.png</image>
