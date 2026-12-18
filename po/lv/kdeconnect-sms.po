@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdeconnect-kde package.
 #
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-17 01:06+0000\n"
-"PO-Revision-Date: 2025-11-08 10:09+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -32,7 +33,7 @@ msgstr "toms.trasuns@poste.net"
 #, kde-format
 msgctxt "Caption/title for attachment download/save window"
 msgid "Download attachment"
-msgstr "Lejupielādēt piesaistni"
+msgstr "Lejupielādēt pielikumu"
 
 #: conversationlistmodel.cpp:206
 #, kde-format
@@ -127,7 +128,7 @@ msgstr "Atvērt pēc noklusējuma"
 #: qml/AttachmentViewer.qml:28
 #, kde-format
 msgid "Download attachment…"
-msgstr "Lejupielādēt piesaistni…"
+msgstr "Lejupielādēt pielikumu…"
 
 #: qml/ConversationList.qml:24
 #, kde-format
@@ -149,7 +150,7 @@ msgid ""
 "your device and then click Refresh."
 msgstr ""
 "Ielādē sarunas no ierīces. Ja tas notiek pārāk ilgi, uzmodiniet savu ierīci "
-"un spiediet „Pārlādēt“."
+"un spiediet „Atsvaidzināt“."
 
 #: qml/ConversationList.qml:57
 #, kde-format
@@ -163,7 +164,7 @@ msgstr ""
 #: qml/ConversationList.qml:65 qml/Main.qml:98
 #, kde-format
 msgid "Refresh"
-msgstr "Pārlādēt"
+msgstr "Atsvaidzināt"
 
 #: qml/ConversationList.qml:84
 #, kde-format
@@ -242,7 +243,7 @@ msgstr "Pievienot attēlu vai datni"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Clear attachments"
-msgstr "Notīrīt piesaistnes"
+msgstr "Notīrīt pielikumus"
 
 #: qml/SendingArea.qml:181
 #, kde-format
