@@ -189,21 +189,46 @@ static int query_callback(int sock,
     return 0;
 }
 
-// Prefer IPv4, then link-local IPv6
-static QHostAddress chooseAddress(const QVector<QHostAddress> &addresses)
+// Returns the local interface whose subnet contains the address, if any.
+// Multicast mDNS packets are not routed, so the sender is in the subnet of the interface that received them.
+static QString interfaceForAddress(const QHostAddress &address)
 {
-    QHostAddress ipv4;
+    const QList<QNetworkInterface> interfaces = QNetworkInterface::allInterfaces();
+    for (const QNetworkInterface &iface : interfaces) {
+        const auto flags = iface.flags();
+        if (!(flags & QNetworkInterface::IsUp) || !(flags & QNetworkInterface::IsRunning)) {
+            continue;
+        }
+        const QList<QNetworkAddressEntry> entries = iface.addressEntries();
+        for (const QNetworkAddressEntry &entry : entries) {
+            if (entry.ip().protocol() == address.protocol() && address.isInSubnet(entry.ip(), entry.prefixLength())) {
+                return iface.name();
+            }
+        }
+    }
+    return QString();
+}
+
+// Prefer IPv4, in a local subnet if there are several. Otherwise prefer link-local IPv6, matching the sender if advertised.
+static QHostAddress chooseAddress(const QVector<QHostAddress> &addresses, const QHostAddress &sender)
+{
+    QVector<QHostAddress> ipv4;
     QHostAddress ipv6;
     for (const QHostAddress &address : addresses) {
         if (address.protocol() == QAbstractSocket::IPv4Protocol) {
-            if (ipv4.isNull()) {
-                ipv4 = address;
-            }
-        } else if (ipv6.isNull() || (address.isLinkLocal() && !ipv6.isLinkLocal())) {
+            ipv4.append(address);
+        } else if (ipv6.isNull() || (address.isLinkLocal() && (!ipv6.isLinkLocal() || address == sender))) {
             ipv6 = address;
         }
     }
-    return ipv4.isNull() ? ipv6 : ipv4;
+    if (ipv4.size() > 1) {
+        for (const QHostAddress &address : std::as_const(ipv4)) {
+            if (!interfaceForAddress(address).isEmpty()) {
+                return address;
+            }
+        }
+    }
+    return ipv4.isEmpty() ? ipv6 : ipv4.first();
 }
 
 // Build one service for each PTR record, using the SRV, TXT and address records that belong to it
@@ -219,7 +244,7 @@ static QVector<Discoverer::MdnsService> servicesFromRecords(const MdnsRecords &r
         const auto srv = records.srvs.constFind(ptr.instanceKey);
         if (srv != records.srvs.cend()) {
             service.port = srv->port;
-            service.address = chooseAddress(records.addresses.value(srv->hostnameKey));
+            service.address = chooseAddress(records.addresses.value(srv->hostnameKey), records.sender);
         }
         if (service.address.isNull()) {
             service.address = records.sender; // In case we don't receive an A or AAAA record
