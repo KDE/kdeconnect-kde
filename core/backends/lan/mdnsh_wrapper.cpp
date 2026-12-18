@@ -770,6 +770,7 @@ void Announcer::detectHostAddresses()
 {
     self.addressesV4.clear();
     self.addressesV6.clear();
+    addressesByInterface.clear();
     for (const QNetworkInterface &iface : QNetworkInterface::allInterfaces()) {
         int flags = iface.flags();
         if (!(flags & QNetworkInterface::IsUp) || !(flags & QNetworkInterface::CanMulticast) || (flags & QNetworkInterface::IsLoopBack)) {
@@ -783,8 +784,10 @@ void Announcer::detectHostAddresses()
             QHostAddress sourceAddress = ifaceAddress.ip();
             if (sourceAddress.protocol() == QAbstractSocket::IPv4Protocol && sourceAddress != QHostAddress::LocalHost) {
                 self.addressesV4.append(sourceAddress);
+                addressesByInterface[iface.index()].append(sourceAddress);
             } else if (sourceAddress.protocol() == QAbstractSocket::IPv6Protocol && sourceAddress != QHostAddress::LocalHostIPv6) {
                 self.addressesV6.append(sourceAddress);
+                addressesByInterface[iface.index()].append(sourceAddress);
             }
         }
     }
@@ -820,36 +823,74 @@ void Announcer::stopListeningForQueries()
     }
 }
 
-void Announcer::sendMulticastAnnounce(bool isGoodbye)
+static void sendAnnouncement(int socket, const Announcer::AnnouncedInfo &self, bool isGoodbye)
 {
     mdns_record_t ptr_record = createMdnsRecord(self, MDNS_RECORDTYPE_PTR);
 
     QVector<mdns_record_t> additional;
     additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_SRV));
-    if (!self.addressesV4.empty()) {
-        additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_A));
-    }
-    if (!self.addressesV6.empty()) {
-        additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_AAAA));
-    }
-
     for (auto txtIterator = self.txtRecords.cbegin(); txtIterator != self.txtRecords.cend(); txtIterator++) {
         additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_TXT, nullptr, txtIterator));
     }
 
-    static char buffer[2048];
-    if (isGoodbye) {
-        qCDebug(KDECONNECT_CORE) << "Sending goodbye";
-        if (socketNotifier)
-            mdns_goodbye_multicast(socketNotifier->socket(), buffer, sizeof(buffer), ptr_record, nullptr, 0, additional.constData(), additional.length());
-        if (socketNotifierV6)
-            mdns_goodbye_multicast(socketNotifierV6->socket(), buffer, sizeof(buffer), ptr_record, nullptr, 0, additional.constData(), additional.length());
-    } else {
-        qCDebug(KDECONNECT_CORE) << "Sending announce";
-        if (socketNotifier)
-            mdns_announce_multicast(socketNotifier->socket(), buffer, sizeof(buffer), ptr_record, nullptr, 0, additional.constData(), additional.length());
-        if (socketNotifierV6)
-            mdns_announce_multicast(socketNotifierV6->socket(), buffer, sizeof(buffer), ptr_record, nullptr, 0, additional.constData(), additional.length());
+    for (const QHostAddress &address : self.addressesV4) {
+        mdns_record_t record = createMdnsRecord(self, MDNS_RECORDTYPE_A);
+        record.data.a.addr = qHostAddressToSockaddr(address);
+        additional.append(record);
+    }
+    for (const QHostAddress &address : self.addressesV6) {
+        mdns_record_t record = createMdnsRecord(self, MDNS_RECORDTYPE_AAAA);
+        record.data.aaaa.addr = qHostAddressToSockaddr6(address);
+        additional.append(record);
+    }
+
+    char buffer[2048];
+    const auto sendMulticast = isGoodbye ? mdns_goodbye_multicast : mdns_announce_multicast;
+    if (sendMulticast(socket, buffer, sizeof(buffer), ptr_record, nullptr, 0, additional.constData(), additional.size()) < 0) {
+        qCWarning(KDECONNECT_CORE) << "Failed to send mDNS" << (isGoodbye ? "goodbye" : "announcement");
+    }
+}
+
+void Announcer::sendMulticastAnnounce(bool isGoodbye)
+{
+    qCDebug(KDECONNECT_CORE) << "Sending mDNS" << (isGoodbye ? "goodbye" : "announcement");
+    for (auto it = addressesByInterface.cbegin(); it != addressesByInterface.cend(); ++it) {
+        AnnouncedInfo info = self;
+        info.addressesV4.clear();
+        info.addressesV6.clear();
+        for (const QHostAddress &address : it.value()) {
+            if (address.protocol() == QAbstractSocket::IPv4Protocol) {
+                info.addressesV4.append(address);
+            } else {
+                info.addressesV6.append(address);
+            }
+        }
+
+        auto sendOnInterface = [&](QSocketNotifier *notifier, int level, int option, const auto &outgoingInterface) {
+            if (!notifier) {
+                return;
+            }
+            const int socket = notifier->socket();
+            auto previousInterface = outgoingInterface;
+            socklen_t length = sizeof(previousInterface);
+            if (getsockopt(socket, level, option, reinterpret_cast<char *>(&previousInterface), &length) < 0
+                || setsockopt(socket, level, option, reinterpret_cast<const char *>(&outgoingInterface), sizeof(outgoingInterface)) < 0) {
+                qCWarning(KDECONNECT_CORE) << "Failed to select mDNS multicast interface" << it.key();
+                return;
+            }
+            sendAnnouncement(socket, info, isGoodbye);
+            if (setsockopt(socket, level, option, reinterpret_cast<const char *>(&previousInterface), sizeof(previousInterface)) < 0) {
+                qCWarning(KDECONNECT_CORE) << "Failed to restore mDNS multicast interface";
+            }
+        };
+
+        if (!info.addressesV4.isEmpty()) {
+            const in_addr address = qHostAddressToSockaddr(info.addressesV4.first()).sin_addr;
+            sendOnInterface(socketNotifier, IPPROTO_IP, IP_MULTICAST_IF, address);
+        }
+        if (!info.addressesV6.isEmpty()) {
+            sendOnInterface(socketNotifierV6, IPPROTO_IPV6, IPV6_MULTICAST_IF, it.key());
+        }
     }
 }
 

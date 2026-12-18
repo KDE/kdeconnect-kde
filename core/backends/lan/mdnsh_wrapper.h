@@ -98,6 +98,7 @@ private:
     void detectHostAddresses();
 
     AnnouncedInfo self;
+    QHash<uint, QVector<QHostAddress>> addressesByInterface;
 
     QSocketNotifier *socketNotifier = nullptr;
     QSocketNotifier *socketNotifierV6 = nullptr;
