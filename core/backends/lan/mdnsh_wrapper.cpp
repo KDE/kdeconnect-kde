@@ -98,9 +98,26 @@ struct MdnsRecords {
     QHash<QString, QVector<QHostAddress>> addresses; // by hostname
     QHostAddress sender;
     uint32_t senderScopeId = 0;
+    Announcer::AnnouncedInfo *announcer = nullptr; // If set, questions are answered with service_callback
 };
 
-// Callback that collects the records of a response
+static int service_callback(int sock,
+                            const struct sockaddr *from,
+                            size_t addrlen,
+                            mdns_entry_type_t entry_type,
+                            uint16_t query_id,
+                            uint16_t record_type,
+                            uint16_t rclass,
+                            uint32_t ttl,
+                            const void *data,
+                            size_t size,
+                            size_t name_offset,
+                            size_t name_length,
+                            size_t record_offset,
+                            size_t record_length,
+                            void *user_data);
+
+// Callback that collects the records of a response, and passes questions to the Announcer if set
 static int query_callback(int sock,
                           const struct sockaddr *from,
                           size_t addrlen,
@@ -117,16 +134,27 @@ static int query_callback(int sock,
                           size_t record_length,
                           void *user_data)
 {
-    Q_UNUSED(sock);
-    Q_UNUSED(addrlen);
-    Q_UNUSED(query_id);
-    Q_UNUSED(rclass);
-    Q_UNUSED(name_length);
-
     MdnsRecords *records = static_cast<MdnsRecords *>(user_data);
 
     if (entry_type == MDNS_ENTRYTYPE_QUESTION) {
-        return 0;
+        if (!records->announcer) {
+            return 0;
+        }
+        return service_callback(sock,
+                                from,
+                                addrlen,
+                                entry_type,
+                                query_id,
+                                record_type,
+                                rclass,
+                                ttl,
+                                data,
+                                size,
+                                name_offset,
+                                name_length,
+                                record_offset,
+                                record_length,
+                                records->announcer);
     }
 
     // A TTL of zero is a goodbye record. Only the PTR one is needed to know which service is going away.
@@ -234,7 +262,7 @@ static QHostAddress chooseAddress(const QVector<QHostAddress> &addresses, const 
 }
 
 // Build one service for each PTR record, using the SRV, TXT and address records that belong to it
-static QVector<Discoverer::MdnsService> servicesFromRecords(const MdnsRecords &records, const QString &receivingInterface)
+static QVector<Discoverer::MdnsService> servicesFromRecords(const MdnsRecords &records, const QString &receivingInterface = QString())
 {
     QVector<Discoverer::MdnsService> services;
     for (const MdnsRecords::Ptr &ptr : records.ptrs) {
@@ -258,6 +286,8 @@ static QVector<Discoverer::MdnsService> servicesFromRecords(const MdnsRecords &r
                 service.address.setScopeId(QString::number(records.senderScopeId));
             } else if (!receivingInterface.isEmpty()) {
                 service.address.setScopeId(receivingInterface);
+            } else if (records.sender.protocol() == QAbstractSocket::IPv4Protocol || !records.sender.isLinkLocal()) {
+                service.address.setScopeId(interfaceForAddress(records.sender));
             }
         }
 
@@ -791,7 +821,19 @@ int Announcer::listenForQueries()
 {
     auto callback = [this](QSocketDescriptor socket) {
         static char buffer[maxReceivedPacketSize];
-        mdns_socket_listen(socket, buffer, sizeof(buffer), service_callback, &self);
+        MdnsRecords records;
+        records.announcer = &self;
+        size_t num_records = mdns_socket_listen(socket, buffer, sizeof(buffer), query_callback, &records);
+
+        // Responders may answer queries via multicast instead of unicast (RFC 6762 section 5.4).
+        // These reach this socket and not the Discoverer ones, so forward them.
+        const bool isResponse = buffer[2] & 0x80;
+        if (num_records > 0 && isResponse) {
+            const QVector<Discoverer::MdnsService> services = servicesFromRecords(records);
+            for (const Discoverer::MdnsService &service : services) {
+                Q_EMIT responseReceived(service);
+            }
+        }
     };
 
     int numSockets = 0;
