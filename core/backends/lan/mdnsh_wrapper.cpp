@@ -86,6 +86,7 @@ struct MdnsRecords {
         QString serviceType; // ie: "_<service-type>._tcp.local."
         QString instanceKey; // lowercase "<instance-name>._<service-type>._tcp.local."
         QString name; // The instance-name part
+        uint32_t ttl;
     };
     struct Srv {
         QString hostnameKey; // lowercase "<hostname>.local."
@@ -128,8 +129,8 @@ static int query_callback(int sock,
         return 0;
     }
 
-    // A TTL of zero is a goodbye record: the service is going away
-    if (ttl == 0) {
+    // A TTL of zero is a goodbye record. Only the PTR one is needed to know which service is going away.
+    if (ttl == 0 && record_type != MDNS_RECORDTYPE_PTR) {
         return 0;
     }
 
@@ -154,7 +155,8 @@ static int query_callback(int sock,
         mdns_string_pair_t instanceNamePos = mdns_get_next_substring(data, size, record_offset);
         records->ptrs.append({owner,
                               QString::fromLatin1(instance.str, instance.length).toLower(),
-                              QString::fromLatin1((char *)data + instanceNamePos.offset, instanceNamePos.length)});
+                              QString::fromLatin1((char *)data + instanceNamePos.offset, instanceNamePos.length),
+                              ttl});
     } break;
     case MDNS_RECORDTYPE_SRV: {
         char hostnameBuffer[256];
@@ -240,6 +242,7 @@ static QVector<Discoverer::MdnsService> servicesFromRecords(const MdnsRecords &r
         service.name = ptr.name;
         service.serviceType = ptr.serviceType;
         service.txtRecords = records.txts.value(ptr.instanceKey);
+        service.ttl = ptr.ttl;
 
         const auto srv = records.srvs.constFind(ptr.instanceKey);
         if (srv != records.srvs.cend()) {
@@ -265,12 +268,12 @@ static QVector<Discoverer::MdnsService> servicesFromRecords(const MdnsRecords &r
 
 void Discoverer::startDiscovering(const QString &serviceType)
 {
-    QByteArray wantedServiceType = serviceType.toLatin1();
-    if (!wantedServiceType.endsWith('.')) {
-        wantedServiceType.append('.');
+    wantedServiceType = serviceType;
+    if (!wantedServiceType.endsWith(QLatin1Char('.'))) {
+        wantedServiceType.append(QLatin1Char('.'));
     }
 
-    int num_sockets = listenForQueryResponses(wantedServiceType);
+    int num_sockets = listenForQueryResponses();
     if (num_sockets <= 0) {
         qCWarning(KDECONNECT_CORE) << "Failed to open any MDNS server sockets";
         return;
@@ -281,6 +284,8 @@ void Discoverer::startDiscovering(const QString &serviceType)
 void Discoverer::stopDiscovering()
 {
     stopListeningForQueryResponses();
+    wantedServiceType.clear();
+    cachedServices.clear();
 }
 
 void Discoverer::stopListeningForQueryResponses()
@@ -293,7 +298,7 @@ void Discoverer::stopListeningForQueryResponses()
     responseSocketNotifiers.clear();
 }
 
-int Discoverer::listenForQueryResponses(const QByteArray &wantedServiceType)
+int Discoverer::listenForQueryResponses()
 {
     // Open a socket for each interface, keeping the interface name to scope link-local IPv6 addresses
     QHash<int, QString> sockets;
@@ -330,7 +335,7 @@ int Discoverer::listenForQueryResponses(const QByteArray &wantedServiceType)
     for (auto it = sockets.cbegin(); it != sockets.cend(); ++it) {
         const QString ifaceName = it.value();
         QSocketNotifier *socketNotifier = new QSocketNotifier(it.key(), QSocketNotifier::Read);
-        QObject::connect(socketNotifier, &QSocketNotifier::activated, this, [this, wantedServiceType, ifaceName](QSocketDescriptor socket) {
+        QObject::connect(socketNotifier, &QSocketNotifier::activated, this, [this, ifaceName](QSocketDescriptor socket) {
             MdnsRecords records;
 
             static char buffer[maxReceivedPacketSize];
@@ -338,14 +343,7 @@ int Discoverer::listenForQueryResponses(const QByteArray &wantedServiceType)
 
             const QVector<MdnsService> services = servicesFromRecords(records, ifaceName);
             for (const MdnsService &service : services) {
-                if (service.serviceType.toLatin1().compare(wantedServiceType, Qt::CaseInsensitive) != 0 || service.name.isEmpty()) {
-                    continue;
-                }
-                // Can't connect without a SRV record or an address
-                if (service.port == 0 || service.address.isNull()) {
-                    continue;
-                }
-                Q_EMIT serviceFound(service);
+                handleResponse(service);
             }
         });
         responseSocketNotifiers.append(socketNotifier);
@@ -356,9 +354,46 @@ int Discoverer::listenForQueryResponses(const QByteArray &wantedServiceType)
     return sockets.size();
 }
 
+void Discoverer::handleResponse(const MdnsService &service)
+{
+    if (service.serviceType.compare(wantedServiceType, Qt::CaseInsensitive) != 0 || service.name.isEmpty()) {
+        return;
+    }
+
+    const QString key = service.name.toLower();
+
+    if (service.ttl == 0) {
+        cachedServices.remove(key);
+        return;
+    }
+
+    // Can't connect without a SRV record or an address
+    if (service.port == 0 || service.address.isNull()) {
+        return;
+    }
+
+    cachedServices.removeIf([](const auto &it) {
+        return it->expires.hasExpired();
+    });
+
+    // Suppress bursts across sockets, but let later announcements retry failed connections.
+    // Addresses can differ between responses, and missing TXT records aren't a change.
+    auto cached = cachedServices.constFind(key);
+    if (cached != cachedServices.cend() && cached->service.port == service.port
+        && (service.txtRecords.isEmpty() || cached->service.txtRecords == service.txtRecords)) {
+        return;
+    }
+    cachedServices.insert(key, {service, QDeadlineTimer(1000)});
+
+    Q_EMIT serviceFound(service);
+}
+
 void Discoverer::sendQuery(const QString &serviceType)
 {
     qCDebug(KDECONNECT_CORE) << "Sending MDNS query for service" << serviceType;
+
+    // Report every service that answers again, even if it's in the cache
+    cachedServices.clear();
 
     mdns_query_t query;
     QByteArray serviceTypeBytes = serviceType.toLatin1();
