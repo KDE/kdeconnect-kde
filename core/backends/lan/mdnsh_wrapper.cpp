@@ -77,6 +77,9 @@ static sockaddr_in6 qHostAddressToSockaddr6(QHostAddress hostAddress)
     return socketAddress;
 }
 
+// Multicast DNS packets can be up to 9000 bytes (RFC 6762 section 17)
+static const size_t maxReceivedPacketSize = 9000;
+
 // Callback that handles responses to a query
 static int query_callback(int sock,
                           const struct sockaddr *from,
@@ -238,7 +241,7 @@ int Discoverer::listenForQueryResponses(const QByteArray &wantedServiceType)
         QObject::connect(socketNotifier, &QSocketNotifier::activated, this, [this, wantedServiceType, ifaceName](QSocketDescriptor socket) {
             MdnsService discoveredService;
 
-            static char buffer[2048];
+            static char buffer[maxReceivedPacketSize];
             size_t num_records = mdns_query_recv(socket, buffer, sizeof(buffer), query_callback, &discoveredService, 0);
             Q_UNUSED(num_records);
             // qCDebug(KDECONNECT_CORE) << "Discovered service" << discoveredService.name << "at" << discoveredService.address << "in" << num_records <<
@@ -663,7 +666,7 @@ static int service_callback(int sock,
 int Announcer::listenForQueries()
 {
     auto callback = [this](QSocketDescriptor socket) {
-        static char buffer[2048];
+        static char buffer[maxReceivedPacketSize];
         mdns_socket_listen(socket, buffer, sizeof(buffer), service_callback, &self);
     };
 
