@@ -356,8 +356,8 @@ void CompositeUploadJob::emitDescription(const QString &currentFileName)
 {
     Q_EMIT description(this, i18n("Sending to %1", m_device->name()), {i18n("File"), currentFileName}, {});
 
-    setProcessedAmount(Files, m_currentJobNum);
     setTotalAmount(Files, m_totalJobs);
+    setProcessedAmount(Files, m_currentJobNum);
 }
 
 #include "moc_compositeuploadjob.cpp"
