@@ -16,6 +16,7 @@
 #include <KIO/JobTracker>
 #include <KLocalizedString>
 #include <KNotification>
+#include <KWidgetJobTracker>
 
 #include "core/backends/pairinghandler.h"
 #include "core/device.h"
@@ -70,7 +71,12 @@ void DesktopDaemon::reportError(const QString &title, const QString &text)
 
 KJobTrackerInterface *DesktopDaemon::jobTracker()
 {
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+    static KWidgetJobTracker tracker;
+    return &tracker;
+#else
     return KIO::getJobTracker();
+#endif
 }
 
 // NOTE: eventId must match a notificatiion event id defined in plugins/kdeconnect.notifyrc
