@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-24 01:03+0000\n"
+"POT-Creation-Date: 2026-12-21 01:01+0000\n"
 "PO-Revision-Date: 2024-12-25 19:36+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -119,116 +119,111 @@ msgstr ""
 msgid "Unpair"
 msgstr "अयुग्मम्"
 
-#: qml/DevicePage.qml:59
-#, kde-format
-msgid "Send Ping"
-msgstr "Ping प्रेषयतु"
-
-#: qml/DevicePage.qml:67 qml/PluginSettings.qml:21
+#: qml/DevicePage.qml:59 qml/PluginSettings.qml:21
 #, kde-format
 msgid "Plugin Settings"
 msgstr "प्लगिन् सेटिंग्स्"
 
-#: qml/DevicePage.qml:83
+#: qml/DevicePage.qml:75
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Actions"
 msgstr ""
 
-#: qml/DevicePage.qml:85
+#: qml/DevicePage.qml:77
 #, fuzzy, kde-format
 #| msgid "Remote Control"
 msgctxt "@title:group device page section header"
 msgid "Controls"
 msgstr "दूरनियन्त्रणम्"
 
-#: qml/DevicePage.qml:87
+#: qml/DevicePage.qml:79
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Information"
 msgstr ""
 
-#: qml/DevicePage.qml:184
+#: qml/DevicePage.qml:176
 #, kde-format
 msgid "Multimedia control"
 msgstr "बहुमाध्यम नियन्त्रण"
 
-#: qml/DevicePage.qml:192
+#: qml/DevicePage.qml:184
 #, kde-format
 msgid "Notifications"
 msgstr ""
 
-#: qml/DevicePage.qml:200
+#: qml/DevicePage.qml:192
 #, kde-format
 msgid "Remote input"
 msgstr "दूरस्थः निवेशः"
 
-#: qml/DevicePage.qml:208 qml/runcommand.qml:16
+#: qml/DevicePage.qml:200 qml/runcommand.qml:16
 #, kde-format
 msgid "Run command"
 msgstr "आदेशं चालयन्तु"
 
-#: qml/DevicePage.qml:216 qml/presentationRemote.qml:15
+#: qml/DevicePage.qml:208 qml/presentationRemote.qml:15
 #, kde-format
 msgid "Presentation Remote"
 msgstr "प्रस्तुति दूरस्थ"
 
-#: qml/DevicePage.qml:225 qml/volume.qml:16
+#: qml/DevicePage.qml:217 qml/volume.qml:16
 #, kde-format
 msgid "Volume control"
 msgstr "मात्रा नियन्त्रणम्"
 
-#: qml/DevicePage.qml:235
+#: qml/DevicePage.qml:227
 #, kde-format
 msgid "SMS Messages"
 msgstr ""
 
-#: qml/DevicePage.qml:243 qml/mousepad.qml:44
+#: qml/DevicePage.qml:235 qml/mousepad.qml:44
 #, kde-format
 msgid "Lock"
 msgstr "ताल"
 
-#: qml/DevicePage.qml:243
+#: qml/DevicePage.qml:235
 #, kde-format
 msgid "Unlock"
 msgstr "अनलॉक"
 
-#: qml/DevicePage.qml:251
+#: qml/DevicePage.qml:243
 #, kde-format
 msgid "Find Device"
 msgstr "यन्त्रं अन्वेष्टुम्"
 
-#: qml/DevicePage.qml:259
+#: qml/DevicePage.qml:251
 #, kde-format
 msgid "Send Clipboard"
 msgstr "Clipboard प्रेषयतु"
 
-#: qml/DevicePage.qml:267
+#: qml/DevicePage.qml:259
 #, kde-format
 msgid "Share File"
 msgstr "सञ्चिकां साझां कुर्वन्तु"
 
-#: qml/DevicePage.qml:275
+#: qml/DevicePage.qml:267
 #, kde-format
 msgid "Browse this device"
 msgstr ""
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, kde-format
 msgid "Stop virtual monitor session"
 msgstr ""
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, kde-format
 msgid "Use device as an external monitor"
 msgstr ""
 
-#: qml/DevicePage.qml:314
+#: qml/DevicePage.qml:306
 #, kde-format
 msgid "Address: %1"
 msgstr ""
 
-#: qml/DevicePage.qml:334
+#: qml/DevicePage.qml:326
 #, fuzzy, kde-format
 #| msgid ""
 #| "This device is not paired.\n"
@@ -238,13 +233,13 @@ msgstr ""
 "एतत् यन्त्रं युग्मितं नास्ति ।\n"
 "कुञ्जी: %1"
 
-#: qml/DevicePage.qml:338
+#: qml/DevicePage.qml:330
 #, kde-format
 msgctxt "Request pairing with a given device"
 msgid "Pair"
 msgstr "युग्म"
 
-#: qml/DevicePage.qml:345 qml/DevicePage.qml:354
+#: qml/DevicePage.qml:337 qml/DevicePage.qml:346
 #, kde-format
 msgid ""
 "Pair requested\n"
@@ -253,22 +248,22 @@ msgstr ""
 "युग्मं अनुरोधितम्\n"
 "कुंजी: "
 
-#: qml/DevicePage.qml:360
+#: qml/DevicePage.qml:352
 #, kde-format
 msgid "Accept"
 msgstr "स्वीकरोतु"
 
-#: qml/DevicePage.qml:366
+#: qml/DevicePage.qml:358
 #, kde-format
 msgid "Reject"
 msgstr "अस्वीकार"
 
-#: qml/DevicePage.qml:375
+#: qml/DevicePage.qml:367
 #, kde-format
 msgid "This device is not reachable"
 msgstr "एतत् यन्त्रं न प्राप्यते"
 
-#: qml/DevicePage.qml:383
+#: qml/DevicePage.qml:375
 #, kde-format
 msgid "Please choose a file"
 msgstr "कृपया सञ्चिकां चिनोतु"
@@ -522,6 +517,9 @@ msgstr "KDE Connect iOS अनुप्रयोगः"
 #| msgid "Apple Store"
 msgid "App Store"
 msgstr "आपल् स्टोरः"
+
+#~ msgid "Send Ping"
+#~ msgstr "Ping प्रेषयतु"
 
 #~ msgid "Configure plugin"
 #~ msgstr "प्लगिन् विन्यस्तं कुर्वन्तु"

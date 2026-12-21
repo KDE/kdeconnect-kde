@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-24 01:03+0000\n"
+"POT-Creation-Date: 2026-12-21 01:01+0000\n"
 "PO-Revision-Date: 2023-06-09 03:04+0100\n"
 "Last-Translator: José Nuno Coelho Pires <zepires@gmail.com>\n"
 "Language-Team: Portuguese <kde-i18n-pt@kde.org>\n"
@@ -113,129 +113,124 @@ msgstr ""
 msgid "Unpair"
 msgstr "Cancelar o emparelhamento"
 
-#: qml/DevicePage.qml:59
-#, kde-format
-msgid "Send Ping"
-msgstr "Enviar um Contacto"
-
-#: qml/DevicePage.qml:67 qml/PluginSettings.qml:21
+#: qml/DevicePage.qml:59 qml/PluginSettings.qml:21
 #, kde-format
 msgid "Plugin Settings"
 msgstr "Configuração do 'Plugin'"
 
-#: qml/DevicePage.qml:83
+#: qml/DevicePage.qml:75
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Actions"
 msgstr ""
 
-#: qml/DevicePage.qml:85
+#: qml/DevicePage.qml:77
 #, fuzzy, kde-format
 #| msgid "Remote Control"
 msgctxt "@title:group device page section header"
 msgid "Controls"
 msgstr "Controlo Remoto"
 
-#: qml/DevicePage.qml:87
+#: qml/DevicePage.qml:79
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Information"
 msgstr ""
 
-#: qml/DevicePage.qml:184
+#: qml/DevicePage.qml:176
 #, kde-format
 msgid "Multimedia control"
 msgstr "Controlo multimédia"
 
-#: qml/DevicePage.qml:192
+#: qml/DevicePage.qml:184
 #, kde-format
 msgid "Notifications"
 msgstr ""
 
-#: qml/DevicePage.qml:200
+#: qml/DevicePage.qml:192
 #, kde-format
 msgid "Remote input"
 msgstr "Introdução remota de dados"
 
-#: qml/DevicePage.qml:208 qml/runcommand.qml:16
+#: qml/DevicePage.qml:200 qml/runcommand.qml:16
 #, kde-format
 msgid "Run command"
 msgstr "Executar um comando"
 
-#: qml/DevicePage.qml:216 qml/presentationRemote.qml:15
+#: qml/DevicePage.qml:208 qml/presentationRemote.qml:15
 #, kde-format
 msgid "Presentation Remote"
 msgstr "Comando de Apresentações"
 
-#: qml/DevicePage.qml:225 qml/volume.qml:16
+#: qml/DevicePage.qml:217 qml/volume.qml:16
 #, kde-format
 msgid "Volume control"
 msgstr "Controlo de volume"
 
-#: qml/DevicePage.qml:235
+#: qml/DevicePage.qml:227
 #, kde-format
 msgid "SMS Messages"
 msgstr ""
 
-#: qml/DevicePage.qml:243 qml/mousepad.qml:44
+#: qml/DevicePage.qml:235 qml/mousepad.qml:44
 #, kde-format
 msgid "Lock"
 msgstr "Bloquear"
 
-#: qml/DevicePage.qml:243
+#: qml/DevicePage.qml:235
 #, kde-format
 msgid "Unlock"
 msgstr "Desbloquear"
 
-#: qml/DevicePage.qml:251
+#: qml/DevicePage.qml:243
 #, kde-format
 msgid "Find Device"
 msgstr "Procurar um Dispositivo"
 
-#: qml/DevicePage.qml:259
+#: qml/DevicePage.qml:251
 #, kde-format
 msgid "Send Clipboard"
 msgstr "Enviar a Área de Transferência"
 
-#: qml/DevicePage.qml:267
+#: qml/DevicePage.qml:259
 #, kde-format
 msgid "Share File"
 msgstr "Partilhar um Ficheiro"
 
-#: qml/DevicePage.qml:275
+#: qml/DevicePage.qml:267
 #, kde-format
 msgid "Browse this device"
 msgstr ""
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, kde-format
 msgid "Stop virtual monitor session"
 msgstr ""
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, kde-format
 msgid "Use device as an external monitor"
 msgstr ""
 
-#: qml/DevicePage.qml:314
+#: qml/DevicePage.qml:306
 #, kde-format
 msgid "Address: %1"
 msgstr ""
 
-#: qml/DevicePage.qml:334
+#: qml/DevicePage.qml:326
 #, fuzzy, kde-format
 #| msgid "This device is not paired"
 msgid "This device is not paired."
 msgstr "Este dispositivo não está emparelhado"
 
-#: qml/DevicePage.qml:338
+#: qml/DevicePage.qml:330
 #, fuzzy, kde-format
 #| msgid "Pair"
 msgctxt "Request pairing with a given device"
 msgid "Pair"
 msgstr "Emparelhar"
 
-#: qml/DevicePage.qml:345 qml/DevicePage.qml:354
+#: qml/DevicePage.qml:337 qml/DevicePage.qml:346
 #, fuzzy, kde-format
 #| msgid "Pair requested"
 msgid ""
@@ -243,22 +238,22 @@ msgid ""
 "Key: "
 msgstr "Emparelhamento pedido"
 
-#: qml/DevicePage.qml:360
+#: qml/DevicePage.qml:352
 #, kde-format
 msgid "Accept"
 msgstr "Aceitar"
 
-#: qml/DevicePage.qml:366
+#: qml/DevicePage.qml:358
 #, kde-format
 msgid "Reject"
 msgstr "Rejeitar"
 
-#: qml/DevicePage.qml:375
+#: qml/DevicePage.qml:367
 #, kde-format
 msgid "This device is not reachable"
 msgstr "Este dispositivo está inacessível"
 
-#: qml/DevicePage.qml:383
+#: qml/DevicePage.qml:375
 #, kde-format
 msgid "Please choose a file"
 msgstr "Escolha por favor um ficheiro"
@@ -517,6 +512,9 @@ msgstr "KDE Connect"
 #, kde-format
 msgid "App Store"
 msgstr ""
+
+#~ msgid "Send Ping"
+#~ msgstr "Enviar um Contacto"
 
 #~ msgid "(c) 2015, Aleix Pol Gonzalez"
 #~ msgstr "(c) 2015, Aleix Pol Gonzalez"

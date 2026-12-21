@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-24 01:03+0000\n"
+"POT-Creation-Date: 2026-12-21 01:01+0000\n"
 "PO-Revision-Date: 2026-11-29 08:58+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -118,126 +118,121 @@ msgstr "სიგანალის გარეშე"
 msgid "Unpair"
 msgstr "დაწყვილების მოხსნა"
 
-#: qml/DevicePage.qml:59
-#, kde-format
-msgid "Send Ping"
-msgstr "პინგის გაგზავნა"
-
-#: qml/DevicePage.qml:67 qml/PluginSettings.qml:21
+#: qml/DevicePage.qml:59 qml/PluginSettings.qml:21
 #, kde-format
 msgid "Plugin Settings"
 msgstr "მოდულის პარამეტრები"
 
-#: qml/DevicePage.qml:83
+#: qml/DevicePage.qml:75
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Actions"
 msgstr "ქმედებები"
 
-#: qml/DevicePage.qml:85
+#: qml/DevicePage.qml:77
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Controls"
 msgstr "მართვის ელემენტები"
 
-#: qml/DevicePage.qml:87
+#: qml/DevicePage.qml:79
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Information"
 msgstr "ინფორმაცია"
 
-#: qml/DevicePage.qml:184
+#: qml/DevicePage.qml:176
 #, kde-format
 msgid "Multimedia control"
 msgstr "მულტიმედიის კონტროლი"
 
-#: qml/DevicePage.qml:192
+#: qml/DevicePage.qml:184
 #, kde-format
 msgid "Notifications"
 msgstr "გაფრთხილებები"
 
-#: qml/DevicePage.qml:200
+#: qml/DevicePage.qml:192
 #, kde-format
 msgid "Remote input"
 msgstr "დაშორებული შეყვანა"
 
-#: qml/DevicePage.qml:208 qml/runcommand.qml:16
+#: qml/DevicePage.qml:200 qml/runcommand.qml:16
 #, kde-format
 msgid "Run command"
 msgstr "ბრძანების გაშვება"
 
-#: qml/DevicePage.qml:216 qml/presentationRemote.qml:15
+#: qml/DevicePage.qml:208 qml/presentationRemote.qml:15
 #, kde-format
 msgid "Presentation Remote"
 msgstr "დაშორებული პრეზენტაცია"
 
-#: qml/DevicePage.qml:225 qml/volume.qml:16
+#: qml/DevicePage.qml:217 qml/volume.qml:16
 #, kde-format
 msgid "Volume control"
 msgstr "ხმის კონტროლი"
 
-#: qml/DevicePage.qml:235
+#: qml/DevicePage.qml:227
 #, kde-format
 msgid "SMS Messages"
 msgstr "SMS შეტყობინებები"
 
-#: qml/DevicePage.qml:243 qml/mousepad.qml:44
+#: qml/DevicePage.qml:235 qml/mousepad.qml:44
 #, kde-format
 msgid "Lock"
 msgstr "ჩაკეტვა"
 
-#: qml/DevicePage.qml:243
+#: qml/DevicePage.qml:235
 #, kde-format
 msgid "Unlock"
 msgstr "განბლოკვა"
 
-#: qml/DevicePage.qml:251
+#: qml/DevicePage.qml:243
 #, kde-format
 msgid "Find Device"
 msgstr "მოწყობილობის მოძებნა"
 
-#: qml/DevicePage.qml:259
+#: qml/DevicePage.qml:251
 #, kde-format
 msgid "Send Clipboard"
 msgstr "ბუფერის გაგზავნა"
 
-#: qml/DevicePage.qml:267
+#: qml/DevicePage.qml:259
 #, kde-format
 msgid "Share File"
 msgstr "ფაილის გაზიარება"
 
-#: qml/DevicePage.qml:275
+#: qml/DevicePage.qml:267
 #, kde-format
 msgid "Browse this device"
 msgstr "ამ მოწყობილობის დათვალიერება"
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, kde-format
 msgid "Stop virtual monitor session"
 msgstr "ვირტუალური მონიტორის სესიის გაჩერება"
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, kde-format
 msgid "Use device as an external monitor"
 msgstr "მოწყობილობის გარე მონიტორად გამოყენება"
 
-#: qml/DevicePage.qml:314
+#: qml/DevicePage.qml:306
 #, kde-format
 msgid "Address: %1"
 msgstr "მისამართი: %1"
 
-#: qml/DevicePage.qml:334
+#: qml/DevicePage.qml:326
 #, kde-format
 msgid "This device is not paired."
 msgstr "ეს მოწყობილობა დაწყვილებული არაა."
 
-#: qml/DevicePage.qml:338
+#: qml/DevicePage.qml:330
 #, kde-format
 msgctxt "Request pairing with a given device"
 msgid "Pair"
 msgstr "დაწყვილება"
 
-#: qml/DevicePage.qml:345 qml/DevicePage.qml:354
+#: qml/DevicePage.qml:337 qml/DevicePage.qml:346
 #, kde-format
 msgid ""
 "Pair requested\n"
@@ -246,22 +241,22 @@ msgstr ""
 "დაწყვილების მოთხოვნა\n"
 "გასაღები: "
 
-#: qml/DevicePage.qml:360
+#: qml/DevicePage.qml:352
 #, kde-format
 msgid "Accept"
 msgstr "დასტური"
 
-#: qml/DevicePage.qml:366
+#: qml/DevicePage.qml:358
 #, kde-format
 msgid "Reject"
 msgstr "უარყოფა"
 
-#: qml/DevicePage.qml:375
+#: qml/DevicePage.qml:367
 #, kde-format
 msgid "This device is not reachable"
 msgstr "ეს მოწყობილობა მიუწვდომელია"
 
-#: qml/DevicePage.qml:383
+#: qml/DevicePage.qml:375
 #, kde-format
 msgid "Please choose a file"
 msgstr "გთხოვთ, აირჩიოთ ფაილი"
@@ -513,6 +508,9 @@ msgstr "KDE Connect-ის iOS-ის აპლიკაცია"
 #, kde-format
 msgid "App Store"
 msgstr "აპლიკაციების მაღაზია"
+
+#~ msgid "Send Ping"
+#~ msgstr "პინგის გაგზავნა"
 
 #~ msgid "Mobile Network: No signal"
 #~ msgstr "მობილური ქსელი: სიგნალი არ არის"

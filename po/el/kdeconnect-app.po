@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-24 01:03+0000\n"
+"POT-Creation-Date: 2026-12-21 01:01+0000\n"
 "PO-Revision-Date: 2024-09-19 21:41+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -119,128 +119,123 @@ msgstr "Χωρίς σήμα"
 msgid "Unpair"
 msgstr "Διαχωρισμός"
 
-#: qml/DevicePage.qml:59
-#, kde-format
-msgid "Send Ping"
-msgstr "Αποστολή ping"
-
-#: qml/DevicePage.qml:67 qml/PluginSettings.qml:21
+#: qml/DevicePage.qml:59 qml/PluginSettings.qml:21
 #, kde-format
 msgid "Plugin Settings"
 msgstr "Ρυθμίσεις προσθέτου"
 
-#: qml/DevicePage.qml:83
+#: qml/DevicePage.qml:75
 #, fuzzy, kde-format
 msgctxt "@title:group device page section header"
 msgid "Actions"
 msgstr "Ενέργειες"
 
-#: qml/DevicePage.qml:85
+#: qml/DevicePage.qml:77
 #, fuzzy, kde-format
 #| msgid "Remote Control"
 msgctxt "@title:group device page section header"
 msgid "Controls"
 msgstr "Χειριστήρια"
 
-#: qml/DevicePage.qml:87
+#: qml/DevicePage.qml:79
 #, fuzzy, kde-format
 msgctxt "@title:group device page section header"
 msgid "Information"
 msgstr "Πληροφορίες"
 
-#: qml/DevicePage.qml:184
+#: qml/DevicePage.qml:176
 #, kde-format
 msgid "Multimedia control"
 msgstr "Συστατικό ελέγχου πολυμέσων"
 
-#: qml/DevicePage.qml:192
+#: qml/DevicePage.qml:184
 #, fuzzy, kde-format
 msgid "Notifications"
 msgstr "Ειδοποιήσεις"
 
-#: qml/DevicePage.qml:200
+#: qml/DevicePage.qml:192
 #, kde-format
 msgid "Remote input"
 msgstr "Απομακρυσμένη είσοδος"
 
-#: qml/DevicePage.qml:208 qml/runcommand.qml:16
+#: qml/DevicePage.qml:200 qml/runcommand.qml:16
 #, kde-format
 msgid "Run command"
 msgstr "Εκτέλεση εντολής"
 
-#: qml/DevicePage.qml:216 qml/presentationRemote.qml:15
+#: qml/DevicePage.qml:208 qml/presentationRemote.qml:15
 #, kde-format
 msgid "Presentation Remote"
 msgstr "Τηλεχειριστήριο παρουσίασης"
 
-#: qml/DevicePage.qml:225 qml/volume.qml:16
+#: qml/DevicePage.qml:217 qml/volume.qml:16
 #, kde-format
 msgid "Volume control"
 msgstr "Έλεγχος έντασης"
 
-#: qml/DevicePage.qml:235
+#: qml/DevicePage.qml:227
 #, fuzzy, kde-format
 msgid "SMS Messages"
 msgstr "Μηνύματα SMS"
 
-#: qml/DevicePage.qml:243 qml/mousepad.qml:44
+#: qml/DevicePage.qml:235 qml/mousepad.qml:44
 #, kde-format
 msgid "Lock"
 msgstr "Κλείδωμα"
 
-#: qml/DevicePage.qml:243
+#: qml/DevicePage.qml:235
 #, kde-format
 msgid "Unlock"
 msgstr "Ξεκλείδωμα"
 
-#: qml/DevicePage.qml:251
+#: qml/DevicePage.qml:243
 #, kde-format
 msgid "Find Device"
 msgstr "Εύρεση συσκευής"
 
-#: qml/DevicePage.qml:259
+#: qml/DevicePage.qml:251
 #, fuzzy, kde-format
 msgid "Send Clipboard"
 msgstr "Αποστολή προχείρου"
 
-#: qml/DevicePage.qml:267
+#: qml/DevicePage.qml:259
 #, kde-format
 msgid "Share File"
 msgstr "Διαμοιρασμός αρχείου"
 
-#: qml/DevicePage.qml:275
+#: qml/DevicePage.qml:267
 #, fuzzy, kde-format
 msgid "Browse this device"
 msgstr "Περιήγηση στα αρχεία αυτής της συσκευής"
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, fuzzy, kde-format
 msgid "Stop virtual monitor session"
 msgstr "Διακοπή συνεδρίας εικονικής οθόνης"
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, fuzzy, kde-format
 msgid "Use device as an external monitor"
 msgstr "Χρήση συσκευής ως εξωτερικής οθόνης"
 
-#: qml/DevicePage.qml:314
+#: qml/DevicePage.qml:306
 #, fuzzy, kde-format
 msgid "Address: %1"
 msgstr "Διεύθυνση: %1"
 
-#: qml/DevicePage.qml:334
+#: qml/DevicePage.qml:326
 #, fuzzy, kde-format
 #| msgid "This device is not paired"
 msgid "This device is not paired."
 msgstr "Αυτή η συσκευή δεν έχει συζευχθεί."
 
-#: qml/DevicePage.qml:338
+#: qml/DevicePage.qml:330
 #, kde-format
 msgctxt "Request pairing with a given device"
 msgid "Pair"
 msgstr "Ζεύγος"
 
-#: qml/DevicePage.qml:345 qml/DevicePage.qml:354
+#: qml/DevicePage.qml:337 qml/DevicePage.qml:346
 #, fuzzy, kde-format
 #| msgid "Pair requested"
 msgid ""
@@ -250,22 +245,22 @@ msgstr ""
 "Ζητήθηκε σύζευξη\n"
 "Κλειδί: "
 
-#: qml/DevicePage.qml:360
+#: qml/DevicePage.qml:352
 #, kde-format
 msgid "Accept"
 msgstr "Αποδοχή"
 
-#: qml/DevicePage.qml:366
+#: qml/DevicePage.qml:358
 #, kde-format
 msgid "Reject"
 msgstr "Απόρριψη"
 
-#: qml/DevicePage.qml:375
+#: qml/DevicePage.qml:367
 #, kde-format
 msgid "This device is not reachable"
 msgstr "Αυτή η συσκευή δεν είναι προσβάσιμη"
 
-#: qml/DevicePage.qml:383
+#: qml/DevicePage.qml:375
 #, kde-format
 msgid "Please choose a file"
 msgstr "Επιλέξτε αρχείο"
@@ -529,6 +524,9 @@ msgstr "Εφαρμογή KDE Connect για iOS"
 #, fuzzy, kde-format
 msgid "App Store"
 msgstr "App Store"
+
+#~ msgid "Send Ping"
+#~ msgstr "Αποστολή ping"
 
 #~ msgid "(c) 2015, Aleix Pol Gonzalez"
 #~ msgstr "(c) 2015, Aleix Pol Gonzalez"

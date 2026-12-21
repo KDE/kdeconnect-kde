@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-app\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-24 01:03+0000\n"
+"POT-Creation-Date: 2026-12-21 01:01+0000\n"
 "PO-Revision-Date: 2026-11-24 08:38+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -121,126 +121,121 @@ msgstr "Немає сигналу"
 msgid "Unpair"
 msgstr "Скасувати пов’язування"
 
-#: qml/DevicePage.qml:59
-#, kde-format
-msgid "Send Ping"
-msgstr "Надіслати сигнал підтримання зв’язку"
-
-#: qml/DevicePage.qml:67 qml/PluginSettings.qml:21
+#: qml/DevicePage.qml:59 qml/PluginSettings.qml:21
 #, kde-format
 msgid "Plugin Settings"
 msgstr "Параметри додатка"
 
-#: qml/DevicePage.qml:83
+#: qml/DevicePage.qml:75
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Actions"
 msgstr "Дії"
 
-#: qml/DevicePage.qml:85
+#: qml/DevicePage.qml:77
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Controls"
 msgstr "Керування"
 
-#: qml/DevicePage.qml:87
+#: qml/DevicePage.qml:79
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Information"
 msgstr "Відомості"
 
-#: qml/DevicePage.qml:184
+#: qml/DevicePage.qml:176
 #, kde-format
 msgid "Multimedia control"
 msgstr "Керування відтворенням"
 
-#: qml/DevicePage.qml:192
+#: qml/DevicePage.qml:184
 #, kde-format
 msgid "Notifications"
 msgstr "Сповіщення"
 
-#: qml/DevicePage.qml:200
+#: qml/DevicePage.qml:192
 #, kde-format
 msgid "Remote input"
 msgstr "Дистанційне введення"
 
-#: qml/DevicePage.qml:208 qml/runcommand.qml:16
+#: qml/DevicePage.qml:200 qml/runcommand.qml:16
 #, kde-format
 msgid "Run command"
 msgstr "Виконати команду"
 
-#: qml/DevicePage.qml:216 qml/presentationRemote.qml:15
+#: qml/DevicePage.qml:208 qml/presentationRemote.qml:15
 #, kde-format
 msgid "Presentation Remote"
 msgstr "Керування презентацією"
 
-#: qml/DevicePage.qml:225 qml/volume.qml:16
+#: qml/DevicePage.qml:217 qml/volume.qml:16
 #, kde-format
 msgid "Volume control"
 msgstr "Керування гучністю"
 
-#: qml/DevicePage.qml:235
+#: qml/DevicePage.qml:227
 #, kde-format
 msgid "SMS Messages"
 msgstr "SMS-повідомлення"
 
-#: qml/DevicePage.qml:243 qml/mousepad.qml:44
+#: qml/DevicePage.qml:235 qml/mousepad.qml:44
 #, kde-format
 msgid "Lock"
 msgstr "Заблокувати"
 
-#: qml/DevicePage.qml:243
+#: qml/DevicePage.qml:235
 #, kde-format
 msgid "Unlock"
 msgstr "Розблокувати"
 
-#: qml/DevicePage.qml:251
+#: qml/DevicePage.qml:243
 #, kde-format
 msgid "Find Device"
 msgstr "Знайти пристрій"
 
-#: qml/DevicePage.qml:259
+#: qml/DevicePage.qml:251
 #, kde-format
 msgid "Send Clipboard"
 msgstr "Надіслати вміст буфера"
 
-#: qml/DevicePage.qml:267
+#: qml/DevicePage.qml:259
 #, kde-format
 msgid "Share File"
 msgstr "Оприлюднити файл"
 
-#: qml/DevicePage.qml:275
+#: qml/DevicePage.qml:267
 #, kde-format
 msgid "Browse this device"
 msgstr "Навігація цим пристроєм"
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, kde-format
 msgid "Stop virtual monitor session"
 msgstr "Зупинити сеанс віртуального монітора"
 
-#: qml/DevicePage.qml:283
+#: qml/DevicePage.qml:275
 #, kde-format
 msgid "Use device as an external monitor"
 msgstr "Використовувати пристрій як зовнішній монітор"
 
-#: qml/DevicePage.qml:314
+#: qml/DevicePage.qml:306
 #, kde-format
 msgid "Address: %1"
 msgstr "Адреса: %1"
 
-#: qml/DevicePage.qml:334
+#: qml/DevicePage.qml:326
 #, kde-format
 msgid "This device is not paired."
 msgstr "Цей пристрій не пов'язано."
 
-#: qml/DevicePage.qml:338
+#: qml/DevicePage.qml:330
 #, kde-format
 msgctxt "Request pairing with a given device"
 msgid "Pair"
 msgstr "Пов'язати"
 
-#: qml/DevicePage.qml:345 qml/DevicePage.qml:354
+#: qml/DevicePage.qml:337 qml/DevicePage.qml:346
 #, kde-format
 msgid ""
 "Pair requested\n"
@@ -249,22 +244,22 @@ msgstr ""
 "Запит щодо пов’язування\n"
 "Ключ: "
 
-#: qml/DevicePage.qml:360
+#: qml/DevicePage.qml:352
 #, kde-format
 msgid "Accept"
 msgstr "Прийняти"
 
-#: qml/DevicePage.qml:366
+#: qml/DevicePage.qml:358
 #, kde-format
 msgid "Reject"
 msgstr "Відкинути"
 
-#: qml/DevicePage.qml:375
+#: qml/DevicePage.qml:367
 #, kde-format
 msgid "This device is not reachable"
 msgstr "Цей пристрій є недоступним"
 
-#: qml/DevicePage.qml:383
+#: qml/DevicePage.qml:375
 #, kde-format
 msgid "Please choose a file"
 msgstr "Будь ласка, виберіть файл"
@@ -514,6 +509,9 @@ msgstr "Програма KDE Connect для iOS"
 #, kde-format
 msgid "App Store"
 msgstr "Крамниця програм"
+
+#~ msgid "Send Ping"
+#~ msgstr "Надіслати сигнал підтримання зв’язку"
 
 #~ msgid "Mobile Network: No signal"
 #~ msgstr "Мобільна мережа: немає сигналу"
