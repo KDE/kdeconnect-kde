@@ -109,7 +109,7 @@ DeviceIndicator::DeviceIndicator(DeviceDbusInterface *device)
             iface->shareUrls(urlsAsQStringList);
             iface->deleteLater();
         });
-        dialog->show();
+        dialog->open();
     });
     setWhenAvailable(
         device->hasPlugin(QStringLiteral("kdeconnect_share")),
