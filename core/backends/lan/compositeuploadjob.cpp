@@ -357,6 +357,8 @@ void CompositeUploadJob::emitDescription(const QString &currentFileName)
     Q_EMIT description(this, i18n("Sending to %1", m_device->name()), {i18n("File"), currentFileName}, {});
 
     setTotalAmount(Files, m_totalJobs);
+    // KWidgetJobTracker only refreshes the "x / y files" label when the processed amount changes
+    setProcessedAmount(Files, m_currentJobNum - 1);
     setProcessedAmount(Files, m_currentJobNum);
 }
 
