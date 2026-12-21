@@ -5,7 +5,7 @@ target_link_libraries(kdeconnect_share
     KF6::Notifications
     KF6::I18n
     KF6::GuiAddons
-    KF6::KIOWidgets
+    KF6::KIOGui
     KF6::Service
 )
 

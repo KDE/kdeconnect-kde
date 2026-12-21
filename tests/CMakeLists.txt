@@ -8,7 +8,6 @@ set(kdeconnect_libraries
     kdeconnectversion
     KF6::GuiAddons
     KF6::I18n
-    KF6::KIOWidgets
     KF6::Notifications
     Qt::DBus
     Qt::Network

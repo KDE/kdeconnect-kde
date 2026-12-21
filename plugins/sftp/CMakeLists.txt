@@ -29,7 +29,7 @@ if(WIN32)
 else()
     target_link_libraries(kdeconnect_sftp
         KF6::KIOFileWidgets
-        KF6::KIOWidgets
+        KF6::KIOGui
         KF6::Solid
     )
 endif()
