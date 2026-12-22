@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-08-04 07:01+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -502,7 +502,7 @@ msgid ""
 msgstr ""
 "另一個裝置已登記此螢幕邊緣。這可能會在這兩台裝置同時連線時造成非預期的結果。"
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "未知數量"
@@ -517,7 +517,7 @@ msgstr "%1 的來電"
 msgid "Missed call from %1"
 msgstr "錯過 %1 的來電"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "通話靜音"

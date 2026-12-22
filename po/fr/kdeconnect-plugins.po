@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-07-28 07:06+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -522,7 +522,7 @@ msgstr ""
 "résultats inattendus lorsque les deux périphériques sont connectés en même "
 "temps."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "numéro inconnu"
@@ -537,7 +537,7 @@ msgstr "Appel entrant provenant de %1"
 msgid "Missed call from %1"
 msgstr "Appel manqué provenant de %1"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "Couper le son"

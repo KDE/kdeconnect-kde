@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-08-25 20:03+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -505,7 +505,7 @@ msgstr ""
 "Tämän reunan toinen laite on jo varannut. Lopputulos voi olla odottamaton, "
 "jos kumpikin on yhdistetty yhtä aikaa."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "tuntematon numero"
@@ -521,7 +521,7 @@ msgid "Missed call from %1"
 msgstr "Vastaamaton puhelu: %1"
 
 # ”Mute call” ilmeisesti vaimentaa paraikaa soivan puhelimen soittoäänen väliaikaisesti.
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "Vaimenna soitto"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-11-20 15:46+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -502,7 +502,7 @@ msgstr ""
 "Boşqa qurilma uşbu qirrani allaqaçon band qilgan. Ikkalasi bir vaqtda "
 "ulanganda bu kutilmagan natijalarga olib kelişi mumkin."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "nomaʼlum raqam"
@@ -517,7 +517,7 @@ msgstr "%1 dan kiruvçi qönğiroq"
 msgid "Missed call from %1"
 msgstr "%1 dan ötkazib yuborilgan qönğiroq"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "Qönğiroq ovozini öçiriş"

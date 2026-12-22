@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-06-01 16:38+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -508,7 +508,7 @@ msgstr ""
 "Annað tæki hefur beðið um þennan jaðar. Það gæti valdið óvæntri útkomu þegar "
 "bæði tækin tengjast á sama tíma."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "óþekkt númer"
@@ -523,7 +523,7 @@ msgstr "Innhringing frá %1"
 msgid "Missed call from %1"
 msgstr "Ósvarað símtal frá %1"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "Þagga símtal"

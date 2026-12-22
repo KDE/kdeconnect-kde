@@ -511,6 +511,3 @@ msgstr "KDE Connect sin iOS-app"
 #| msgid "Apple Store"
 msgid "App Store"
 msgstr "Apple Store"
-
-#~ msgid "Send Ping"
-#~ msgstr "Send ping"

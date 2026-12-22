@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-08-10 13:58+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -503,7 +503,7 @@ msgstr ""
 "جهاز آخر حجز هذه الحافة من قبلُ. قد يؤدي ذلك إلى نتائج غير متوقعة عند توصيل "
 "كلا الجهازين في نفس الوقت."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "رقم مجهول"
@@ -518,7 +518,7 @@ msgstr "مكالمة واردة من %1"
 msgid "Missed call from %1"
 msgstr "مكالمة فائتة من %1"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "اكتم المكالمة"

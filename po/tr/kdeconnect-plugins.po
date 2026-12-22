@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-10-07 19:19+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -505,7 +505,7 @@ msgstr ""
 "Başka bir aygıt bu kenarı hâlihazırda rezerve etti. Bu, her iki aygıt da "
 "bağlıyken beklenmedik sonuçlara neden olabilir."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "bilinmeyen numara"
@@ -520,7 +520,7 @@ msgstr "Gelen arama: %1"
 msgid "Missed call from %1"
 msgstr "Yanıtsız arama: %1"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "Aramayı Sessize Al"

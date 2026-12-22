@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2024-09-19 21:43+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -536,7 +536,7 @@ msgstr ""
 "Μια άλλη συσκευή έχει ήδη δεσμεύσει αυτό το άκρο. Αν συνδεθούν και οι δύο "
 "συσκευές ταυτόχρονα, ενδέχεται να παρουσιαστούν προβλήματα."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "άγνωστος αριθμός"
@@ -551,7 +551,7 @@ msgstr "Εισερχόμενη κλήση από %1"
 msgid "Missed call from %1"
 msgstr "Αναπάντητη κλήση από %1"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "Σίγαση κλήσης"

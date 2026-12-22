@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-07-28 08:47+0300\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
@@ -504,7 +504,7 @@ msgstr ""
 "מכשיר אחר כבר שמר את הקצה הזה. המצב הזה עלול להוביל לתוצאות בלתי צפויות "
 "כששניהם מחוברים בו־זמנית."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "מספר לא ידוע"
@@ -519,7 +519,7 @@ msgstr "שיחה נכנסת מאת %1"
 msgid "Missed call from %1"
 msgstr "שיחה שלא נענתה מאת %1"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "השתקת שיחה"

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:12+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2025-06-18 17:14+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: French <French <kde-francophone@kde.org>>\n"
@@ -37,7 +37,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "renard@kde.org, sdepiets@gmail.com, xavier.besnard@kde.org"
 
-#: desktop_daemon.cpp:38
+#: desktop_daemon.cpp:39
 #, kde-format
 msgid ""
 "Pairing request from %1\n"
@@ -46,17 +46,17 @@ msgstr ""
 "Demande d'association provenant de %1\n"
 "Clé : %2"
 
-#: desktop_daemon.cpp:46
+#: desktop_daemon.cpp:47
 #, kde-format
 msgid "Open"
 msgstr "Ouvrir"
 
-#: desktop_daemon.cpp:49
+#: desktop_daemon.cpp:50
 #, kde-format
 msgid "Accept"
 msgstr "Accepter"
 
-#: desktop_daemon.cpp:52
+#: desktop_daemon.cpp:53
 #, kde-format
 msgid "Reject"
 msgstr "Rejeter"

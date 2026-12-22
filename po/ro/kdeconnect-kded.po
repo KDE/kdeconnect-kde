@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:12+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2025-09-27 11:53+0100\n"
 "Last-Translator: Sergiu Bivol <sergiu@cip.md>\n"
 "Language-Team: Romanian <kde-i18n-ro@kde.org>\n"
@@ -28,7 +28,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "sergiu@cip.md"
 
-#: desktop_daemon.cpp:38
+#: desktop_daemon.cpp:39
 #, kde-format
 msgid ""
 "Pairing request from %1\n"
@@ -37,17 +37,17 @@ msgstr ""
 "Cerere de asociere de la %1\n"
 "Cheie: %2"
 
-#: desktop_daemon.cpp:46
+#: desktop_daemon.cpp:47
 #, kde-format
 msgid "Open"
 msgstr "Deschide"
 
-#: desktop_daemon.cpp:49
+#: desktop_daemon.cpp:50
 #, kde-format
 msgid "Accept"
 msgstr "Acceptă"
 
-#: desktop_daemon.cpp:52
+#: desktop_daemon.cpp:53
 #, kde-format
 msgid "Reject"
 msgstr "Refuză"

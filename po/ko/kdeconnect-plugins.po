@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-09-21 23:11+0200\n"
 "Last-Translator: Shinjo Park <peremen@gmail.com>\n"
 "Language-Team: Korean\n"
@@ -504,7 +504,7 @@ msgstr ""
 "다른 장치에서 이 화면 경계를 사용하고 있습니다. 같은 장치가 동시에 연결되었"
 "을 때 예상하지 못한 결과가 발생할 수 있습니다."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "알 수 없는 번호"
@@ -519,7 +519,7 @@ msgstr "수신 전화: %1"
 msgid "Missed call from %1"
 msgstr "부재 중 전화: %1"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "통화 음소거"

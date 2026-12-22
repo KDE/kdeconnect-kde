@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kded\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:12+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2025-06-19 22:27+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -30,7 +30,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "pan93412@gmail.com, brli@chakralinux.org, mail@kisaragi-hiu.com"
 
-#: desktop_daemon.cpp:38
+#: desktop_daemon.cpp:39
 #, kde-format
 msgid ""
 "Pairing request from %1\n"
@@ -39,17 +39,17 @@ msgstr ""
 "來自 %1 來的配對請求\n"
 "金鑰：%2"
 
-#: desktop_daemon.cpp:46
+#: desktop_daemon.cpp:47
 #, kde-format
 msgid "Open"
 msgstr "開啟"
 
-#: desktop_daemon.cpp:49
+#: desktop_daemon.cpp:50
 #, kde-format
 msgid "Accept"
 msgstr "同意"
 
-#: desktop_daemon.cpp:52
+#: desktop_daemon.cpp:53
 #, kde-format
 msgid "Reject"
 msgstr "拒絕"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-05-10 16:40+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -506,7 +506,7 @@ msgstr ""
 "இன்னொரு சாதனம் இந்த ஓரத்தை ஏற்கனவே பயன்படுத்துகிறது. இரண்டையும் ஒரே நேரத்தில் இணைத்தால் "
 "இது சிக்கல்களை ஏற்படுத்தலாம்."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "தெரியாத எண்"
@@ -521,7 +521,7 @@ msgstr "%1 தனிலிருந்து உள்வரும் அழை�
 msgid "Missed call from %1"
 msgstr "%1 தனிலிருந்தான தவறிய அழைப்பு"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "மணியை ஒலியடக்கு"

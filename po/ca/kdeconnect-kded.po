@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:12+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2025-06-17 08:27+0200\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -31,7 +31,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "antonibella5@yahoo.com"
 
-#: desktop_daemon.cpp:38
+#: desktop_daemon.cpp:39
 #, kde-format
 msgid ""
 "Pairing request from %1\n"
@@ -40,17 +40,17 @@ msgstr ""
 "S'ha demanat aparellar des de %1\n"
 "Clau: %2"
 
-#: desktop_daemon.cpp:46
+#: desktop_daemon.cpp:47
 #, kde-format
 msgid "Open"
 msgstr "Obre"
 
-#: desktop_daemon.cpp:49
+#: desktop_daemon.cpp:50
 #, kde-format
 msgid "Accept"
 msgstr "Accepta"
 
-#: desktop_daemon.cpp:52
+#: desktop_daemon.cpp:53
 #, kde-format
 msgid "Reject"
 msgstr "Rebutja"

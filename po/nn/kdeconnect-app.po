@@ -1,12 +1,12 @@
 # Translation of kdeconnect-app to Norwegian Nynorsk
 #
-# Karl Ove Hufthammer <karl@huftis.org>, 2020, 2022, 2023, 2024, 2025.
+# Karl Ove Hufthammer <karl@huftis.org>, 2020, 2022, 2023, 2024, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 01:01+0000\n"
-"PO-Revision-Date: 2025-06-01 14:57+0200\n"
+"PO-Revision-Date: 2026-12-20 14:48+0100\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
 "Language: nn\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.07.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 "X-Environment: kde\n"
 "X-Accelerator-Marker: &\n"
 "X-Text-Markup: kde4\n"
@@ -146,7 +146,7 @@ msgstr ""
 #: qml/DevicePage.qml:176
 #, kde-format
 msgid "Multimedia control"
-msgstr "Mediekontroll"
+msgstr "Medieavspelingsstyring"
 
 #: qml/DevicePage.qml:184
 #, kde-format
@@ -355,7 +355,7 @@ msgstr "Høgreklikk"
 #: qml/mpris.qml:20
 #, kde-format
 msgid "Multimedia Controls"
-msgstr "Mediekontrollar"
+msgstr "Medieavspelingsstyring"
 
 #: qml/mpris.qml:66
 #, kde-format
@@ -511,6 +511,3 @@ msgstr "KDE Connect iOS-app"
 #| msgid "Apple Store"
 msgid "App Store"
 msgstr "Apple Store"
-
-#~ msgid "Send Ping"
-#~ msgstr "Send pingsignal"

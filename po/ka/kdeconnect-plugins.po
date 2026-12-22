@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:10+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-07-27 07:49+0200\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -504,7 +504,7 @@ msgstr ""
 "ეს წიბო უკვე დაჯავშნულია სხვა მოწყობილობის მიერ. თუ ორივე ერთდროულად იქნება "
 "დაკავშირებული, ამას მოულოდნელ შედეგებამდე მიყვანა შეუძლია."
 
-#: telephony/telephonyplugin.cpp:23
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
 #, kde-format
 msgid "unknown number"
 msgstr "უცნობი ნომერი"
@@ -519,7 +519,7 @@ msgstr "შემომავალი ზარი %1-დან"
 msgid "Missed call from %1"
 msgstr "გამოტოვებული ზარი %1-დან"
 
-#: telephony/telephonyplugin.cpp:65
+#: telephony/telephonyplugin.cpp:66
 #, kde-format
 msgid "Mute Call"
 msgstr "ზარის დადუმება"
