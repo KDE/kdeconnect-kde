@@ -107,23 +107,22 @@ bool ContactsPlugin::handleResponseUIDsTimestamps(const NetworkPacket &np)
             continue;
         }
 
+        // Stays at 0 if the vcard has no timestamp, so we consider it outdated and request it again
+        qint64 localTimestamp = 0;
         QTextStream fileReadStream(&vcardFile);
         QString line;
         while (!fileReadStream.atEnd()) {
             fileReadStream >> line;
             // TODO: Check that the saved ID is the same as the one we were expecting. This requires parsing the VCard
-            if (!line.startsWith(QStringLiteral("X-KDECONNECT-TIMESTAMP:"))) {
-                continue;
+            if (line.startsWith(QStringLiteral("X-KDECONNECT-TIMESTAMP:"))) {
+                localTimestamp = line.section(QLatin1Char(':'), 1, 1).toLongLong();
+                break;
             }
-            QStringList parts = line.split(QLatin1Char(':'));
-            QString timestamp = parts[1];
+        }
 
-            qint64 remoteTimestamp = np.get<qint64>(ID);
-            qint64 localTimestamp = timestamp.toLongLong();
-
-            if (!(localTimestamp == remoteTimestamp)) {
-                uIDsToUpdate.push_back(ID);
-            }
+        const qint64 remoteTimestamp = np.get<qint64>(ID);
+        if (localTimestamp != remoteTimestamp) {
+            uIDsToUpdate.push_back(ID);
         }
     }
 
