@@ -55,16 +55,15 @@ bool BluetoothDeviceLink::sendPacket(NetworkPacket &np)
 void BluetoothDeviceLink::dataReceived()
 {
     while (mChannel->canReadLine()) {
-        const QByteArray serializedPacket = mChannel->readLine();
-
-        // qCDebug(KDECONNECT_CORE) << "BluetoothDeviceLink dataReceived" << packet;
-
         NetworkPacket packet;
-        bool success = NetworkPacket::unserialize(serializedPacket, &packet);
+        // Don't store the line in a variable, so it's freed before the plugins handle the packet
+        bool success = NetworkPacket::unserialize(mChannel->readLine(), &packet);
         if (!success) {
             // unserialize already logs
             continue;
         }
+
+        // qCDebug(KDECONNECT_CORE) << "BluetoothDeviceLink dataReceived" << packet;
 
         if (packet.hasPayloadTransferInfo()) {
             BluetoothDownloadJob *downloadJob = new BluetoothDownloadJob(mConnection, packet.payloadTransferInfo(), this);

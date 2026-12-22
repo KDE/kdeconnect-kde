@@ -136,15 +136,15 @@ void LanDeviceLink::dataReceived()
         }
     }
     while (m_socket->canReadLine()) {
-        const QByteArray serializedPacket = m_socket->readLine();
         NetworkPacket packet;
-        bool success = NetworkPacket::unserialize(serializedPacket, &packet);
+        // Don't store the line in a variable, so it's freed before the plugins handle the packet
+        bool success = NetworkPacket::unserialize(m_socket->readLine(), &packet);
         if (!success) {
             // unserialize already logs
             continue;
         }
 
-        // qCDebug(KDECONNECT_CORE) << "LanDeviceLink dataReceived" << serializedPacket;
+        // qCDebug(KDECONNECT_CORE) << "LanDeviceLink dataReceived" << packet;
 
         if (packet.hasPayloadTransferInfo()) {
             // qCDebug(KDECONNECT_CORE) << "HasPayloadTransferInfo";
