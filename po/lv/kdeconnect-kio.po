@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdeconnect-kde package.
 #
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-08-07 00:45+0000\n"
-"PO-Revision-Date: 2025-08-19 15:44+0300\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -36,7 +37,7 @@ msgstr "%0 nav savienots"
 #: kiokdeconnect.cpp:124
 #, kde-format
 msgid "%0 has no Remote Filesystem plugin"
-msgstr "%0 nav attālinātās datņu sistēmas papildinājuma"
+msgstr "%0 nav attālās datņu sistēmas spraudņa"
 
 #: kiokdeconnect.cpp:206
 #, kde-format
@@ -51,12 +52,12 @@ msgstr "Piekļūst ierīcei…"
 #: kiokdeconnect.cpp:326
 #, kde-format
 msgid "Could not contact background service."
-msgstr "Neizdodas sazināties ar fona servisu."
+msgstr "Neizdodas sazināties ar fona pakalpojumu."
 
 #: kiokdeconnect.cpp:353
 #, kde-format
 msgid "KDE Connect"
-msgstr ""
+msgstr "KDE Connect"
 
 #: kiokdeconnect.cpp:369
 #, kde-format

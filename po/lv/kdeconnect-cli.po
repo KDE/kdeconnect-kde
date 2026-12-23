@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdeconnect-kde package.
 #
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-09 00:55+0000\n"
-"PO-Revision-Date: 2025-11-08 09:44+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -36,10 +37,10 @@ msgid ""
 "Device ID's and names may be found using \"kdeconnect-cli -l\" \n"
 "View complete help with --help option"
 msgstr ""
-"Ierīce nav precizēta: izmantojiet -d <Device ID> vai -n <Device Name>, lai "
-"precizētu ierīci. \n"
-"Ierīces ID un nosaukumi ir atrodami, izmantojot arī „kdeconnect-cli -l“ \n"
-"Pilnīgāku palīdzību meklējiet ar „--help“ parametru"
+"Ierīce nav norādīta: lai norādītu ierīci, izmantojiet -d <Device ID> vai -n "
+"<Device Name>. \n"
+"Ierīču ID un nosaukumus var atrast ar „kdeconnect-cli -l“ \n"
+"Pilnu palīdzību skatiet ar opciju --help"
 
 #: kdeconnect-cli.cpp:57
 #, kde-format
@@ -49,7 +50,7 @@ msgstr "„KDE Connect“ CLI rīks"
 #: kdeconnect-cli.cpp:59
 #, kde-format
 msgid "© 2015–2025, KDE Connect Team"
-msgstr "© 2015—2025, „KDE Connect“ komanda"
+msgstr "© 2015–2025, „KDE Connect“ komanda"
 
 #: kdeconnect-cli.cpp:60
 #, kde-format
@@ -69,7 +70,7 @@ msgstr "Uzskaitīt visas ierīces"
 #: kdeconnect-cli.cpp:69
 #, kde-format
 msgid "List available (paired and reachable) devices"
-msgstr "Uzskaitīt pieejamās (sapārotas un sasniedzamās) ierīces"
+msgstr "Uzskaitīt pieejamās (sapārotās un sasniedzamās) ierīces"
 
 #: kdeconnect-cli.cpp:70
 #, kde-format
@@ -126,7 +127,7 @@ msgstr "Meklēt ierīces tīklā un atjaunot savienojumus"
 #: kdeconnect-cli.cpp:80
 #, kde-format
 msgid "Request pairing with device"
-msgstr "Lūgt sapārošanu ar ierīci"
+msgstr "Pieprasīt sapārošanu ar ierīci"
 
 #: kdeconnect-cli.cpp:81
 #, kde-format
@@ -141,7 +142,7 @@ msgstr "Atpārot ierīci"
 #: kdeconnect-cli.cpp:83
 #, kde-format
 msgid "Send ping to device"
-msgstr "Nosūta „ping“ signālu uz ierīci"
+msgstr "Nosūtīt „ping“ signālu uz ierīci"
 
 #: kdeconnect-cli.cpp:84
 #, kde-format
@@ -161,27 +162,27 @@ msgstr "Nosūtīt starpliktuves saturu uz ierīci"
 #: kdeconnect-cli.cpp:86
 #, kde-format
 msgid "Share file/URL to device"
-msgstr "Dalīties ar datni/URL ar ierīci"
+msgstr "Kopīgot datni/URL ar ierīci"
 
 #: kdeconnect-cli.cpp:87
 #, kde-format
 msgid "Share text to device"
-msgstr "Dalīties ar tekstu ar ierīci"
+msgstr "Kopīgot tekstu ar ierīci"
 
 #: kdeconnect-cli.cpp:88
 #, kde-format
 msgid "Display notifications on device"
-msgstr "Parādīt paziņojumu ierīcē"
+msgstr "Parādīt paziņojumus ierīcē"
 
 #: kdeconnect-cli.cpp:89
 #, kde-format
 msgid "Lock the specified device"
-msgstr "Bloķēt attiecīgo ierīci"
+msgstr "Slēgt attiecīgo ierīci"
 
 #: kdeconnect-cli.cpp:90
 #, kde-format
 msgid "Unlock the specified device"
-msgstr "Atbloķēt attiecīgo ierīci"
+msgstr "Atslēgt attiecīgo ierīci"
 
 #: kdeconnect-cli.cpp:91
 #, kde-format
@@ -203,7 +204,7 @@ msgstr "tālruņa numurs"
 msgid ""
 "File URLs to send attachments with the message (can be passed multiple times)"
 msgstr ""
-"Datņu URL, kur nosūtīt pielikumus ar ziņojumu (iespējams padot vairākas "
+"Datņu URL, lai kopā ar ziņojumu nosūtītu pielikumus (var norādīt vairākas "
 "reizes)"
 
 #: kdeconnect-cli.cpp:95
@@ -234,7 +235,7 @@ msgstr "Uzskaitīt attālās vadības komandas un to ID"
 #: kdeconnect-cli.cpp:100
 #, kde-format
 msgid "Execute remote command by id"
-msgstr "Izpildīt attālas vadības komandu pēc ID"
+msgstr "Izpildīt attālās vadības komandu pēc ID"
 
 #: kdeconnect-cli.cpp:101
 #, kde-format
@@ -244,13 +245,12 @@ msgstr "Nosūtīt taustiņu spiedienus uz ierīci"
 #: kdeconnect-cli.cpp:102
 #, kde-format
 msgid "Display this device's id and exit"
-msgstr "Parāda ierīces ID un iziet"
+msgstr "Parādīt šīs ierīces ID un iziet"
 
 #: kdeconnect-cli.cpp:104
-#, fuzzy, kde-format
-#| msgid "Mount filesystem of a said device"
+#, kde-format
 msgid "Browse the filesystem of a said device"
-msgstr "Piemontēt minētās ierīces datņu sistēmu"
+msgstr "Pārlūkot minētās ierīces datņu sistēmu"
 
 #: kdeconnect-cli.cpp:106
 #, kde-format
@@ -260,7 +260,7 @@ msgstr "Piemontēt minētās ierīces datņu sistēmu"
 #: kdeconnect-cli.cpp:107
 #, kde-format
 msgid "Print mount point for the filesystem of a said device"
-msgstr "Drukāt attiecīgās ierīces datņu sistēmas montēšanas vietu"
+msgstr "Izdrukāt minētās ierīces datņu sistēmas montēšanas punktu"
 
 #: kdeconnect-cli.cpp:155
 #, kde-format
@@ -281,7 +281,7 @@ msgstr "(sapārots)"
 #, kde-format
 msgctxt "How a device is connected, eg: via <ip address>"
 msgid "via %1"
-msgstr ""
+msgstr "caur %1"
 
 #: kdeconnect-cli.cpp:168
 #, kde-format
@@ -299,31 +299,30 @@ msgstr "Nav atrastu ierīču"
 #: kdeconnect-cli.cpp:187
 #, kde-format
 msgid "(unpaired)"
-msgstr "(atpārota)"
+msgstr "(nesapārots)"
 
 #: kdeconnect-cli.cpp:247
-#, fuzzy, kde-format
-#| msgid "Shared %1"
+#, kde-format
 msgctxt "A file or URL was shared"
 msgid "Shared %1"
-msgstr "Nosūtīts %1"
+msgstr "Kopīgots %1"
 
 #: kdeconnect-cli.cpp:260
 #, kde-format
 msgid "Shared text: %1"
-msgstr "Nosūtīts teksts: %1"
+msgstr "Kopīgots teksts: %1"
 
 #: kdeconnect-cli.cpp:271
 #, kde-format
 msgctxt "device has requested to lock peer device"
 msgid "Requested to lock %1."
-msgstr "Pieprasīts bloķēt %1."
+msgstr "Pieprasīts slēgt %1."
 
 #: kdeconnect-cli.cpp:273
 #, kde-format
 msgctxt "device has requested to unlock peer device"
 msgid "Requested to unlock %1."
-msgstr "Pieprasīts atbloķēt %1."
+msgstr "Pieprasīts atslēgt %1."
 
 #: kdeconnect-cli.cpp:284
 #, kde-format
@@ -348,7 +347,7 @@ msgstr "Pieprasīta sapārošana"
 #: kdeconnect-cli.cpp:311
 #, kde-format
 msgid "Already not paired"
-msgstr "Nav vairs sapārota"
+msgstr "Jau nav sapārota"
 
 #: kdeconnect-cli.cpp:313
 #, kde-format
@@ -361,7 +360,7 @@ msgid ""
 "error: should specify the SMS's recipient by passing --destination <phone "
 "number>"
 msgstr ""
-"kļūda: jānorāda īsziņas saņēmējs, padodot „--destination <tālruņas numurs>“"
+"kļūda: jānorāda īsziņas saņēmējs, padodot „--destination <tālruņa numurs>“"
 
 #~ msgid "Nothing to be done"
 #~ msgstr "Nekas nav darāms"

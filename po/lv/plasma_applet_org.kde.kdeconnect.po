@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdeconnect-kde package.
 #
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-21 10:20+0000\n"
-"PO-Revision-Date: 2024-10-24 16:50+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -21,7 +22,7 @@ msgstr ""
 #: package/contents/ui/Battery.qml:35
 #, kde-format
 msgid "%1% charging"
-msgstr "%1% uzlādē"
+msgstr "%1% (lādējas)"
 
 #: package/contents/ui/Battery.qml:37
 #, kde-format
@@ -41,7 +42,7 @@ msgstr "Nezināms"
 #: package/contents/ui/Connectivity.qml:62
 #, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "SIM %1"
 
 #: package/contents/ui/Connectivity.qml:66
 #, kde-format
@@ -61,12 +62,12 @@ msgstr "Izvēlieties datni"
 #: package/contents/ui/DeviceDelegate.qml:111
 #, kde-format
 msgid "Share file"
-msgstr "Nosūtīt datni"
+msgstr "Kopīgot datni"
 
 #: package/contents/ui/DeviceDelegate.qml:119
 #, kde-format
 msgid "Send Clipboard"
-msgstr "Nosūtīt starpliktuvi"
+msgstr "Nosūtīt starpliktuves saturu"
 
 #: package/contents/ui/DeviceDelegate.qml:130
 #, kde-format
@@ -86,12 +87,12 @@ msgstr "Īsziņas"
 #: package/contents/ui/DeviceDelegate.qml:195
 #, kde-format
 msgid "File Transfer"
-msgstr "Datņu nosūtīšana"
+msgstr "Datņu pārsūtīšana"
 
 #: package/contents/ui/DeviceDelegate.qml:196
 #, kde-format
 msgid "Drop a file to transfer it onto your phone."
-msgstr "Ievelciet datni nosūtīšanai uz savu tālruni"
+msgstr "Ievelciet datni, lai to pārsūtītu uz savu tālruni."
 
 #: package/contents/ui/DeviceDelegate.qml:238
 #, kde-format
@@ -107,13 +108,12 @@ msgstr "%1%"
 #: package/contents/ui/DeviceDelegate.qml:309
 #, kde-format
 msgid "More options…"
-msgstr ""
+msgstr "Vairāk opciju…"
 
 #: package/contents/ui/DeviceDelegate.qml:348
-#, fuzzy, kde-format
-#| msgid "Notifications:"
+#, kde-format
 msgid "Notifications"
-msgstr "Paziņojumi:"
+msgstr "Paziņojumi"
 
 #: package/contents/ui/DeviceDelegate.qml:360
 #, kde-format
@@ -178,7 +178,8 @@ msgstr[2] "Neviena no sapārotajām ierīcēm nav pieejama"
 #, kde-format
 msgid "Install KDE Connect on your Android device to integrate it with Plasma!"
 msgstr ""
-"Instalēt „KDE Connect“ savā „Android“ ierīcē, lai to integrētu ar „Plasma“!"
+"Instalējiet „KDE Connect“ savā „Android“ ierīcē, lai to integrētu ar "
+"„Plasma“!"
 
 #: package/contents/ui/FullRepresentation.qml:74
 #, kde-format

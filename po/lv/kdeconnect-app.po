@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdeconnect-kde package.
 #
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 01:01+0000\n"
-"PO-Revision-Date: 2025-08-19 15:43+0300\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -26,7 +27,7 @@ msgstr "KDE Connect"
 #: main.cpp:36
 #, kde-format
 msgid "© 2015–2025 KDE Connect Team"
-msgstr "© 2015—2025 „KDE Connect“ komanda"
+msgstr "© 2015–2025 „KDE Connect“ komanda"
 
 #: main.cpp:37
 #, kde-format
@@ -60,7 +61,7 @@ msgstr "Ierīces ID, kurā atvērt lietotni"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Configuration module to show, requires --device to be set."
-msgstr "Parādāmais konfigurācijas modelis. Nepieciešamas iestatīt „--device“."
+msgstr "Parādāmais konfigurācijas modulis. Jāiestata „--device“."
 
 #: main.cpp:77
 #, kde-format
@@ -71,47 +72,47 @@ msgstr "Aizstāt esošu instanci"
 #: main.cpp:80
 #, kde-format
 msgid "URL to share"
-msgstr "URL, ar kuru dalīties"
+msgstr "Kopīgojamais URL"
 
 #: qml/BatteryInfo.qml:26
 #, kde-format
 msgid "Battery: No info"
-msgstr ""
+msgstr "Baterija: nav informācijas"
 
 #: qml/BatteryInfo.qml:28
 #, kde-format
 msgid "Battery: %1% (Charging)"
-msgstr ""
+msgstr "Baterija: %1% (lādējas)"
 
 #: qml/BatteryInfo.qml:30
 #, kde-format
 msgid "Battery: %1%"
-msgstr ""
+msgstr "Baterija: %1%"
 
 #: qml/ConnectivityInfo.qml:20
 #, kde-format
 msgid "Unknown"
-msgstr ""
+msgstr "Nezināms"
 
 #: qml/ConnectivityInfo.qml:34
 #, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "SIM %1"
 
 #: qml/ConnectivityInfo.qml:36
 #, kde-format
 msgid "%1: No signal"
-msgstr ""
+msgstr "%1: nav signāla"
 
 #: qml/ConnectivityInfo.qml:37
 #, kde-format
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: qml/ConnectivityInfo.qml:44
 #, kde-format
 msgid "No signal"
-msgstr ""
+msgstr "Nav signāla"
 
 #: qml/DevicePage.qml:54
 #, kde-format
@@ -121,7 +122,7 @@ msgstr "Atpārot"
 #: qml/DevicePage.qml:59 qml/PluginSettings.qml:21
 #, kde-format
 msgid "Plugin Settings"
-msgstr "Papildinājuma iestatījumi"
+msgstr "Spraudņa iestatījumi"
 
 #: qml/DevicePage.qml:75
 #, kde-format
@@ -139,7 +140,7 @@ msgstr "Vadība"
 #, kde-format
 msgctxt "@title:group device page section header"
 msgid "Information"
-msgstr ""
+msgstr "Informācija"
 
 #: qml/DevicePage.qml:176
 #, kde-format
@@ -149,7 +150,7 @@ msgstr "Multivides pārvaldība"
 #: qml/DevicePage.qml:184
 #, kde-format
 msgid "Notifications"
-msgstr ""
+msgstr "Paziņojumi"
 
 #: qml/DevicePage.qml:192
 #, kde-format
@@ -174,17 +175,17 @@ msgstr "Skaļuma pārvaldība"
 #: qml/DevicePage.qml:227
 #, kde-format
 msgid "SMS Messages"
-msgstr ""
+msgstr "Īsziņas"
 
 #: qml/DevicePage.qml:235 qml/mousepad.qml:44
 #, kde-format
 msgid "Lock"
-msgstr "Bloķēt"
+msgstr "Slēgt"
 
 #: qml/DevicePage.qml:235
 #, kde-format
 msgid "Unlock"
-msgstr "Atbloķēt"
+msgstr "Atslēgt"
 
 #: qml/DevicePage.qml:243
 #, kde-format
@@ -199,7 +200,7 @@ msgstr "Nosūtīt starpliktuves saturu"
 #: qml/DevicePage.qml:259
 #, kde-format
 msgid "Share File"
-msgstr "Dalīties ar datni"
+msgstr "Kopīgot datni"
 
 #: qml/DevicePage.qml:267
 #, kde-format
@@ -219,12 +220,12 @@ msgstr "Lietot ierīci kā ārēju monitoru"
 #: qml/DevicePage.qml:306
 #, kde-format
 msgid "Address: %1"
-msgstr ""
+msgstr "Adrese: %1"
 
 #: qml/DevicePage.qml:326
 #, kde-format
 msgid "This device is not paired."
-msgstr "Ierīce nav sapārota"
+msgstr "Ierīce nav sapārota."
 
 #: qml/DevicePage.qml:330
 #, kde-format
@@ -265,13 +266,13 @@ msgstr "Izvēlieties datni"
 #, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
-msgstr ""
+msgstr "Atvērt ierīču sarakstu"
 
 #: qml/Main.qml:94
 #, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
-msgstr ""
+msgstr "Aizvērt ierīču sarakstu"
 
 #: qml/Main.qml:113
 #, kde-format
@@ -282,18 +283,18 @@ msgstr "Ierīces"
 #, kde-format
 msgctxt "@action:button"
 msgid "Refresh"
-msgstr "Pārlādēt"
+msgstr "Atsvaidzināt"
 
 #: qml/Main.qml:124
 #, kde-format
 msgctxt "@action:button accessible"
 msgid "Refresh Devices"
-msgstr "Pārlādēt ierīces"
+msgstr "Atsvaidzināt ierīces"
 
 #: qml/Main.qml:160
 #, kde-format
 msgid "Remembered"
-msgstr "Atcerējās"
+msgstr "Iegaumētās"
 
 #: qml/Main.qml:162
 #, kde-format
@@ -311,8 +312,7 @@ msgid "No devices found"
 msgstr "Nav atrasta neviena ierīce"
 
 #: qml/Main.qml:248
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgctxt "@action:button"
 msgid "Settings"
 msgstr "Iestatījumi"
@@ -369,40 +369,39 @@ msgstr "%1 — %2"
 #, kde-format
 msgctxt "@title:window"
 msgid "Notifications"
-msgstr ""
+msgstr "Paziņojumi"
 
 #: qml/NotificationPanel.qml:33
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No notifications"
-msgstr ""
+msgstr "Nav paziņojumu"
 
 #: qml/NotificationPanel.qml:173
 #, kde-format
 msgid "Reply"
-msgstr ""
+msgstr "Atbildēt"
 
 #: qml/NotificationPanel.qml:188
 #, kde-format
 msgid "Dismiss"
-msgstr ""
+msgstr "Aizvākt"
 
 #: qml/NotificationPanel.qml:215
 #, kde-format
 msgid "Cancel"
-msgstr ""
+msgstr "Atcelt"
 
 #: qml/NotificationPanel.qml:233
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
-msgstr ""
+msgstr "Atbildēt %1…"
 
 #: qml/NotificationPanel.qml:252
-#, fuzzy, kde-format
-#| msgid "Send Ping"
+#, kde-format
 msgid "Send"
-msgstr "Nosūtīt „ping“"
+msgstr "Nosūtīt"
 
 #: qml/presentationRemote.qml:22
 #, kde-format
@@ -413,13 +412,13 @@ msgstr "Ieslēgt pilnekrāna režīmu"
 #, kde-format
 msgctxt "@action:button accessible"
 msgid "Previous Slide"
-msgstr ""
+msgstr "Iepriekšējais slaids"
 
 #: qml/presentationRemote.qml:47
 #, kde-format
 msgctxt "@action:button accessible"
 msgid "Next Slide"
-msgstr ""
+msgstr "Nākamais slaids"
 
 #: qml/runcommand.qml:23
 #, kde-format
@@ -466,7 +465,7 @@ msgstr "Par KDE"
 #: qml/Settings.qml:91
 #, kde-format
 msgid "Close"
-msgstr ""
+msgstr "Aizvērt"
 
 #: qml/WelcomePage.qml:27
 #, kde-format
@@ -478,7 +477,7 @@ msgstr "Neviena ierīce nav atlasīta"
 #, kde-format
 msgctxt "@info"
 msgid "Make sure to install KDE Connect on your other devices."
-msgstr "Ieinstalējiet „KDE Connect“ savās pārējās ierīcēs."
+msgstr "Noteikti instalējiet „KDE Connect“ arī savās pārējās ierīcēs."
 
 #: qml/WelcomePage.qml:44
 #, kde-format
@@ -505,10 +504,9 @@ msgid "KDE Connect iOS App"
 msgstr "„KDE Connect“ lietotne „iOS“ ierīcēm"
 
 #: qml/WelcomePage.qml:69
-#, fuzzy, kde-format
-#| msgid "Apple Store"
+#, kde-format
 msgid "App Store"
-msgstr "Apple Store"
+msgstr "App Store"
 
 #~ msgid "Send Ping"
 #~ msgstr "Nosūtīt „ping“"

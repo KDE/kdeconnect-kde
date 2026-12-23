@@ -3,13 +3,14 @@
 #
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
 # Māris Nartišs <maris.kde@gmail.com>, 2024.
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-22 13:35+0000\n"
-"PO-Revision-Date: 2025-02-28 15:14+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -27,12 +28,12 @@ msgstr "Neizdevās atrast pieejamu portu"
 #: backends/lan/compositeuploadjob.cpp:112
 #, kde-format
 msgid "Failed to send packet to %1"
-msgstr "Neizdevās nosūtīt pakotni uz %1"
+msgstr "Neizdevās nosūtīt paketi uz %1"
 
 #: backends/lan/compositeuploadjob.cpp:304
 #, kde-format
 msgid "Timeout waiting for receiver to connect"
-msgstr ""
+msgstr "Iestājās noildze, gaidot, kad saņēmējs savienosies"
 
 #: backends/lan/compositeuploadjob.cpp:357
 #, kde-format
@@ -45,10 +46,9 @@ msgid "File"
 msgstr "Datne"
 
 #: backends/lan/uploadjob.cpp:102
-#, fuzzy, kde-format
-#| msgid "Could not store certificate file: %1"
+#, kde-format
 msgid "Could not open source file: %1"
-msgstr "Neizdevās saglabāt sertifikāta datni: %1"
+msgstr "Neizdevās atvērt avota datni: %1"
 
 #: backends/pairinghandler.cpp:57
 #, kde-format
@@ -83,7 +83,7 @@ msgstr "Izbeidzās laiks"
 #: backends/pairinghandler.cpp:191
 #, kde-format
 msgid "Pairing is not in progress"
-msgstr ""
+msgstr "Sapārošana nenotiek"
 
 #: compositefiletransferjob.cpp:47
 #, kde-format
@@ -114,7 +114,7 @@ msgstr "Jūsu ierīces sertifikāta SHA256 digitālnospiedums ir: %1\n"
 #: device.cpp:511
 #, kde-format
 msgid "SHA256 fingerprint of remote device certificate is: %1\n"
-msgstr "Attālinātās ierīces sertifikāta SHA256 digitālnospiedums ir: %1\n"
+msgstr "Attālās ierīces sertifikāta SHA256 digitālnospiedums ir: %1\n"
 
 #: device.cpp:513
 #, kde-format
@@ -127,10 +127,9 @@ msgid "Filename already present"
 msgstr "Šāds datnes nosaukums jau pastāv"
 
 #: filetransferjob.cpp:71
-#, fuzzy, kde-format
-#| msgid "Could not store certificate file: %1"
+#, kde-format
 msgid "Could not create destination file: %1"
-msgstr "Neizdevās saglabāt sertifikāta datni: %1"
+msgstr "Neizdevās izveidot galamērķa datni: %1"
 
 #: filetransferjob.cpp:146
 #, kde-format
@@ -150,7 +149,7 @@ msgstr "Neizdevās ģenerēt privāto atslēgu."
 #: kdeconnectconfig.cpp:452
 #, kde-format
 msgid "Could not store private key file: %1"
-msgstr "Neizdevās saglabāt privāto atslēgu: %1"
+msgstr "Neizdevās saglabāt privātās atslēgas datni: %1"
 
 #: kdeconnectconfig.cpp:467
 #, kde-format
