@@ -12,10 +12,11 @@
 
 #include <core/macospermissions.h>
 
-#include <CoreGraphics/CGEvent.h>
-#include <Carbon/Carbon.h>
 #include <ApplicationServices/ApplicationServices.h>
+#include <Carbon/Carbon.h>
+#include <CoreGraphics/CGEvent.h>
 
+// clang-format off
 int SpecialKeysMap[] = {
     0,                  // Invalid
     kVK_Delete,         // 1
@@ -51,8 +52,9 @@ int SpecialKeysMap[] = {
     kVK_F11,            // 31
     kVK_F12,            // 32
 };
+// clang-format on
 
-MacOSRemoteInput::MacOSRemoteInput(QObject* parent)
+MacOSRemoteInput::MacOSRemoteInput(QObject *parent)
     : AbstractRemoteInput(parent)
 {
     if (!MacOSPermissions::requestControlSystem()) {
@@ -60,7 +62,7 @@ MacOSRemoteInput::MacOSRemoteInput(QObject* parent)
     }
 }
 
-bool MacOSRemoteInput::handlePacket(const NetworkPacket& np)
+bool MacOSRemoteInput::handlePacket(const NetworkPacket &np)
 {
     // Return if not trusted
     if (!MacOSPermissions::canControlSystem()) {
@@ -149,7 +151,6 @@ bool MacOSRemoteInput::handlePacket(const NetworkPacket& np)
             bool shift = np.get<bool>(QStringLiteral("shift"), false);
             bool super = np.get<bool>(QStringLiteral("super"), false);
 
-
             if (ctrl) {
                 CGEventRef ctrlEvent = CGEventCreateKeyboardEvent(NULL, (CGKeyCode)kVK_Control, true);
                 CGEventPost(kCGHIDEventTap, ctrlEvent);
@@ -172,8 +173,7 @@ bool MacOSRemoteInput::handlePacket(const NetworkPacket& np)
             }
 
             // Keys
-            if (validSpecialKey)
-            {
+            if (validSpecialKey) {
                 CGEventRef specialKeyDownEvent = CGEventCreateKeyboardEvent(NULL, (CGKeyCode)SpecialKeysMap[specialKey], true),
                            specialKeyUpEvent = CGEventCreateKeyboardEvent(NULL, (CGKeyCode)SpecialKeysMap[specialKey], false);
 
@@ -193,7 +193,6 @@ bool MacOSRemoteInput::handlePacket(const NetworkPacket& np)
 
                     CFRelease(event);
                 }
-
             }
 
             if (ctrl) {
@@ -216,9 +215,8 @@ bool MacOSRemoteInput::handlePacket(const NetworkPacket& np)
                 CGEventPost(kCGHIDEventTap, commandEvent);
                 CFRelease(commandEvent);
             }
-
         }
-    } else { //Is a mouse move event
+    } else { // Is a mouse move event
         if (dx || dy) {
             QPoint point = QCursor::pos();
             setMousePos(QPoint(point.x() + (int)dx, point.y() + (int)dy));
@@ -229,7 +227,8 @@ bool MacOSRemoteInput::handlePacket(const NetworkPacket& np)
     return true;
 }
 
-bool MacOSRemoteInput::hasKeyboardSupport() {
+bool MacOSRemoteInput::hasKeyboardSupport()
+{
     return true;
 }
 

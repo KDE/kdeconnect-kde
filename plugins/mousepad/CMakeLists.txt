@@ -36,6 +36,6 @@ if(WITH_X11)
 endif()
 
 if (APPLE)
-    target_sources(kdeconnect_mousepad PUBLIC macosremoteinput.mm)
-    target_link_libraries(kdeconnect_mousepad "-framework CoreGraphics" "-framework ApplicationServices" "-framework Cocoa")
+    target_sources(kdeconnect_mousepad PUBLIC macosremoteinput.cpp)
+    target_link_libraries(kdeconnect_mousepad "-framework CoreGraphics" "-framework ApplicationServices")
 endif()
