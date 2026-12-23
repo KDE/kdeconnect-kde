@@ -9,6 +9,8 @@
 #include <QCursor>
 #include <QDebug>
 
+#include <core/macospermissions.h>
+
 #include <CoreGraphics/CGEvent.h>
 #include <Carbon/Carbon.h>
 #include <ApplicationServices/ApplicationServices.h>
@@ -52,17 +54,15 @@ int SpecialKeysMap[] = {
 MacOSRemoteInput::MacOSRemoteInput(QObject* parent)
     : AbstractRemoteInput(parent)
 {
-    // Ask user to enable accessibility API
-    NSDictionary *options = @{(id)kAXTrustedCheckOptionPrompt: @YES};
-    if (!AXIsProcessTrustedWithOptions((CFDictionaryRef)options)) {
-        qWarning() << "kdeconnectd is not set as a trusted accessibility, mousepad and keyboard will not work";
+    if (!MacOSPermissions::requestControlSystem()) {
+        qWarning() << "KDE Connect is not set as a trusted accessibility, mousepad and keyboard will not work";
     }
 }
 
 bool MacOSRemoteInput::handlePacket(const NetworkPacket& np)
 {
     // Return if not trusted
-    if (!AXIsProcessTrusted()) {
+    if (!MacOSPermissions::canControlSystem()) {
         return false;
     }
 

@@ -11,6 +11,8 @@
 #include <KLocalizedString>
 #include <KPluginFactory>
 
+#include <core/macospermissions.h>
+
 #include <ApplicationServices/ApplicationServices.h>
 #include <IOKit/hidsystem/ev_keymap.h>
 #import <AppKit/AppKit.h>
@@ -43,10 +45,8 @@ void sendMediaKey(int key)
 MprisControlPlugin::MprisControlPlugin(QObject *parent, const QVariantList &args)
     : KdeConnectPlugin(parent, args)
 {
-    // Ask user to enable accessibility API
-    NSDictionary *options = @{(id)kAXTrustedCheckOptionPrompt: @YES};
-    if (!AXIsProcessTrustedWithOptions((CFDictionaryRef)options)) {
-        qCWarning(KDECONNECT_PLUGIN_MPRISCONTROL) << "kdeconnectd is not set as a trusted accessibility, media controls will not work";
+    if (!MacOSPermissions::requestControlSystem()) {
+        qCWarning(KDECONNECT_PLUGIN_MPRISCONTROL) << "KDE Connect is not set as a trusted accessibility, media controls will not work";
     }
 }
 
