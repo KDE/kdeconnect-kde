@@ -8,14 +8,25 @@
 
 #include <QDebug>
 #include <QDir>
+#include <QStandardPaths>
 #include <unistd.h>
 
 #include <KLocalizedString>
 
-#include "config-sftp.h"
 #include "kdeconnectconfig.h"
 #include "mountloop.h"
 #include "plugin_sftp_debug.h"
+
+static QStringList unmountCommand(const QString &mountPoint)
+{
+    // FUSE 3 names the binary fusermount3, FUSE 2 fusermount
+    for (const QString &program : {QStringLiteral("fusermount3"), QStringLiteral("fusermount")}) {
+        if (!QStandardPaths::findExecutable(program).isEmpty()) {
+            return {program, QStringLiteral("-u"), mountPoint};
+        }
+    }
+    return {QStringLiteral("umount"), mountPoint};
+}
 
 Mounter::Mounter(SftpPlugin *sftp)
     : QObject(sftp)
@@ -216,12 +227,12 @@ void Mounter::unmount(bool finished, bool notify)
         // Free mount point (won't always succeed if the path is in use)
         KProcess unmountProcess;
         unmountProcess.setUnixProcessParameters(QProcess::UnixProcessFlag::CloseFileDescriptors);
-#if defined(HAVE_FUSERMOUNT)
-        unmountProcess.setProgram(QStringList{QStringLiteral("fusermount"), QStringLiteral("-u"), m_mountPoint});
-#else
-        unmountProcess.setProgram(QStringList{QStringLiteral("umount"), m_mountPoint});
-#endif
-        unmountProcess.execute(10000);
+        unmountProcess.setProgram(unmountCommand(m_mountPoint));
+        const int exitCode = unmountProcess.execute(10000);
+        if (exitCode != 0) {
+            // Expected if sshfs already unmounted it on exit
+            qCDebug(KDECONNECT_PLUGIN_SFTP) << unmountProcess.program() << "failed with exit code" << exitCode;
+        }
         m_proc = nullptr;
     }
     m_started = false;
