@@ -65,7 +65,8 @@ if(WIN32)
     target_link_libraries(kdeconnectcore PRIVATE ws2_32.lib) # winsock2
     target_link_libraries(kdeconnectcore PRIVATE powrprof)
 elseif(APPLE)
-    target_link_libraries(kdeconnectcore PRIVATE "-framework IOKit" "-framework CoreFoundation")
+    target_sources(kdeconnectcore PRIVATE macospermissions.mm)
+    target_link_libraries(kdeconnectcore PRIVATE "-framework IOKit" "-framework CoreFoundation" "-framework AppKit" "-framework ApplicationServices" Qt::Widgets)
 endif()
 
 if (BLUETOOTH_ENABLED)
