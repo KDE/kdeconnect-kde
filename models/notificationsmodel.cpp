@@ -31,7 +31,7 @@ NotificationsModel::NotificationsModel(QObject *parent)
     connect(this, &QAbstractItemModel::rowsRemoved, this, &NotificationsModel::updateAnyDismissable);
 
     QDBusServiceWatcher *watcher =
-        new QDBusServiceWatcher(DaemonDbusInterface::activatedService(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
+        new QDBusServiceWatcher(DaemonDbusInterface::service(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, &NotificationsModel::refreshNotificationList);
     connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, &NotificationsModel::clearNotifications);
 }

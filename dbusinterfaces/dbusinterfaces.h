@@ -40,10 +40,14 @@ class KDECONNECTDBUSINTERFACES_EXPORT DaemonDbusInterface : public OrgKdeKdeconn
 public:
     explicit DaemonDbusInterface(QObject *parent = nullptr);
 
-    static QString activatedService();
+    static QString service();
 
 Q_SIGNALS:
     void customDevicesChangedProxy();
+
+private:
+    // Activates the daemon if it's not running before returning the service name
+    static QString activatedService();
 };
 
 class KDECONNECTDBUSINTERFACES_EXPORT DeviceDbusInterface : public OrgKdeKdeconnectDeviceInterface
