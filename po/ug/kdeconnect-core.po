@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-17 02:21+0000\n"
+"POT-Creation-Date: 2026-12-23 15:35+0000\n"
 "PO-Revision-Date: 2026-09-23 06:56+0900\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur <kde-i18n-doc@kde.org>\n"
@@ -155,6 +155,26 @@ msgstr ""
 #: kdeconnectconfig.cpp:483
 #, kde-format
 msgid "Could not store certificate file: %1"
+msgstr ""
+
+#: macospermissions.mm:27 macospermissions.mm:28
+#, kde-format
+msgid "KDE Connect needs your permission"
+msgstr ""
+
+#: macospermissions.mm:32
+#, kde-format
+msgctxt ""
+"'System & App Protection Override' and 'Override System Protections' are "
+"options in the macOS System Settings"
+msgid ""
+"To control this Mac from your other devices, add KDE Connect to the list of "
+"'System & App Protection Override' and choose 'Override System Protections'."
+msgstr ""
+
+#: macospermissions.mm:35
+#, kde-format
+msgid "Open Settings"
 msgstr ""
 
 #~| msgctxt "@info"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-30 00:53+0000\n"
+"POT-Creation-Date: 2026-12-24 02:53+0000\n"
 "PO-Revision-Date: 2024-04-22 15:59\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -100,7 +100,7 @@ msgstr "远程锁定成功"
 msgid "Remote lock failed"
 msgstr "远程锁定失败"
 
-#: mpriscontrol/mpriscontrolplugin-macos.mm:23
+#: mpriscontrol/mpriscontrolplugin-macos.mm:25
 #: mpriscontrol/mpriscontrolplugin-win.cpp:30
 #, kde-format
 msgctxt ""
@@ -364,27 +364,27 @@ msgstr ""
 "定义不应发送哪些通知的正则表达式。\n"
 "此模式应用于摘要，如果在上面选择，则也可以匹配通知正文。"
 
-#: sftp/mounter.cpp:153
+#: sftp/mounter.cpp:164
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "启动 sshfs 失败"
 
-#: sftp/mounter.cpp:157
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "sshfs 进程崩溃"
 
-#: sftp/mounter.cpp:161
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "sshfs 未知错误"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:183
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "访问文件系统时出错。sshfs 完成退出代码 %0"
 
-#: sftp/mounter.cpp:181
+#: sftp/mounter.cpp:192
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "挂载文件系统出错：设备未响应"

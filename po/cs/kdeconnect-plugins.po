@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-30 00:53+0000\n"
+"POT-Creation-Date: 2026-12-24 02:53+0000\n"
 "PO-Revision-Date: 2026-07-27 12:37+0200\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -104,7 +104,7 @@ msgstr "Vzdálené uzamčení bylo úspěšné"
 msgid "Remote lock failed"
 msgstr "Uzamčení na dálku selhalo"
 
-#: mpriscontrol/mpriscontrolplugin-macos.mm:23
+#: mpriscontrol/mpriscontrolplugin-macos.mm:25
 #: mpriscontrol/mpriscontrolplugin-win.cpp:30
 #, kde-format
 msgctxt ""
@@ -369,27 +369,27 @@ msgstr ""
 "Tento vzor je aplikován na shrnutí a, pokud je vybráno výše, i na tělo "
 "upozornění."
 
-#: sftp/mounter.cpp:153
+#: sftp/mounter.cpp:164
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "Selhalo spuštění sshfs"
 
-#: sftp/mounter.cpp:157
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "Proces sshfs zhavaroval"
 
-#: sftp/mounter.cpp:161
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "Neznámá chyba v sshfs"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:183
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "Chyba při přístupu k souborovému systému. sshfs byl ukončen s kódem %0"
 
-#: sftp/mounter.cpp:181
+#: sftp/mounter.cpp:192
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "Chyba při připojení souborového systému: zařízení neodpovídá"

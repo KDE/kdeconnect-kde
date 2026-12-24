@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-17 02:21+0000\n"
+"POT-Creation-Date: 2026-12-23 15:35+0000\n"
 "PO-Revision-Date: 2026-09-21 23:11+0200\n"
 "Last-Translator: Shinjo Park <peremen@gmail.com>\n"
 "Language-Team: Korean\n"
@@ -155,6 +155,27 @@ msgstr "장치 인증서를 생성할 수 없습니다."
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "인증서 파일을 저장할 수 없음: %1"
+
+#: macospermissions.mm:27 macospermissions.mm:28
+#, fuzzy, kde-format
+#| msgid "KDE Connect failed to start"
+msgid "KDE Connect needs your permission"
+msgstr "KDE Connect를 시작할 수 없음"
+
+#: macospermissions.mm:32
+#, kde-format
+msgctxt ""
+"'System & App Protection Override' and 'Override System Protections' are "
+"options in the macOS System Settings"
+msgid ""
+"To control this Mac from your other devices, add KDE Connect to the list of "
+"'System & App Protection Override' and choose 'Override System Protections'."
+msgstr ""
+
+#: macospermissions.mm:35
+#, kde-format
+msgid "Open Settings"
+msgstr ""
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: 이미 연결됨"
