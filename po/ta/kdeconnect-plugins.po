@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-24 00:58+0000\n"
 "PO-Revision-Date: 2026-05-10 16:40+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -102,7 +102,7 @@ msgstr "தொலை பூட்டல் வெற்றியடைந்த�
 msgid "Remote lock failed"
 msgstr "தொலை பூட்டல் தோல்வியடைந்த‍து"
 
-#: mpriscontrol/mpriscontrolplugin-macos.mm:23
+#: mpriscontrol/mpriscontrolplugin-macos.mm:25
 #: mpriscontrol/mpriscontrolplugin-win.cpp:30
 #, kde-format
 msgctxt ""
@@ -368,27 +368,27 @@ msgstr ""
 "இச்சுருங்குறித்தொடர், தலைப்பிற்கு (மற்றும் மேலே குறிக்கப்பட்டிருந்தால், உடற்பகுதிக்கு), "
 "பொருந்த வேண்டும்."
 
-#: sftp/mounter.cpp:153
+#: sftp/mounter.cpp:164
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "sshfs தனைத் துவக்கு முடியவில்லை"
 
-#: sftp/mounter.cpp:157
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "sshfs பணி முறிவடைந்தது"
 
-#: sftp/mounter.cpp:161
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "sshfs-இல் தெரியாத சிக்கல்"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:183
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "கோப்பு முறைமையை அணுகுவதில் சிக்கல். %0 எனும் நிலையுடன் sshfs நின்றது."
 
-#: sftp/mounter.cpp:181
+#: sftp/mounter.cpp:192
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "கோப்பு முறைமையை ஏற்ற முடியவில்லை: சாதனம் பதிலளிக்கவில்லை"

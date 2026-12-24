@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 13:35+0000\n"
+"POT-Creation-Date: 2026-12-23 15:18+0000\n"
 "PO-Revision-Date: 2026-09-14 10:01+0200\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -161,3 +161,24 @@ msgstr "No s'ha pogut generar el certificat del dispositiu."
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "No s'ha pogut emmagatzemar el fitxer del certificat: %1"
+
+#: macospermissions.mm:27 macospermissions.mm:28
+#, fuzzy, kde-format
+#| msgid "KDE Connect failed to start"
+msgid "KDE Connect needs your permission"
+msgstr "KDE Connect ha fallat mentre s'iniciava"
+
+#: macospermissions.mm:32
+#, kde-format
+msgctxt ""
+"'System & App Protection Override' and 'Override System Protections' are "
+"options in the macOS System Settings"
+msgid ""
+"To control this Mac from your other devices, add KDE Connect to the list of "
+"'System & App Protection Override' and choose 'Override System Protections'."
+msgstr ""
+
+#: macospermissions.mm:35
+#, kde-format
+msgid "Open Settings"
+msgstr ""

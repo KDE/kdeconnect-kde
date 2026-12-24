@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-24 00:58+0000\n"
 "PO-Revision-Date: 2026-09-23 06:56+0900\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur <kde-i18n-doc@kde.org>\n"
@@ -99,7 +99,7 @@ msgstr ""
 msgid "Remote lock failed"
 msgstr ""
 
-#: mpriscontrol/mpriscontrolplugin-macos.mm:23
+#: mpriscontrol/mpriscontrolplugin-macos.mm:25
 #: mpriscontrol/mpriscontrolplugin-win.cpp:30
 #, kde-format
 msgctxt ""
@@ -361,27 +361,27 @@ msgid ""
 "notifications."
 msgstr ""
 
-#: sftp/mounter.cpp:153
+#: sftp/mounter.cpp:164
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr ""
 
-#: sftp/mounter.cpp:157
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "sshfs process crashed"
 msgstr ""
 
-#: sftp/mounter.cpp:161
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr ""
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:183
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr ""
 
-#: sftp/mounter.cpp:181
+#: sftp/mounter.cpp:192
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr ""

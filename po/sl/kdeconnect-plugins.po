@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-24 00:58+0000\n"
 "PO-Revision-Date: 2026-07-27 07:14+0200\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -103,7 +103,7 @@ msgstr "Oddaljeni zaklep uspešen"
 msgid "Remote lock failed"
 msgstr "Oddaljeni zaklep ni uspel"
 
-#: mpriscontrol/mpriscontrolplugin-macos.mm:23
+#: mpriscontrol/mpriscontrolplugin-macos.mm:25
 #: mpriscontrol/mpriscontrolplugin-win.cpp:30
 #, kde-format
 msgctxt ""
@@ -368,27 +368,27 @@ msgstr ""
 "Ta vzorec se uporablja za povzetek in, če je izbran zgoraj, telo telesa "
 "obvestil."
 
-#: sftp/mounter.cpp:153
+#: sftp/mounter.cpp:164
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "Zagon sshfs ni uspel"
 
-#: sftp/mounter.cpp:157
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "proces sshfs je izpadel"
 
-#: sftp/mounter.cpp:161
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "Neznana napaka pri sshfs"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:183
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "Napaka pri dostopu do sistema datotek. sshfs končal z izhodno kodo %0"
 
-#: sftp/mounter.cpp:181
+#: sftp/mounter.cpp:192
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "Priklop sistema datotek ni uspel: naprava se ne odziva"

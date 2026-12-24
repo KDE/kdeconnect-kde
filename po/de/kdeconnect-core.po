@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-core\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 13:35+0000\n"
+"POT-Creation-Date: 2026-12-23 15:18+0000\n"
 "PO-Revision-Date: 2025-12-02 16:06+0100\n"
 "Last-Translator: Oliver Schramm <oliver.schramm97@gmail.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -160,6 +160,27 @@ msgstr "Das Gerätezertifikat kann nicht erstellt werden."
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "Die Zertifikatsdatei kann nicht gespeichert werden: %1"
+
+#: macospermissions.mm:27 macospermissions.mm:28
+#, fuzzy, kde-format
+#| msgid "KDE Connect failed to start"
+msgid "KDE Connect needs your permission"
+msgstr "Start von KDE Connect fehlgeschlagen"
+
+#: macospermissions.mm:32
+#, kde-format
+msgctxt ""
+"'System & App Protection Override' and 'Override System Protections' are "
+"options in the macOS System Settings"
+msgid ""
+"To control this Mac from your other devices, add KDE Connect to the list of "
+"'System & App Protection Override' and choose 'Override System Protections'."
+msgstr ""
+
+#: macospermissions.mm:35
+#, kde-format
+msgid "Open Settings"
+msgstr ""
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: Bereits gekoppelt"

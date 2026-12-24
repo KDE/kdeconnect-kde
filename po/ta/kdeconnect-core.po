@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-22 13:35+0000\n"
+"POT-Creation-Date: 2026-12-23 15:18+0000\n"
 "PO-Revision-Date: 2025-11-30 13:46+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -158,6 +158,27 @@ msgstr "சாதனச் சான்றிதழை உருவாக்க 
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "சான்றிதழ் கோப்பை சேமிக்க முடியவில்லை: %1"
+
+#: macospermissions.mm:27 macospermissions.mm:28
+#, fuzzy, kde-format
+#| msgid "KDE Connect failed to start"
+msgid "KDE Connect needs your permission"
+msgstr "கே.டீ.யீ. கனெக்டின் துவக்கம் தோல்வியடைந்தது"
+
+#: macospermissions.mm:32
+#, kde-format
+msgctxt ""
+"'System & App Protection Override' and 'Override System Protections' are "
+"options in the macOS System Settings"
+msgid ""
+"To control this Mac from your other devices, add KDE Connect to the list of "
+"'System & App Protection Override' and choose 'Override System Protections'."
+msgstr ""
+
+#: macospermissions.mm:35
+#, kde-format
+msgid "Open Settings"
+msgstr ""
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: ஏற்கனவே இணைந்துள்ளது"
