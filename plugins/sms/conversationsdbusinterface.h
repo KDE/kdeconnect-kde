@@ -27,6 +27,9 @@ Q_DECLARE_LOGGING_CATEGORY(KDECONNECT_CONVERSATIONS)
 
 // There is some amount of overhead and delay to making a request, so make sure to request at least a few
 #define MIN_NUMBER_TO_REQUEST 25
+// Limit the size of each request, since the remote has to hold the whole reply (including thumbnails) in memory.
+// Should not be lower than the maximum number of messages the SMS app asks for at once.
+#define MAX_NUMBER_TO_REQUEST 250
 // Some low-water mark after which we want to fill the cache
 #define CACHE_LOW_WATER_MARK_PERCENT 10
 

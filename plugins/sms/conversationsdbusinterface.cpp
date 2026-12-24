@@ -182,9 +182,7 @@ void ConversationsDbusInterface::updateConversation(const qint64 &conversationID
         rangeStartTimestamp = -1; // Value < 0 indicates to return the newest messages
         numberToRequest = MIN_NUMBER_TO_REQUEST; // Start off with a small batch
     }
-    if (numberToRequest < MIN_NUMBER_TO_REQUEST) {
-        numberToRequest = MIN_NUMBER_TO_REQUEST;
-    }
+    numberToRequest = qBound(qint64(MIN_NUMBER_TO_REQUEST), numberToRequest, qint64(MAX_NUMBER_TO_REQUEST));
     waitingForMessagesLock.unlock();
 
     // Must not hold the lock here: this is a loopback D-Bus call to an object on the main thread,
