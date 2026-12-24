@@ -123,7 +123,6 @@ LockDeviceDbusInterface::LockDeviceDbusInterface(const QString &id, QObject *par
                                                 parent)
 {
     connect(this, &OrgKdeKdeconnectDeviceLockdeviceInterface::lockedChanged, this, &LockDeviceDbusInterface::lockedChangedProxy);
-    Q_ASSERT(isValid());
 }
 
 FindMyPhoneDeviceDbusInterface::FindMyPhoneDeviceDbusInterface(const QString &deviceId, QObject *parent)

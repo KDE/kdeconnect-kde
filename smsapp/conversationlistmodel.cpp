@@ -69,7 +69,7 @@ void ConversationListModel::setDeviceId(const QString &deviceId)
     // This method still gets called *with a valid deviceID* when the device is not connected while the component is setting up
     // Detect that case and don't do anything.
     DeviceDbusInterface device(deviceId);
-    if (!(device.isValid() && device.isReachable())) {
+    if (!device.isReachable()) {
         return;
     }
 
@@ -103,10 +103,6 @@ void ConversationListModel::refresh()
 
 void ConversationListModel::prepareConversationsList()
 {
-    if (!m_conversationsInterface->isValid()) {
-        qCWarning(KDECONNECT_SMS_CONVERSATIONS_LIST_MODEL) << "Tried to prepareConversationsList with an invalid interface!";
-        return;
-    }
     const QDBusPendingReply<QVariantList> validThreadIDsReply = m_conversationsInterface->activeConversations();
 
     setWhenAvailable(

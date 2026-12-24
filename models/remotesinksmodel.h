@@ -49,6 +49,7 @@ public:
 
 private Q_SLOTS:
     void refreshSinkList();
+    void clearSinks();
 
 Q_SIGNALS:
     void deviceIdChanged(const QString &value);

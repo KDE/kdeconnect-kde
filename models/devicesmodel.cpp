@@ -70,7 +70,6 @@ void DevicesModel::deviceAdded(const QString &id)
     }
 
     DeviceDbusInterface *dev = new DeviceDbusInterface(id, this);
-    Q_ASSERT(dev->isValid());
 
     if (!passesFilter(dev)) {
         delete dev;
@@ -97,12 +96,7 @@ void DevicesModel::deviceUpdated(const QString &id)
     int row = rowForDevice(id);
 
     if (row < 0) {
-        // FIXME: when m_dbusInterface is not valid refreshDeviceList() does
-        // nothing and we can miss some devices.
-        // Someone can reproduce this problem by restarting kdeconnectd while
-        // kdeconnect's plasmoid is still running.
-        // Another reason for this branch is that we removed the device previously
-        // because of the filter settings.
+        // We may have removed the device previously because of the filter settings.
         qCDebug(KDECONNECT_MODELS) << "Adding missing or previously removed device" << id;
         deviceAdded(id);
     } else {
@@ -148,12 +142,6 @@ void DevicesModel::setBusy(bool busy)
 
 void DevicesModel::refreshDeviceList()
 {
-    if (!m_dbusInterface->isValid()) {
-        clearDevices();
-        qCWarning(KDECONNECT_MODELS) << "dbus interface not valid";
-        return;
-    }
-
     setBusy(true);
 
     bool onlyPaired = (m_displayFilter & StatusFilterFlag::Paired);
@@ -227,10 +215,7 @@ QVariant DevicesModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
 
-    Q_ASSERT(m_dbusInterface->isValid());
-
     DeviceDbusInterface *device = m_deviceList[index.row()];
-    Q_ASSERT(device->isValid());
 
     // This function gets called lots of times, producing lots of dbus calls. Add a cache?
     switch (role) {
