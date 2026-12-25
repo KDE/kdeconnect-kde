@@ -8,15 +8,15 @@ msgstr ""
 "Project-Id-Version: kdeconnect-cli\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-09 00:55+0000\n"
-"PO-Revision-Date: 2025-12-07 20:53+0100\n"
-"Last-Translator: Oliver Schramm <oliver.schramm97@gmail.com>\n"
+"PO-Revision-Date: 2026-12-21 21:42+0100\n"
+"Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -231,12 +231,12 @@ msgstr "Verschlüsselungsinformationen für Gerät abrufen"
 #: kdeconnect-cli.cpp:99
 #, kde-format
 msgid "List remote commands and their ids"
-msgstr "Entfernte Befehle und ihre Kennungen anzeigen"
+msgstr "Ferne Befehle und ihre Kennungen anzeigen"
 
 #: kdeconnect-cli.cpp:100
 #, kde-format
 msgid "Execute remote command by id"
-msgstr "Entfernten Befehl anhand der Kennung ausführen"
+msgstr "Fernen Befehl anhand der Kennung ausführen"
 
 #: kdeconnect-cli.cpp:101
 #, kde-format
@@ -249,10 +249,9 @@ msgid "Display this device's id and exit"
 msgstr "Kennung dieses Geräts anzeigen und beenden"
 
 #: kdeconnect-cli.cpp:104
-#, fuzzy, kde-format
-#| msgid "Mount filesystem of a said device"
+#, kde-format
 msgid "Browse the filesystem of a said device"
-msgstr "Dateisystem eines genannten Geräts einhängen"
+msgstr "Das Dateisystem eines genannten Geräts durchsuchen"
 
 #: kdeconnect-cli.cpp:106
 #, kde-format
@@ -283,7 +282,7 @@ msgstr "(gekoppelt)"
 #, kde-format
 msgctxt "How a device is connected, eg: via <ip address>"
 msgid "via %1"
-msgstr ""
+msgstr "über %1"
 
 #: kdeconnect-cli.cpp:168
 #, kde-format

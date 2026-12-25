@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 15:18+0000\n"
-"PO-Revision-Date: 2026-10-07 19:19+0300\n"
+"PO-Revision-Date: 2026-12-24 17:16+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: backends/lan/compositeuploadjob.cpp:83
 #, kde-format
@@ -159,10 +159,9 @@ msgid "Could not store certificate file: %1"
 msgstr "Sertifika dosyası depolanamadı: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "KDE Connect başlatılamadı"
+msgstr "KDE Connect’in izninize gereksinimi var"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -173,11 +172,14 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"Bu Mac'i diğer aygıtlarınızdan kontrol etmek için KDE Connect’i, “Sistem ve "
+"Uygulama Korumasını Geçersiz Kılma” listesine ekleyin ve “Sistem "
+"Korumalarını Geçersiz Kıl”ı seçin."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "Ayarları Aç"
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: Zaten eşlenmiş"

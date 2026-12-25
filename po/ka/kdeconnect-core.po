@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 15:18+0000\n"
-"PO-Revision-Date: 2026-09-14 04:44+0200\n"
+"PO-Revision-Date: 2026-12-24 05:29+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: backends/lan/compositeuploadjob.cpp:83
 #, kde-format
@@ -136,7 +136,7 @@ msgstr "მიღებულია დაუსრულებელი ფა�
 #: kdeconnectconfig.cpp:433 kdeconnectconfig.cpp:467
 #, kde-format
 msgid "KDE Connect failed to start"
-msgstr "KDE Connect -ის გაშვების შეცდომა"
+msgstr "KDE Connect-ის გაშვების შეცდომა"
 
 #: kdeconnectconfig.cpp:433
 #, kde-format
@@ -159,10 +159,9 @@ msgid "Could not store certificate file: %1"
 msgstr "სერტიფიკატის ფაილის დამახსოვრების შეცდომა: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "KDE Connect -ის გაშვების შეცდომა"
+msgstr "KDE Connect-ს თქვენს მიერ მინიჭებული უფლება სჭირდება"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -173,11 +172,14 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"იმისათვის, რომ ეს Mac თქვენი სხვა მოწყობილობებიდან მართოთ, დაამატეთ KDE "
+"Connect სიაში 'სისტემისა & აპების დაცვის გადაფარვა' და აირჩიეთ 'სიტემის "
+"დაცვების გადაფარვა'."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "პარამეტრების გახსნა"
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: უკვე შეწყვილებულია"

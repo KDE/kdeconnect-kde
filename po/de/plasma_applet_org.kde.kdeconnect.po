@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.kdeconnect\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-21 10:20+0000\n"
-"PO-Revision-Date: 2026-03-13 18:07+0100\n"
+"PO-Revision-Date: 2026-12-21 21:40+0100\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: package/contents/ui/Battery.qml:35
 #, kde-format
@@ -40,7 +40,7 @@ msgstr "Unbekannt"
 #: package/contents/ui/Connectivity.qml:62
 #, kde-format
 msgid "SIM %1"
-msgstr ""
+msgstr "SIM %1"
 
 #: package/contents/ui/Connectivity.qml:66
 #, kde-format
@@ -121,7 +121,7 @@ msgstr "Alle Benachrichtigungen verwerfen"
 #: package/contents/ui/DeviceDelegate.qml:378
 #, kde-format
 msgid "Remote Keyboard"
-msgstr "Entfernte Tastatur"
+msgstr "Ferne Tastatur"
 
 #: package/contents/ui/DeviceDelegate.qml:609
 #, kde-format
