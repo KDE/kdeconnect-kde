@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 15:35+0000\n"
-"PO-Revision-Date: 2026-09-14 09:32+0200\n"
+"PO-Revision-Date: 2026-12-24 15:48+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: backends/lan/compositeuploadjob.cpp:83
 #, kde-format
@@ -160,10 +160,9 @@ msgid "Could not store certificate file: %1"
 msgstr "Kon certificaatbestand niet opslaan: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "Starten van KDE Connect is mislukt"
+msgstr "KDE Connect heeft toestemming nodig"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -174,11 +173,14 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"Om deze Mac vanaf uw andere apparaten te bedienen, voegt u KDE Connect toe "
+"aan de lijst van 'Systeem- en toepassingsbeveiliging overschrijven' en kiest "
+"u 'Systeembeveiligingen overschrijven'."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "Instellingen openen"
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: al gepaard"

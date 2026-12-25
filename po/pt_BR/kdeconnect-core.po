@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-core\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 15:35+0000\n"
-"PO-Revision-Date: 2026-09-14 05:44-0300\n"
+"PO-Revision-Date: 2026-12-24 06:14-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: backends/lan/compositeuploadjob.cpp:83
 #, kde-format
@@ -164,10 +164,9 @@ msgid "Could not store certificate file: %1"
 msgstr "Não foi possível armazenar o arquivo do certificado: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "Falha ao iniciar o KDE Connect"
+msgstr "O KDE Connect precisa da sua permissão"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -178,11 +177,14 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"Para controlar este Mac a partir de seus outros dispositivos, adicione o KDE "
+"Connect à lista de 'Substituição de proteções do sistema e de aplicativos' e "
+"selecione 'Substituir proteções do sistema'."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "Abrir configurações"
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: Já emparelhado"

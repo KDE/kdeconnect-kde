@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-core\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 15:35+0000\n"
-"PO-Revision-Date: 2026-11-16 12:41+0100\n"
+"PO-Revision-Date: 2026-12-24 10:00+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr\n"
@@ -164,10 +164,9 @@ msgid "Could not store certificate file: %1"
 msgstr "Не могу да сместим фајл сертификата: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "Пропало покретање КДЕ‑конекције"
+msgstr "КДЕ‑конекцији је потребна ваша дозвола"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -178,8 +177,11 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"Да бисте управљали овим меком са својих других уређаја, додајте "
+"КДЕ‑конекцију на списак „System &amp; App Protection Override“ и изаберите "
+"„Override System Protections“."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "Отвори поставке"

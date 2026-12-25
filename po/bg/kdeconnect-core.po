@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 15:35+0000\n"
-"PO-Revision-Date: 2026-09-14 17:23+0200\n"
+"PO-Revision-Date: 2026-12-24 12:38+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: backends/lan/compositeuploadjob.cpp:83
 #, kde-format
@@ -158,10 +158,9 @@ msgid "Could not store certificate file: %1"
 msgstr "Не може да се съхрани сертификат на файл: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "KDE Connect не успя да стартира"
+msgstr "KDE Connect се нуждае от вашето разрешение"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -172,8 +171,12 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"За да управлявате този Mac от другите си устройства, добавете KDE Connect "
+"към списъка „System & App Protection Override“ (Заобикаляне на защитата на "
+"системата и приложенията) и изберете „Override System "
+"Protections“ (Заобикаляне на системните защити)."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "Отваряне на настройките"

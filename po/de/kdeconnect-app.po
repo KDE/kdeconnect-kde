@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-app\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-30 00:53+0000\n"
-"PO-Revision-Date: 2026-04-27 23:16+0200\n"
+"PO-Revision-Date: 2026-12-21 20:14+0100\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: main.cpp:45 main.cpp:47
 #, kde-format
@@ -147,7 +147,7 @@ msgstr "Medienkontrolle"
 #: qml/DevicePage.qml:157
 #, kde-format
 msgid "Notifications"
-msgstr ""
+msgstr "Benachrichtigungen"
 
 #: qml/DevicePage.qml:165
 #, kde-format
@@ -263,13 +263,13 @@ msgstr "Bitte wählen Sie eine Datei"
 #, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
-msgstr ""
+msgstr "Geräteliste öffnen"
 
 #: qml/Main.qml:94
 #, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
-msgstr ""
+msgstr "Geräteliste schließen"
 
 #: qml/Main.qml:113
 #, kde-format
@@ -367,40 +367,39 @@ msgstr "%1 – %2"
 #, kde-format
 msgctxt "@title:window"
 msgid "Notifications"
-msgstr ""
+msgstr "Benachrichtigungen"
 
 #: qml/NotificationPanel.qml:33
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No notifications"
-msgstr ""
+msgstr "Keine Benachrichtigungen"
 
 #: qml/NotificationPanel.qml:173
 #, kde-format
 msgid "Reply"
-msgstr ""
+msgstr "Antworten"
 
 #: qml/NotificationPanel.qml:188
 #, kde-format
 msgid "Dismiss"
-msgstr ""
+msgstr "Schließen"
 
 #: qml/NotificationPanel.qml:215
 #, kde-format
 msgid "Cancel"
-msgstr ""
+msgstr "Abbrechen"
 
 #: qml/NotificationPanel.qml:233
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
-msgstr ""
+msgstr "%1 antworten …"
 
 #: qml/NotificationPanel.qml:252
-#, fuzzy, kde-format
-#| msgid "Send Ping"
+#, kde-format
 msgid "Send"
-msgstr "Ping senden"
+msgstr "Senden"
 
 #: qml/presentationRemote.qml:22
 #, kde-format
@@ -505,10 +504,9 @@ msgid "KDE Connect iOS App"
 msgstr "KDE Connect iOS-App"
 
 #: qml/WelcomePage.qml:69
-#, fuzzy, kde-format
-#| msgid "Apple Store"
+#, kde-format
 msgid "App Store"
-msgstr "Apple Store"
+msgstr "App Store"
 
 #~ msgid "Configure plugin"
 #~ msgstr "Modul einrichten"

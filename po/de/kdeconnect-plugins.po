@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 02:53+0000\n"
-"PO-Revision-Date: 2026-05-26 23:17+0200\n"
+"PO-Revision-Date: 2026-12-21 21:41+0100\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: battery/batteryplugin.cpp:106
 #, kde-format
@@ -431,12 +431,10 @@ msgid "%1 in the path will be replaced with the specific device name"
 msgstr "„%1“ im Pfad wird durch den angegebenen Gerätenamen ersetzt"
 
 #: share/shareplugin.cpp:162
-#, fuzzy, kde-format
-#| msgctxt "@info Some piece of text was received from a connected device"
-#| msgid "Shared text from %1 copied to clipboard"
+#, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text copied to clipboard"
-msgstr "Geteilter Text von %1 in die Zwischenablage kopiert"
+msgstr "Geteilten Text in die Zwischenablage kopiert"
 
 #: share/shareplugin.cpp:166
 #, kde-format
@@ -538,8 +536,7 @@ msgstr "Anruf stummschalten"
 #, kde-format
 msgid "Remote device does not have a VNC or RDP client (eg. krdc) installed."
 msgstr ""
-"Auf dem entfernten Gerät ist kein VNC- oder RDP-Client (z. B. krdc) "
-"installiert."
+"Auf dem fernen Gerät ist kein VNC- oder RDP-Client (z. B. krdc) installiert."
 
 #: virtualmonitor/virtualmonitorplugin.cpp:187
 #, kde-format

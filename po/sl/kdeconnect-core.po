@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 15:35+0000\n"
-"PO-Revision-Date: 2026-09-14 06:36+0200\n"
+"PO-Revision-Date: 2026-12-24 06:52+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: backends/lan/compositeuploadjob.cpp:83
 #, kde-format
@@ -161,10 +161,9 @@ msgid "Could not store certificate file: %1"
 msgstr "Datoteke potrdila ni bilo mogoče shraniti: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "KDE Connect se ni zagnal"
+msgstr "KDE Connect potrebuje vaše dovoljenje"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -175,11 +174,15 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"Če želite ta računalnik Mac upravljati z drugih naprav, dodajte KDE Connect "
+"na seznam »Preglasitev zaščite sistema in aplikacij« (System & App "
+"Protection Override) in izberite možnost »Preglasi sistemske "
+"zaščite« (Override System Protections)."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "Odpri nastavitve"
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: Že uparjeno"

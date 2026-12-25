@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-23 15:35+0000\n"
-"PO-Revision-Date: 2026-09-22 22:06+0200\n"
+"PO-Revision-Date: 2026-12-24 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -165,10 +165,9 @@ msgid "Could not store certificate file: %1"
 msgstr "Не удалось сохранить файл сертификата: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "Не удалось запустить KDE Connect"
+msgstr "Приложению KDE Connect требуется разрешение"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -179,11 +178,14 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"Чтобы управлять этим Mac с других устройств, добавьте KDE Connect в список "
+"«Отмена защиты системы и приложений» (System & App Protection Override) и "
+"выберите «Отменить защиту системы» (Override System Protections)."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "Открыть настройки"
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: уже сопряжено"
