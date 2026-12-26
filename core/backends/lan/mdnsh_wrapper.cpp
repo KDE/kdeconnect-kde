@@ -15,6 +15,7 @@
 #include <QHostInfo>
 #include <QNetworkInterface>
 #include <QSocketNotifier>
+#include <QtAlgorithms>
 
 namespace MdnshWrapper
 {
@@ -451,17 +452,7 @@ static mdns_string_t createMdnsString(const QByteArray &str)
 
 int countCommonLeadingBits(quint32 int1, quint32 int2)
 {
-    int count = 0;
-    while (int1 != 0 && int2 != 0) {
-        if ((int1 & 0x80000000) == (int2 & 0x80000000)) {
-            count++;
-            int1 <<= 1;
-            int2 <<= 1;
-        } else {
-            break;
-        }
-    }
-    return count;
+    return qCountLeadingZeroBits(int1 ^ int2);
 }
 
 static QHostAddress findBestAddressMatchV4(const QVector<QHostAddress> &hostAddresses, const struct sockaddr *fromAddress)
