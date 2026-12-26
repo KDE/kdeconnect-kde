@@ -170,7 +170,7 @@ void InputCaptureSession::startSession()
         options[u"restore_token"_s] = restoreToken;
     }
 
-    auto request = new OrgFreedesktopPortalRequestInterface(portalName(), requestPath(token), QDBusConnection::sessionBus(), this);
+    auto request = new OrgFreedesktopPortalRequestInterface(portalName(), requestPath(token), QDBusConnection::sessionBus(), m_session.get());
     connect(request, &OrgFreedesktopPortalRequestInterface::Response, request, &QObject::deleteLater);
     connect(request, &OrgFreedesktopPortalRequestInterface::Response, this, &InputCaptureSession::sessionStarted);
     auto call = m_inputCapturePortal->Start(QDBusObjectPath(m_session->path()), QString(), options);
@@ -196,7 +196,7 @@ void InputCaptureSession::sessionStarted(uint response, const QVariantMap &resul
     }
 
     auto call = m_inputCapturePortal->ConnectToEIS(QDBusObjectPath(m_session->path()), {});
-    connect(new QDBusPendingCallWatcher(call, this), &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
+    connect(new QDBusPendingCallWatcher(call, m_session.get()), &QDBusPendingCallWatcher::finished, m_session.get(), [this](QDBusPendingCallWatcher *watcher) {
         watcher->deleteLater();
         QDBusReply<QDBusUnixFileDescriptor> reply = *watcher;
         if (!reply.isValid()) {
@@ -212,7 +212,7 @@ void InputCaptureSession::sessionStarted(uint response, const QVariantMap &resul
 void InputCaptureSession::getZones()
 {
     const QString token = u"kdeconnect_shareinputdevices%1"_s.arg(QRandomGenerator::global()->generate());
-    auto request = new OrgFreedesktopPortalRequestInterface(portalName(), requestPath(token), QDBusConnection::sessionBus(), this);
+    auto request = new OrgFreedesktopPortalRequestInterface(portalName(), requestPath(token), QDBusConnection::sessionBus(), m_session.get());
     connect(request, &OrgFreedesktopPortalRequestInterface::Response, request, &QObject::deleteLater);
     connect(request, &OrgFreedesktopPortalRequestInterface::Response, this, &InputCaptureSession::zonesReceived);
     auto call = m_inputCapturePortal->GetZones(QDBusObjectPath(m_session->path()), {{u"handle_token"_s, token}});
@@ -282,7 +282,7 @@ void InputCaptureSession::setUpBarrier()
     }
 
     const QString token = u"kdeconnect_shareinputdevices%1"_s.arg(QRandomGenerator::global()->generate());
-    auto request = new OrgFreedesktopPortalRequestInterface(portalName(), requestPath(token), QDBusConnection::sessionBus(), this);
+    auto request = new OrgFreedesktopPortalRequestInterface(portalName(), requestPath(token), QDBusConnection::sessionBus(), m_session.get());
     connect(request, &OrgFreedesktopPortalRequestInterface::Response, request, &QObject::deleteLater);
     connect(request, &OrgFreedesktopPortalRequestInterface::Response, this, &InputCaptureSession::barriersSet);
     auto call = m_inputCapturePortal->SetPointerBarriers(
@@ -345,8 +345,10 @@ void InputCaptureSession::release(const QPointF &position)
 void InputCaptureSession::sessionClosed()
 {
     qCCritical(KDECONNECT_PLUGIN_SHAREINPUTDEVICES()) << "input capture session was closed";
+    // Also deletes the pending requests, so their handlers never run without a session
     m_session.reset();
     m_eiNotifier.reset();
+    m_currentZones.clear();
 }
 
 void InputCaptureSession::activated(const QDBusObjectPath &sessionHandle, const QVariantMap &options)
