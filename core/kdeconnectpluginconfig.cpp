@@ -17,7 +17,7 @@
 
 struct KdeConnectPluginConfigPrivate {
     QDir m_configDir;
-    QSettings *m_config;
+    std::unique_ptr<QSettings> m_config;
     QDBusMessage m_signal;
 };
 
@@ -36,7 +36,7 @@ KdeConnectPluginConfig::KdeConnectPluginConfig(const QString &deviceId, const QS
     d->m_configDir = KdeConnectConfig::instance().pluginConfigDir(deviceId, pluginName);
     QDir().mkpath(d->m_configDir.path());
 
-    d->m_config = new QSettings(d->m_configDir.absoluteFilePath(QStringLiteral("config")), QSettings::IniFormat);
+    d->m_config = std::make_unique<QSettings>(d->m_configDir.absoluteFilePath(QStringLiteral("config")), QSettings::IniFormat);
 
     d->m_signal = QDBusMessage::createSignal(QStringLiteral("/kdeconnect/") + deviceId + QStringLiteral("/") + pluginName,
                                              QStringLiteral("org.kde.kdeconnect.config"),
@@ -49,10 +49,7 @@ KdeConnectPluginConfig::KdeConnectPluginConfig(const QString &deviceId, const QS
                                           SLOT(slotConfigChanged()));
 }
 
-KdeConnectPluginConfig::~KdeConnectPluginConfig()
-{
-    delete d->m_config;
-}
+KdeConnectPluginConfig::~KdeConnectPluginConfig() = default;
 
 QString KdeConnectPluginConfig::getString(const QString &key, const QString &defaultValue)
 {
@@ -171,10 +168,19 @@ QString KdeConnectPluginConfig::pluginName()
 
 void KdeConnectPluginConfig::loadConfig()
 {
+    if (d->m_config) {
+        QDBusConnection::sessionBus().disconnect(QLatin1String(""),
+                                                 d->m_signal.path(),
+                                                 QStringLiteral("org.kde.kdeconnect.config"),
+                                                 QStringLiteral("configChanged"),
+                                                 this,
+                                                 SLOT(slotConfigChanged()));
+    }
+
     d->m_configDir = KdeConnectConfig::instance().pluginConfigDir(m_deviceId, m_pluginName);
     QDir().mkpath(d->m_configDir.path());
 
-    d->m_config = new QSettings(d->m_configDir.absoluteFilePath(QStringLiteral("config")), QSettings::IniFormat);
+    d->m_config = std::make_unique<QSettings>(d->m_configDir.absoluteFilePath(QStringLiteral("config")), QSettings::IniFormat);
 
     d->m_signal = QDBusMessage::createSignal(QStringLiteral("/kdeconnect/") + m_deviceId + QStringLiteral("/") + m_pluginName,
                                              QStringLiteral("org.kde.kdeconnect.config"),
