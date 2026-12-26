@@ -136,7 +136,9 @@ void MprisRemotePlugin::setPosition(int position)
     NetworkPacket np(PACKET_TYPE_MPRIS_REQUEST, {{QStringLiteral("player"), m_currentPlayer}, {QStringLiteral("SetPosition"), position}});
     sendPacket(np);
 
-    m_players[m_currentPlayer]->setPosition(position);
+    if (auto player = m_players.value(m_currentPlayer)) {
+        player->setPosition(position);
+    }
 }
 
 void MprisRemotePlugin::setPlayer(const QString &player)
