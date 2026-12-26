@@ -13,13 +13,7 @@
 #include <QQmlEngine>
 #include <devicespluginfilterproxymodel.h>
 
-#include "objectfactory.h"
 #include "responsewaiter.h"
-
-QObject *createDBusResponse()
-{
-    return new DBusAsyncResponse();
-}
 
 void KdeConnectDeclarativePlugin::registerTypes(const char * /*uri*/)
 {
@@ -28,8 +22,6 @@ void KdeConnectDeclarativePlugin::registerTypes(const char * /*uri*/)
 void KdeConnectDeclarativePlugin::initializeEngine(QQmlEngine *engine, const char *uri)
 {
     QQmlExtensionPlugin::initializeEngine(engine, uri);
-
-    engine->rootContext()->setContextProperty(QStringLiteral("DBusResponseFactory"), new ObjectFactory(engine, createDBusResponse));
 
     engine->rootContext()->setContextProperty(QStringLiteral("DBusResponseWaiter"), DBusResponseWaiter::instance());
 }

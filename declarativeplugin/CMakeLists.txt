@@ -3,7 +3,6 @@ ecm_add_qml_module(kdeconnectdeclarativeplugin URI "org.kde.kdeconnect" VERSION 
 target_sources(kdeconnectdeclarativeplugin PRIVATE
     kdeconnectdeclarativeplugin.cpp
     responsewaiter.cpp
-    objectfactory.cpp
     pointerlocker.cpp
 )
 
