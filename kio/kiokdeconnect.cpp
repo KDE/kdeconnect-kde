@@ -142,8 +142,8 @@ bool KioKdeconnect::rewriteUrl(const QUrl &url, QUrl &newUrl)
 
     SftpDbusInterface interface(kurl.deviceId());
 
-    const auto directoriesReply = interface.getDirectories();
-    if (directoriesReply.isValid()) {
+    const QDBusReply<QVariantMap> directoriesReply = interface.getDirectories();
+    if (!directoriesReply.isValid()) {
         qCDebug(KDECONNECT_KIO) << "Error in DBus request:" << directoriesReply.error();
         return false;
     }
