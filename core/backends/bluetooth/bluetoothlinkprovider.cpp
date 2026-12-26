@@ -142,7 +142,7 @@ void BluetoothLinkProvider::updateImpl()
 
     if (shouldRun && !wrappedInstance) {
         qCDebug(KDECONNECT_CORE) << "Starting the Bluetooth link provider";
-        wrappedInstance = new BluetoothLinkProviderImpl(false, this);
+        wrappedInstance = new BluetoothLinkProviderImpl(this);
         connect(wrappedInstance, &BluetoothLinkProviderImpl::connectionReceived, this, &BluetoothLinkProvider::onNewDeviceLink);
         connect(connectTimer, &QTimer::timeout, wrappedInstance, &BluetoothLinkProviderImpl::onStartDiscovery);
         wrappedInstance->onStart();

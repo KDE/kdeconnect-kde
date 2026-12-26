@@ -16,11 +16,10 @@
 #include "kdeconnectconfig.h"
 #include "multiplexchannel.h"
 
-BluetoothLinkProviderImpl::BluetoothLinkProviderImpl(bool isDisabled, BluetoothLinkProvider *parent)
+BluetoothLinkProviderImpl::BluetoothLinkProviderImpl(BluetoothLinkProvider *parent)
     : QObject(parent)
     , mServiceUuid(QBluetoothUuid(QStringLiteral("185f3df4-3268-4e3f-9fca-d4d5059915bd")))
     , mServiceDiscoveryAgent(new QBluetoothServiceDiscoveryAgent(this))
-    , mDisabled(isDisabled)
     , mParent(parent)
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::ctor executed";
@@ -33,18 +32,14 @@ BluetoothLinkProviderImpl::BluetoothLinkProviderImpl(bool isDisabled, BluetoothL
 
 void BluetoothLinkProviderImpl::onStart()
 {
-    if (!mDisabled) {
-        qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStart executed";
-        tryToInitialise();
-    }
+    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStart executed";
+    tryToInitialise();
 }
 
 void BluetoothLinkProviderImpl::onStartDiscovery()
 {
-    if (!mDisabled && mServiceDiscoveryAgent != nullptr) {
-        qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStartDiscovery executed";
-        mServiceDiscoveryAgent->start();
-    }
+    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStartDiscovery executed";
+    mServiceDiscoveryAgent->start();
 }
 
 void BluetoothLinkProviderImpl::tryToInitialise()
@@ -70,43 +65,20 @@ void BluetoothLinkProviderImpl::tryToInitialise()
 
 void BluetoothLinkProviderImpl::onStop()
 {
-    if (!mDisabled) {
-        qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStop executed";
-        if (!mBluetoothServer) {
-            return;
-        }
-
-        mKdeconnectService.unregisterService();
-        mBluetoothServer->close();
-        mBluetoothServer->deleteLater();
+    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStop executed";
+    if (!mBluetoothServer) {
+        return;
     }
-}
 
-void BluetoothLinkProviderImpl::enable()
-{
-    if (mDisabled) {
-        mDisabled = false;
-        tryToInitialise();
-    }
-}
-
-void BluetoothLinkProviderImpl::disable()
-{
-    if (!mDisabled) {
-        onStop();
-        mDisabled = true;
-        mBluetoothServer = nullptr;
-
-        mServiceDiscoveryAgent->stop();
-    }
+    mKdeconnectService.unregisterService();
+    mBluetoothServer->close();
+    mBluetoothServer->deleteLater();
 }
 
 void BluetoothLinkProviderImpl::onNetworkChange()
 {
-    if (!mDisabled) {
-        qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onNetworkChange executed";
-        tryToInitialise();
-    }
+    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onNetworkChange executed";
+    tryToInitialise();
 }
 
 void BluetoothLinkProviderImpl::connectError()

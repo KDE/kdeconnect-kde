@@ -28,12 +28,9 @@ class BluetoothLinkProviderImpl : public QObject
     Q_OBJECT
 
 public:
-    BluetoothLinkProviderImpl(bool disabled = false, BluetoothLinkProvider *parent = nullptr);
+    explicit BluetoothLinkProviderImpl(BluetoothLinkProvider *parent = nullptr);
 
     ~BluetoothLinkProviderImpl() override;
-
-    void enable();
-    void disable();
 
 public Q_SLOTS:
     virtual void onNetworkChange();
@@ -66,7 +63,6 @@ private:
     QPointer<QBluetoothServer> mBluetoothServer;
     QBluetoothServiceInfo mKdeconnectService;
     QBluetoothServiceDiscoveryAgent *mServiceDiscoveryAgent;
-    bool mDisabled;
 
     QMap<QString, DeviceLink *> mLinks;
 
