@@ -47,7 +47,6 @@ private Q_SLOTS:
     void onFailed(const QString &message);
 
 private:
-    void knotify(int type, const QString &text, const QPixmap &icon) const;
     void addToDolphin();
     void removeFromDolphin();
     // Add KIO entry to Dolphin's Places

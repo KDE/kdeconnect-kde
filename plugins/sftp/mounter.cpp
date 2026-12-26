@@ -8,13 +8,13 @@
 
 #include <QDebug>
 #include <QDir>
+#include <QEventLoop>
 #include <QStandardPaths>
 #include <unistd.h>
 
 #include <KLocalizedString>
 
 #include "kdeconnectconfig.h"
-#include "mountloop.h"
 #include "plugin_sftp_debug.h"
 
 static QStringList unmountCommand(const QString &mountPoint)
@@ -61,10 +61,14 @@ bool Mounter::wait()
 
     qCDebug(KDECONNECT_PLUGIN_SFTP) << "Starting loop to wait for mount";
 
-    MountLoop loop;
-    connect(this, &Mounter::mounted, &loop, &MountLoop::succeeded);
-    connect(this, &Mounter::failed, &loop, &MountLoop::failed);
-    return loop.exec();
+    QEventLoop loop;
+    connect(this, &Mounter::mounted, &loop, [&loop] {
+        loop.exit(0);
+    });
+    connect(this, &Mounter::failed, &loop, [&loop] {
+        loop.exit(1);
+    });
+    return loop.exec() == 0;
 }
 
 void Mounter::onPacketReceived(const NetworkPacket &np)

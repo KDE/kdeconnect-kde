@@ -5,7 +5,6 @@ if(WIN32)
 else()
     set(kdeconnect_sftp_SRCS
         mounter.cpp
-        mountloop.cpp
         sftpplugin.cpp
     )
 endif()
