@@ -61,12 +61,14 @@ Kirigami.Page {
         MediaPlayer {
             id: mediaPlayer
             source: root.fileUrl
+            videoOutput: videoView
+            audioOutput: AudioOutput {}
 
             onPositionChanged: {
                 if (mediaPlayer.position > 1000 && mediaPlayer.duration - mediaPlayer.position < 1000) {
                     playAndPauseButton.icon.name = "media-playback-start"
                     mediaPlayer.pause()
-                    mediaPlayer.seek(0)
+                    mediaPlayer.position = 0
                  }
             }
         }
@@ -76,15 +78,13 @@ Kirigami.Page {
             height: parent.height - mediaControls.height
             anchors.topMargin: root.implicitHeaderHeight
 
-            MediaPlayer {
-                source: mediaPlayer
-                videoOutput: VideoOutput {
-                    anchors.fill: parent
-                    fillMode: VideoOutput.PreserveAspectFit
+            VideoOutput {
+                id: videoView
+                anchors.fill: parent
+                fillMode: VideoOutput.PreserveAspectFit
 
-                    // By default QML's videoOutput element rotates the vdeeo files by 90 degrees in clockwise direction
-                    orientation: -90
-                }
+                // By default QML's videoOutput element rotates the vdeeo files by 90 degrees in clockwise direction
+                orientation: -90
             }
         }
 
@@ -137,9 +137,9 @@ Kirigami.Page {
                     MouseArea {
                         anchors.fill: parent
 
-                        onClicked: {
+                        onClicked: mouse => {
                             if (mediaPlayer.seekable) {
-                                mediaPlayer.seek(mediaPlayer.duration * mouse.x/width);
+                                mediaPlayer.position = mediaPlayer.duration * mouse.x / width;
                             }
                         }
                     }
@@ -155,7 +155,7 @@ Kirigami.Page {
 
                         onClicked: {
                             if (mediaPlayer.seekable) {
-                                mediaPlayer.seek(mediaPlayer.position - 2000)
+                                mediaPlayer.position = mediaPlayer.position - 2000
                             }
                         }
                     }
@@ -181,7 +181,7 @@ Kirigami.Page {
 
                         onClicked: {
                             if (mediaPlayer.seekable) {
-                                mediaPlayer.seek(mediaPlayer.position + 2000)
+                                mediaPlayer.position = mediaPlayer.position + 2000
                             }
                         }
                     }
