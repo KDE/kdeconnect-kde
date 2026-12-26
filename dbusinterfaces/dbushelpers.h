@@ -22,7 +22,7 @@ Q_REQUIRED_RESULT T blockOnReply(QDBusPendingReply<T> reply)
     return reply.value();
 }
 
-void blockOnReply(QDBusPendingReply<void> reply)
+inline void blockOnReply(QDBusPendingReply<void> reply)
 {
     reply.waitForFinished();
     if (reply.isError()) {
