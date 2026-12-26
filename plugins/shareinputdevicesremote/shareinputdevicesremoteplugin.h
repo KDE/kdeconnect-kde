@@ -9,6 +9,7 @@
 #include <QLine>
 #include <QObject>
 #include <QPointF>
+#include <QPointer>
 
 #include <core/kdeconnectplugin.h>
 
@@ -25,8 +26,8 @@ public:
     QString dbusPath() const override;
 
 private:
-    QScreen *m_enterScreen;
-    Qt::Edge m_enterEdge;
+    QPointer<QScreen> m_enterScreen;
+    Qt::Edge m_enterEdge = Qt::LeftEdge;
     QPointF m_enterPosition;
     QPointF m_currentPosition;
 };
