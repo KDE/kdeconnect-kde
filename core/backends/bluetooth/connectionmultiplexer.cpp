@@ -88,17 +88,7 @@ void ConnectionMultiplexer::disconnected()
 
 void ConnectionMultiplexer::close()
 {
-    // In case we want to close the connection, remove all channels
-    for (auto &&channel : channels) {
-        disconnect(channel.data(), nullptr, this, nullptr);
-        channel->disconnected();
-    }
-    channels.clear();
-    for (auto channel : unrequested_channels) {
-        delete channel;
-    }
-    unrequested_channels.clear();
-
+    disconnected();
     mSocket->close();
 }
 
