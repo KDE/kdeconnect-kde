@@ -8,7 +8,6 @@ set(backends_kdeconnect_SRCS
     backends/bluetooth/bluetoothlinkprovider.cpp
     backends/bluetooth/bluetoothlinkproviderimpl.cpp
     backends/bluetooth/bluetoothdevicelink.cpp
-    backends/bluetooth/bluetoothdownloadjob.cpp
     backends/bluetooth/bluetoothuploadjob.cpp
 
     PARENT_SCOPE

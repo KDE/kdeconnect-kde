@@ -7,7 +7,6 @@
 #include "bluetoothdevicelink.h"
 
 #include "../linkprovider.h"
-#include "bluetoothdownloadjob.h"
 #include "bluetoothlinkprovider.h"
 #include "bluetoothuploadjob.h"
 #include "connectionmultiplexer.h"
@@ -66,9 +65,8 @@ void BluetoothDeviceLink::dataReceived()
         // qCDebug(KDECONNECT_CORE) << "BluetoothDeviceLink dataReceived" << packet;
 
         if (packet.hasPayloadTransferInfo()) {
-            BluetoothDownloadJob *downloadJob = new BluetoothDownloadJob(mConnection, packet.payloadTransferInfo(), this);
-            downloadJob->start();
-            packet.setPayload(downloadJob->payload(), packet.payloadSize());
+            const QBluetoothUuid id{packet.payloadTransferInfo().value(QStringLiteral("uuid")).toString()};
+            packet.setPayload(QSharedPointer<MultiplexChannel>{mConnection->getChannel(id).release()}, packet.payloadSize());
         }
 
         Q_EMIT receivedPacket(packet);
