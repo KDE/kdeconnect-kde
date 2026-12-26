@@ -82,9 +82,10 @@ void RunCommandPlugin::startCommand(const NetworkPacket &np)
     QJsonDocument commandsDocument = QJsonDocument::fromJson(config()->getByteArray(QStringLiteral("commands"), "{}"));
     QJsonObject commands = commandsDocument.object();
     QString key = np.get<QString>(QStringLiteral("key"));
-    QJsonValue value = commands[key];
-    if (value == QJsonValue::Undefined) {
+    const QJsonValue value = commands.value(key);
+    if (!value.isObject()) {
         qCWarning(KDECONNECT_PLUGIN_RUNCOMMAND) << key << "is not a configured command";
+        return;
     }
     const QJsonObject commandJson = value.toObject();
 
