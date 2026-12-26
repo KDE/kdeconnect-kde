@@ -40,15 +40,23 @@ void MMTelephonyPlugin::receivePacket(const NetworkPacket &np)
 void MMTelephonyPlugin::onModemAdded(const QString &path)
 {
     auto modemDevice = ModemManager::findModemDevice(path);
+    if (!modemDevice) {
+        return;
+    }
     QSharedPointer<ModemManager::ModemVoice> vcm = _voiceInterface(modemDevice);
     auto voice = vcm.get();
+    if (!voice) {
+        return;
+    }
     connect(voice, &ModemManager::ModemVoice::callAdded, this, [this, voice](const QString &uni) {
         auto call = voice->findCall(uni);
-        onCallAdded(call);
+        if (call) {
+            onCallAdded(call);
+        }
     });
-    connect(voice, &ModemManager::ModemVoice::callDeleted, this, [this, voice](const QString &uni) {
-        auto call = voice->findCall(uni);
-        onCallRemoved(call);
+    // The call is already gone from the list by the time callDeleted is emitted
+    connect(voice, &ModemManager::ModemVoice::callDeleted, this, [](const QString &uni) {
+        qCDebug(KDECONNECT_PLUGIN_MMTELEPHONY) << "Call removed" << uni;
     });
 }
 
@@ -56,14 +64,11 @@ void MMTelephonyPlugin::onCallAdded(ModemManager::Call::Ptr call)
 {
     qCDebug(KDECONNECT_PLUGIN_MMTELEPHONY) << "Call added" << call->number();
 
-    connect(call.get(), &ModemManager::Call::stateChanged, this, [=, this](MMCallState newState, MMCallState oldState) {
-        onCallStateChanged(call.get(), newState, oldState);
+    // Capturing the shared pointer would keep the call alive forever
+    ModemManager::Call *callPtr = call.get();
+    connect(callPtr, &ModemManager::Call::stateChanged, this, [this, callPtr](MMCallState newState, MMCallState oldState) {
+        onCallStateChanged(callPtr, newState, oldState);
     });
-}
-
-void MMTelephonyPlugin::onCallRemoved(ModemManager::Call::Ptr call)
-{
-    qCDebug(KDECONNECT_PLUGIN_MMTELEPHONY) << "Call removed" << call.get()->number();
 }
 
 QString MMTelephonyPlugin::stateName(MMCallState state)
