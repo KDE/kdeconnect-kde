@@ -79,9 +79,8 @@ class KdeConnectShareExtension(GObject.GObject, Nautilus.MenuProvider):
             'org.kde.kdeconnect.device.share',
             None)
 
-        for file in files:
-            variant = GLib.Variant('(s)', (file.get_uri(),))
-            device_proxy.call_sync('shareUrl', variant, 0, -1, None)
+        variant = GLib.Variant('(as)', ([file.get_uri() for file in files],))
+        device_proxy.call_sync('shareUrls', variant, 0, -1, None)
 
     def get_file_items(self, *args):
         # `args` will be `[files: List[Nautilus.FileInfo]]` in Nautilus 4.0 API,
