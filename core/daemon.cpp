@@ -140,12 +140,7 @@ void Daemon::forceOnNetworkChange()
 
 Device *Daemon::getDevice(const QString &deviceId)
 {
-    for (Device *device : std::as_const(d->m_devices)) {
-        if (device->id() == deviceId) {
-            return device;
-        }
-    }
-    return nullptr;
+    return d->m_devices.value(deviceId);
 }
 
 QSet<LinkProvider *> Daemon::getLinkProviders() const
