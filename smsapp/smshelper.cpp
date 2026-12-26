@@ -91,7 +91,7 @@ SmsHelper::CountryCode SmsHelper::determineCountryCode(const QString &canonicalN
     // This is going to fall apart if someone has not entered a country code into their contact book
     // or if Android decides it can't be bothered to report the country code, but probably we will
     // be fine anyway
-    if (canonicalNumber.startsWith(QStringLiteral("41"))) {
+    if (canonicalNumber.startsWith(QStringLiteral("61"))) {
         return CountryCode::Australia;
     }
     if (canonicalNumber.startsWith(QStringLiteral("420"))) {

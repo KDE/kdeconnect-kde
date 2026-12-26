@@ -29,6 +29,8 @@ private Q_SLOTS:
     void testAustralianShortCodeNumberNonMatch();
     void testAustralianShortCodeMatch();
     void testAustralianShortCodeNonMatch();
+    void testAustralianNumberMatch();
+    void testAustralianAndSwissCountryCode();
     void testCzechRepublicShortCodeNumberNonMatch();
     void testCzechRepublicShortCodeMatch();
     void testCzechRepublicShortCodeNonMatch();
@@ -152,8 +154,7 @@ void SmsHelperTest::testShortCodeNonMatch()
 void SmsHelperTest::testAustralianShortCodeNumberNonMatch()
 {
     const QString &australianShortCode = QLatin1String("19333444");
-    // I'm not sure if this is even a valid Australian phone number, but whatever...
-    const QString &australianPhoneNumber = QLatin1String("+41 02 1233 3444");
+    const QString &australianPhoneNumber = QLatin1String("+61 2 1933 3444");
 
     QVERIFY2(!SmsHelper::isPhoneNumberMatch(australianShortCode, australianPhoneNumber), "Matched Australian short code with regular phone number");
 }
@@ -163,20 +164,47 @@ void SmsHelperTest::testAustralianShortCodeNumberNonMatch()
  */
 void SmsHelperTest::testAustralianShortCodeMatch()
 {
-    const QString &australianShortCode = QLatin1String("12333444");
+    const QString &australianShortCode = QLatin1String("19333444");
 
+    QVERIFY2(SmsHelper::isShortCode(australianShortCode, SmsHelper::CountryCode::Australia),
+             "Expected 19-prefixed 8-digit number to be an Australian short code");
     QVERIFY2(SmsHelper::isPhoneNumberMatch(australianShortCode, australianShortCode), "Failed to match Australian short code number");
 }
 
 /**
- * Two different Australian short code numbers should be able to match
+ * Two different Australian short code numbers should not match
  */
 void SmsHelperTest::testAustralianShortCodeNonMatch()
 {
-    const QString &australianShortCode1 = QLatin1String("12333444");
-    const QString &australianShortCode2 = QLatin1String("12555666");
+    const QString &australianShortCode1 = QLatin1String("19333444");
+    const QString &australianShortCode2 = QLatin1String("19555666");
 
     QVERIFY2(!SmsHelper::isPhoneNumberMatch(australianShortCode1, australianShortCode2), "Matched two different Australian short code numbers");
+}
+
+/**
+ * Regular Australian phone numbers with and without +61 should match
+ */
+void SmsHelperTest::testAustralianNumberMatch()
+{
+    const QString &fullNumber = QLatin1String("+61 2 1933 3444");
+    const QString &localNumber = QLatin1String("02 1933 3444");
+
+    QVERIFY2(SmsHelper::isPhoneNumberMatch(localNumber, fullNumber), "Failed to match local Australian number with +61 number");
+}
+
+/**
+ * +61 numbers should be detected as Australia, while Swiss +41 numbers should not
+ */
+void SmsHelperTest::testAustralianAndSwissCountryCode()
+{
+    const QString &australianCanonical = SmsHelper::canonicalizePhoneNumber(QLatin1String("+61 2 1933 3444"));
+    const QString &swissCanonical = SmsHelper::canonicalizePhoneNumber(QLatin1String("+41 44 193 3444"));
+
+    QCOMPARE(SmsHelper::determineCountryCode(australianCanonical), SmsHelper::CountryCode::Australia);
+    QCOMPARE(SmsHelper::determineCountryCode(swissCanonical), SmsHelper::CountryCode::Other);
+    QVERIFY(!SmsHelper::isShortCode(QLatin1String("12333444"), SmsHelper::CountryCode::Australia));
+    QVERIFY(!SmsHelper::isShortCode(QLatin1String("19333444"), SmsHelper::CountryCode::Other));
 }
 
 /**
