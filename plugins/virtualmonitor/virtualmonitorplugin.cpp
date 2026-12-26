@@ -131,8 +131,14 @@ void VirtualMonitorPlugin::receivePacket(const NetworkPacket &received)
             return;
         }
 
+        const QString protocol = received.get<QString>(QS("protocol"), QS("rdp"));
+        if (protocol != QS("rdp") && protocol != QS("vnc")) {
+            qCWarning(KDECONNECT_PLUGIN_VIRTUALMONITOR) << "Request invalid, unsupported protocol" << protocol;
+            return;
+        }
+
         QUrl url;
-        url.setScheme(received.get<QString>(QS("protocol"), QS("rdp")));
+        url.setScheme(protocol);
         url.setUserName(received.get<QString>(QS("username"), QS("user")));
         url.setPassword(received.get<QString>(QS("password")));
         url.setPort(received.get<int>(QS("port"), DEFAULT_PORT));
