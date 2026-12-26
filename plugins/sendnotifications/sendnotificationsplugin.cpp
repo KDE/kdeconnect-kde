@@ -24,19 +24,14 @@ SendNotificationsPlugin::SendNotificationsPlugin(QObject *parent, const QVariant
 {
     qRegisterMetaType<NotifyingApplication>("NotifyingApplication");
 #if defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
-    notificationsListener = new DBusNotificationsListener(this);
+    new DBusNotificationsListener(this);
 #elif defined(Q_OS_WIN)
     std::uint32_t bufferLength = 100;
     std::array<wchar_t, 100> buffer;
     if (GetCurrentPackageFullName(&bufferLength, buffer.data()) == ERROR_SUCCESS) {
-        notificationsListener = new WindowsNotificationsListener(this);
+        new WindowsNotificationsListener(this);
     }
 #endif
-}
-
-SendNotificationsPlugin::~SendNotificationsPlugin()
-{
-    delete notificationsListener;
 }
 
 #include "moc_sendnotificationsplugin.cpp"
