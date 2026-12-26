@@ -176,7 +176,7 @@ private Q_SLOTS:
 
         const QByteArray resultContents = resultFile.readAll(), originContents = originFile.readAll();
         QCOMPARE(resultContents.size(), originContents.size());
-        QCOMPARE(resultFile.readAll(), originFile.readAll());
+        QCOMPARE(resultContents, originContents);
     }
 
     void testUploadEmptyFile()
