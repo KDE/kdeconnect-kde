@@ -65,7 +65,7 @@ void LinuxDigitizerImpl::startSession(int width, int height, int resolutionX, in
     enableAbsCode(m_dev, ABS_Y, 0, height - 1, resolutionY);
     enableAbsCode(m_dev, ABS_PRESSURE, 0, 1023, 0);
 
-    if (int err = libevdev_uinput_create_from_device(m_dev, LIBEVDEV_UINPUT_OPEN_MANAGED, &m_uinput) != 0) {
+    if (int err = libevdev_uinput_create_from_device(m_dev, LIBEVDEV_UINPUT_OPEN_MANAGED, &m_uinput); err != 0) {
         qCCritical(KDECONNECT_PLUGIN_DIGITIZER) << "Failed to create uinput device:" << strerror(-err);
 
         Daemon::instance()->sendSimpleNotification(QStringLiteral("digitizerError"),
