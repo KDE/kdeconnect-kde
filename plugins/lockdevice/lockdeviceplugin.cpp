@@ -91,7 +91,6 @@ void LockDevicePlugin::receivePacket(const NetworkPacket &np)
                                                        device()->name(),
                                                        i18n("Remote lock failed"),
                                                        QStringLiteral("error"));
-            Daemon::instance()->reportError(device()->name(), i18n("Remote lock failed"));
         }
     }
 

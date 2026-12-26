@@ -56,10 +56,12 @@ void LockDevicePlugin::receivePacket(const NetworkPacket &np)
             Daemon::instance()->sendSimpleNotification(QStringLiteral("remoteLockSuccess"),
                                                        device()->name(),
                                                        i18n("Remote lock successful"),
-                                                       QStringLiteral("error"));
+                                                       QStringLiteral("lock"));
         } else {
-            Daemon::instance()->sendSimpleNotification(QStringLiteral("remoteLockFail"), device()->name(), i18n("Remote lock failed"), QStringLiteral("error"));
-            Daemon::instance()->reportError(device()->name(), i18n("Remote lock failed"));
+            Daemon::instance()->sendSimpleNotification(QStringLiteral("remoteLockFailure"),
+                                                       device()->name(),
+                                                       i18n("Remote lock failed"),
+                                                       QStringLiteral("error"));
         }
     }
 
