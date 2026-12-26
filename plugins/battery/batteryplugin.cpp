@@ -73,7 +73,7 @@ void BatteryPlugin::slotChargeChanged()
     }
 
     // Prepare an outgoing network packet
-    NetworkPacket status(PACKET_TYPE_BATTERY, {{}});
+    NetworkPacket status(PACKET_TYPE_BATTERY);
     status.set(QStringLiteral("isCharging"), battery->isCharging);
     status.set(QStringLiteral("currentCharge"), battery->charge);
     // FIXME: In future, we should consider sending an array of battery objects
