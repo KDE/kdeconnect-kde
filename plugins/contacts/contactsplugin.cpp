@@ -9,7 +9,6 @@
 #include <KPluginFactory>
 
 #include <QDBusConnection>
-#include <QDBusMetaType>
 #include <QDir>
 #include <QFile>
 #include <QIODevice>
@@ -24,13 +23,6 @@ ContactsPlugin::ContactsPlugin(QObject *parent, const QVariantList &args)
     : KdeConnectPlugin(parent, args)
     , vcardsPath(QString(*vcardsLocation).append(QStringLiteral("/kdeconnect-").append(device()->id())))
 {
-    // Register custom types with dbus
-    qRegisterMetaType<uID>("uID");
-    qDBusRegisterMetaType<uID>();
-
-    qRegisterMetaType<uIDList_t>("uIDList_t");
-    qDBusRegisterMetaType<uIDList_t>();
-
     // Create the storage directory if it doesn't exist
     if (!QDir().mkpath(vcardsPath)) {
         qCWarning(KDECONNECT_PLUGIN_CONTACTS) << "Unable to create VCard directory";
@@ -68,7 +60,7 @@ bool ContactsPlugin::handleResponseUIDsTimestamps(const NetworkPacket &np)
                                             << "Malformed packet does not have uids key";
         return false;
     }
-    uIDList_t uIDsToUpdate;
+    QStringList uIDsToUpdate;
     QDir vcardsDir(vcardsPath);
     const QString dir = QDir::cleanPath(vcardsDir.absolutePath());
 
@@ -184,11 +176,11 @@ bool ContactsPlugin::sendRequest(const QString &packetType)
     return success;
 }
 
-bool ContactsPlugin::sendRequestWithIDs(const QString &packetType, const uIDList_t &uIDs)
+bool ContactsPlugin::sendRequestWithIDs(const QString &packetType, const QStringList &uIDs)
 {
     NetworkPacket np(packetType);
 
-    np.set<uIDList_t>(QStringLiteral("uids"), uIDs);
+    np.set<QStringList>(QStringLiteral("uids"), uIDs);
     bool success = sendPacket(np);
     return success;
 }

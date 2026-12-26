@@ -67,12 +67,6 @@ Q_GLOBAL_STATIC_WITH_ARGS(QString, vcardsLocation, (QStandardPaths::writableLoca
 #define VCARD_EXTENSION QStringLiteral(".vcf")
 #define METADATA_EXTENSION QStringLiteral(".meta")
 
-typedef QString uID;
-Q_DECLARE_METATYPE(uID)
-
-typedef QStringList uIDList_t;
-Q_DECLARE_METATYPE(uIDList_t)
-
 class ContactsPlugin : public KdeConnectPlugin
 {
     Q_OBJECT
@@ -109,7 +103,7 @@ Q_SIGNALS:
      *
      * @param newContacts The list of just-synchronized contacts
      */
-    Q_SCRIPTABLE void localCacheSynchronized(const uIDList_t &newContacts);
+    Q_SCRIPTABLE void localCacheSynchronized(const QStringList &newContacts);
 
 protected:
     /**
@@ -142,5 +136,5 @@ protected:
      * @param uIDs List of uIDs to request
      * @return True if the send was successful, false otherwise
      */
-    bool sendRequestWithIDs(const QString &packetType, const uIDList_t &uIDs);
+    bool sendRequestWithIDs(const QString &packetType, const QStringList &uIDs);
 };
