@@ -107,8 +107,8 @@ if(UNIX AND NOT APPLE)
     find_package(Wayland 1.9 REQUIRED Client)
     find_package(Qt6 REQUIRED COMPONENTS WaylandClient)
     find_package(WaylandProtocols REQUIRED)
-    pkg_check_modules(XkbCommon IMPORTED_TARGET xkbcommon)
     find_package(PkgConfig QUIET REQUIRED)
+    pkg_check_modules(XkbCommon IMPORTED_TARGET xkbcommon)
     pkg_check_modules(DBus REQUIRED IMPORTED_TARGET dbus-1)
 endif()
 
@@ -121,10 +121,10 @@ ecm_find_qmlmodule(QtQuick.Particles 2.0)
 
 add_definitions(-DQT_NO_KEYWORDS -DQT_NO_CAST_FROM_ASCII -DQT_ENABLE_STRICT_MODE_UP_TO=0x060900)
 
-find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS DBus Quick QuickWidgets QuickControls2 Network Multimedia)
+find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS DBus Quick QuickControls2 Network Multimedia)
 
 if (Qt6Gui_VERSION VERSION_GREATER_EQUAL "6.10.0")
-    find_package(Qt6GuiPrivate ${REQUIRED_QT_VERSION} REQUIRED NO_MODULE)
+    find_package(Qt6GuiPrivate ${QT_MIN_VERSION} REQUIRED NO_MODULE)
 endif()
 
 find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS I18n DBusAddons IconThemes Notifications

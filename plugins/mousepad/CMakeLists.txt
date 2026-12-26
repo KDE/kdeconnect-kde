@@ -4,8 +4,7 @@ target_include_directories(kdeconnect_mousepad PRIVATE ${CMAKE_BINARY_DIR})
 
 if(UNIX AND NOT APPLE)
     pkg_check_modules(PKG_libei REQUIRED IMPORTED_TARGET libei-1.0>=1.6)
-    target_sources(kdeconnect_mousepad PUBLIC waylandremoteinput.cpp ${SRCS})
-    target_sources(kdeconnect_mousepad PRIVATE ${wayland_SRCS})
+    target_sources(kdeconnect_mousepad PUBLIC waylandremoteinput.cpp)
     target_link_libraries(kdeconnect_mousepad Wayland::Client Qt::WaylandClient PkgConfig::XkbCommon PkgConfig::PKG_libei)
 
 
