@@ -97,13 +97,12 @@ void Daemon::init()
     // Read remembered paired devices
     const QStringList &list = KdeConnectConfig::instance().trustedDevices();
     for (const QString &id : list) {
-        Device *d = new Device(this, id);
         // prune away devices with malformed certificates
-        if (d->hasInvalidCertificate()) {
+        if (KdeConnectConfig::instance().getTrustedDevice(id).hasInvalidCertificate()) {
             qCDebug(KDECONNECT_CORE) << "Certificate for device " << id << "invalid, deleting the device";
             KdeConnectConfig::instance().removeTrustedDevice(id);
         } else {
-            addDevice(d);
+            addDevice(new Device(this, id));
         }
     }
 

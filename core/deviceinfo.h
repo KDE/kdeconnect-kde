@@ -8,6 +8,7 @@
 #define DEVICE_INFO_H
 
 #include "networkpacket.h"
+#include <QDateTime>
 #include <QRegularExpression>
 #include <QSet>
 #include <QSslCertificate>
@@ -113,6 +114,12 @@ struct DeviceInfo {
         , incomingCapabilities(incomingCapabilities)
         , outgoingCapabilities(outgoingCapabilities)
     {
+    }
+
+    bool hasInvalidCertificate() const
+    {
+        const QDateTime now = QDateTime::currentDateTime();
+        return certificate.isNull() || certificate.effectiveDate() >= now || certificate.expiryDate() <= now;
     }
 
     NetworkPacket toUdpDiscoveryPacket(int tcpPort)

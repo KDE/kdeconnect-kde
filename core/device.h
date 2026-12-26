@@ -81,7 +81,6 @@ public:
 
     bool updateDeviceInfo(const DeviceInfo &deviceInfo);
 
-    bool hasInvalidCertificate();
     QSslCertificate certificate() const;
 
     PairState pairState() const;
