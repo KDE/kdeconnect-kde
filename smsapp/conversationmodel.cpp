@@ -264,6 +264,9 @@ void ConversationModel::handleConversationUpdate(const QDBusVariant &msg)
 void ConversationModel::handleConversationCreated(const QDBusVariant &msg)
 {
     ConversationMessage message = ConversationMessage::fromDBus(msg);
+    if (m_addressList.isEmpty() || message.addresses().isEmpty()) {
+        return;
+    }
 
     if (m_threadId == INVALID_THREAD_ID && SmsHelper::isPhoneNumberMatch(m_addressList[0].address(), message.addresses().first().address())
         && !message.isMultitarget()) {
