@@ -336,6 +336,9 @@ void InputCaptureSession::setBarrierEdge(Qt::Edge edge)
 void InputCaptureSession::release(const QPointF &position)
 {
     qDebug() << "releasing with" << position;
+    if (!m_session) {
+        return;
+    }
     m_inputCapturePortal->Release(QDBusObjectPath(m_session->path()), {{u"cursor_position"_s, position}});
 }
 
