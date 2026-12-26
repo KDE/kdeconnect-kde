@@ -122,15 +122,7 @@ bool ConnectionMultiplexer::tryParseMessage()
     char message_type = header[0];
     uint16_t message_length = qFromBigEndian<uint16_t>(&header.data()[1]);
 
-    quint128 message_uuid_raw;
-#ifndef QT_SUPPORTS_INT128
-    for (int i = 0; i < 16; ++i) {
-        message_uuid_raw.data[i] = header[3 + i];
-    }
-#else
-    message_uuid_raw = qFromLittleEndian<quint128>(&header.data()[3]);
-#endif
-    QBluetoothUuid message_uuid = QBluetoothUuid(message_uuid_raw);
+    QBluetoothUuid message_uuid(QUuid::fromBytes(&header.data()[3]));
 
     // Check if we have the full message including its data
     QByteArray data = mSocket->read(message_length);
