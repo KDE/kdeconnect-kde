@@ -112,7 +112,7 @@ bool UploadJob::stop()
     return true;
 }
 
-const NetworkPacket UploadJob::getNetworkPacket()
+const NetworkPacket &UploadJob::getNetworkPacket() const
 {
     return m_networkPacket;
 }

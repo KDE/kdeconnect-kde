@@ -241,7 +241,7 @@ void CompositeUploadJob::newConnection()
 bool CompositeUploadJob::addSubjob(KJob *job)
 {
     if (UploadJob *uploadJob = qobject_cast<UploadJob *>(job)) {
-        NetworkPacket np = uploadJob->getNetworkPacket();
+        const NetworkPacket &np = uploadJob->getNetworkPacket();
 
         m_totalJobs++;
 

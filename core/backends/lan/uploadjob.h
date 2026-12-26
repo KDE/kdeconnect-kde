@@ -25,7 +25,7 @@ public:
     void setSocket(QSslSocket *socket);
     void start() override;
     bool stop();
-    const NetworkPacket getNetworkPacket();
+    const NetworkPacket &getNetworkPacket() const;
 
 private:
     const NetworkPacket m_networkPacket;
