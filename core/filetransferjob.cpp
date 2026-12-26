@@ -110,6 +110,7 @@ void FileTransferJob::startTransfer()
         req.setHeader(QNetworkRequest::ContentLengthHeader, m_size);
     }
     m_reply = Daemon::instance()->networkAccessManager()->put(req, m_origin.data());
+    m_reply->setParent(this);
 
     connect(m_reply, &QNetworkReply::uploadProgress, this, [this](qint64 bytesSent, qint64 /*bytesTotal*/) {
         if (!m_timer.isValid())
