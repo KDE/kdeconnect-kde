@@ -176,12 +176,16 @@ int main(int argc, char **argv)
         uidialog.urlPickerLabel->setText(i18nc("Label, for a list of items like files or urls", "Shared content:"));
     }
 
-    if (dialog.exec() != QDialog::Accepted || toSend.length() == 0) {
+    if (dialog.exec() != QDialog::Accepted) {
         return 1;
     }
 
     if (mode == HandlerMode::UserInput) {
         toSend.append(urlRequester->url());
+    }
+
+    if (toSend.isEmpty()) {
+        return 1;
     }
 
     QString failed;
