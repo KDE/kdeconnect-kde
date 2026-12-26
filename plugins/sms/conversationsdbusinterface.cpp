@@ -85,7 +85,7 @@ void ConversationsDbusInterface::addMessages(const QList<ConversationMessage> &m
     QSet<qint64> updatedConversationIDs;
 
     for (const auto &message : messages) {
-        const qint32 &threadId = message.threadID();
+        const qint64 threadId = message.threadID();
 
         // We might discover that there are no new messages in this conversation, thus calling it
         // "updated" might turn out to be a bit misleading
