@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 00:58+0000\n"
-"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 25.08.2\n"
+"X-Generator: Poedit 3.10\n"
 
 #: battery/batteryplugin.cpp:106
 #, kde-format
@@ -147,7 +147,7 @@ msgstr "Nosūtīt"
 #: notifications/sendreplydialog.ui:14
 #, kde-format
 msgid "Dialog"
-msgstr "Lodziņš"
+msgstr "Dialoglodziņš"
 
 #: pausemusic/kdeconnect_pausemusic_config.qml:32
 #, kde-format
@@ -351,12 +351,12 @@ msgstr "Izlaists"
 #: sendnotifications/notifyingapplicationmodel.cpp:186
 #, kde-format
 msgid "Name of a notifying application."
-msgstr "Paziņojošās programmas nosaukums."
+msgstr "Paziņojošās lietotnes nosaukums."
 
 #: sendnotifications/notifyingapplicationmodel.cpp:188
 #, kde-format
 msgid "Synchronize notifications of an application?"
-msgstr "Vai sinhronizēt programmas paziņojumus?"
+msgstr "Vai sinhronizēt lietotnes paziņojumus?"
 
 #: sendnotifications/notifyingapplicationmodel.cpp:191
 #, kde-format
