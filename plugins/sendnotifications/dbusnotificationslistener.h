@@ -48,17 +48,5 @@ public:
 private:
     void onNotify(const NotificationManager::Notification &);
 
-    bool parseImageDataArgument(const QVariant &argument,
-                                int &width,
-                                int &height,
-                                int &rowStride,
-                                int &bitsPerSample,
-                                int &channels,
-                                bool &hasAlpha,
-                                QByteArray &imageData) const;
-    QSharedPointer<QIODevice> iconForImageData(const QVariant &argument) const;
-    QSharedPointer<QIODevice> iconForIconName(const QString &iconName) const;
-    QSharedPointer<QIODevice> pngFromImage() const;
-
     QPointer<DBusNotificationsListenerThread> m_thread; // deletes itself when finished
 };
