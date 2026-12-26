@@ -165,9 +165,9 @@ QString Notification::getConversationMessages(bool supportsMarkup) const
             prevSender = message.sender;
         }
         conversation.append(supportsMarkup ? message.content.toHtmlEscaped() : message.content);
-        conversation.append(supportsMarkup ? QStringLiteral("<br/>") : QStringLiteral("\n"));
+        conversation.append(QLatin1Char('\n')); // The notifications spec doesn't allow <br/>
     }
-    return conversation.chopped(supportsMarkup ? 5 : 1);
+    return conversation.chopped(1);
 }
 
 void Notification::reply()
@@ -198,7 +198,7 @@ void Notification::update(const NetworkPacket &np)
     if (!m_contents.conversation.isEmpty()) {
         m_contents.title = isGroupConversation() ? m_contents.groupName : Message::fromObject(m_contents.conversation.at(0).toObject()).sender;
         bool supportsMarkup = true; // The QML app and plasmoid, which query this via D-Bus, support HTML.
-        m_contents.text = getConversationMessages(supportsMarkup);
+        m_contents.text = getConversationMessages(supportsMarkup).replace(QLatin1Char('\n'), QLatin1String("<br/>"));
     }
 
     m_contents.actions.clear();
