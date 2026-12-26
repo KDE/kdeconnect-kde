@@ -13,7 +13,6 @@ extern "C" {
 #include <openssl/err.h>
 #include <openssl/evp.h>
 #include <openssl/pem.h>
-#include <openssl/rsa.h>
 #include <openssl/x509.h>
 }
 
@@ -79,61 +78,6 @@ QSslKey generateEcPrivateKey()
     }
 
     return QSslKey(QByteArray(mem->data, mem->length), QSsl::KeyAlgorithm::Ec);
-}
-
-QSslKey generateRsaPrivateKey()
-{
-    // Initialize context.
-    auto pctxRaw = EVP_PKEY_CTX_new_id(EVP_PKEY_RSA, nullptr);
-    auto pctx = std::unique_ptr<EVP_PKEY_CTX, decltype(&::EVP_PKEY_CTX_free)>(pctxRaw, ::EVP_PKEY_CTX_free);
-    if (!pctx) {
-        qCWarning(KDECONNECT_CORE) << "Generate RSA Private Key failed to allocate context " << getSslError();
-        return QSslKey();
-    }
-
-    if (EVP_PKEY_keygen_init(pctx.get()) <= 0) {
-        qCWarning(KDECONNECT_CORE) << "Generate RSA Private Key failed to initialize context " << getSslError();
-        return QSslKey();
-    }
-
-    // Set key bits.
-    if (EVP_PKEY_CTX_set_rsa_keygen_bits(pctx.get(), 2048) <= 0) {
-        qCWarning(KDECONNECT_CORE) << "Generate RSA Private Key failed to set key bits " << getSslError();
-        return QSslKey();
-    }
-
-    // Generate private key.
-    auto pkey = std::unique_ptr<EVP_PKEY, decltype(&::EVP_PKEY_free)>(EVP_PKEY_new(), ::EVP_PKEY_free);
-    if (!pkey) {
-        qCWarning(KDECONNECT_CORE) << "Generate RSA Private Key failed to allocate private key " << getSslError();
-        return QSslKey();
-    }
-
-    auto pkey_raw = pkey.get();
-    if (EVP_PKEY_keygen(pctx.get(), &pkey_raw) <= 0) {
-        qCWarning(KDECONNECT_CORE) << "Generate RSA Private Key failed to generate private key " << getSslError();
-        return QSslKey();
-    }
-
-    // Convert private key format to PEM as required by QSslKey.
-    auto bio = std::unique_ptr<BIO, decltype(&::BIO_free_all)>(BIO_new(BIO_s_mem()), ::BIO_free_all);
-    if (!bio) {
-        qCWarning(KDECONNECT_CORE) << "Generate RSA Private Key failed to allocate I/O abstraction " << getSslError();
-        return QSslKey();
-    }
-
-    if (!PEM_write_bio_PrivateKey(bio.get(), pkey_raw, nullptr, nullptr, 0, nullptr, nullptr)) {
-        qCWarning(KDECONNECT_CORE) << "Generate RSA Private Key failed write PEM format private key to BIO " << getSslError();
-        return QSslKey();
-    }
-
-    BUF_MEM *mem = nullptr;
-    if (!BIO_get_mem_ptr(bio.get(), &mem)) {
-        qCWarning(KDECONNECT_CORE) << "Generate RSA Private Key failed get PEM format address " << getSslError();
-        return QSslKey();
-    }
-
-    return QSslKey(QByteArray(mem->data, mem->length), QSsl::KeyAlgorithm::Rsa);
 }
 
 QSslCertificate generateSelfSignedCertificate(const QSslKey &qtPrivateKey, const QString &commonName)
