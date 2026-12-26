@@ -93,6 +93,10 @@ bool CompositeUploadJob::startListening()
 
 void CompositeUploadJob::startNextSubJob()
 {
+    if (!m_running) {
+        return;
+    }
+
     m_currentJob = qobject_cast<UploadJob *>(subjobs().at(0));
     m_currentJobSendPayloadSize = 0;
     emitDescription(m_currentJob->getNetworkPacket().get<QString>(QStringLiteral("filename")));
@@ -286,7 +290,8 @@ bool CompositeUploadJob::doKill()
         m_running = false;
         m_timeout.stop();
         m_server->close();
-        return m_currentJob->stop();
+        // The first subjob is only started from the event loop, so it may not be set yet
+        return !m_currentJob || m_currentJob->stop();
     }
 
     return true;
