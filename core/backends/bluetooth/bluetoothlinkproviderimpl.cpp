@@ -144,7 +144,7 @@ void BluetoothLinkProviderImpl::serviceDiscovered(const QBluetoothServiceInfo &o
                              << old_info.serviceDescription() << old_info.socketProtocol() << old_info.isValid() << old_info.isComplete()
                              << old_info.isRegistered() << old_info.serviceClassUuids();
 
-    auto info = *(new QBluetoothServiceInfo(old_info));
+    QBluetoothServiceInfo info = old_info;
     info.setServiceUuid(mServiceUuid);
     if (mSockets.contains(info.device().address())) {
         qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered sockets contains address, returning";
