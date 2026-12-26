@@ -6,6 +6,7 @@
 
 #include <QCoreApplication>
 #include <QObject>
+#include <QRandomGenerator>
 #include <QSignalSpy>
 #include <QSocketNotifier>
 #include <QStandardPaths>
@@ -23,12 +24,15 @@ public:
     {
     }
 
+private:
+    // Random, so we don't discover the services of other instances of this test running in the same network
+    const QString serviceType = QStringLiteral("_test%1._udp.local").arg(QRandomGenerator::global()->generate(), 8, 16, QLatin1Char('0'));
+
 private Q_SLOTS:
     void testAnounceAndDiscover()
     {
         QString instanceName = QStringLiteral("myinstance");
         uint16_t instancePort = 1716;
-        QString serviceType = QStringLiteral("_test._udp.local");
         QString txtKey = QStringLiteral("keyerino");
         QString txtValue = QStringLiteral("valuerino");
 
@@ -48,7 +52,7 @@ private Q_SLOTS:
         connect(&discoverer,
                 &MdnshWrapper::Discoverer::serviceFound,
                 this,
-                [instanceName, instancePort, serviceType, txtKey, txtValue](const MdnshWrapper::Discoverer::MdnsService &service) {
+                [this, instanceName, instancePort, txtKey, txtValue](const MdnshWrapper::Discoverer::MdnsService &service) {
                     QCOMPARE(instanceName, service.name);
                     QCOMPARE(serviceType + QLatin1Char('.'), service.serviceType);
                     QCOMPARE(instancePort, service.port);
@@ -90,8 +94,6 @@ private Q_SLOTS:
     void testAnnounceAfterDiscover()
     {
         // A device that starts after our query was sent is found through its announcement
-        QString serviceType = QStringLiteral("_test._udp.local");
-
         MdnshWrapper::Announcer announcer(QStringLiteral("myinstance"), serviceType, 1716);
         MdnshWrapper::Announcer unrelatedAnnouncer(QStringLiteral("unrelated"), QStringLiteral("_unrelated._udp.local"), 1234);
 
@@ -119,7 +121,6 @@ private Q_SLOTS:
 
     void testAnswerToQuery()
     {
-        QString serviceType = QStringLiteral("_test._udp.local");
         QByteArray serviceTypeBytes = serviceType.toLatin1() + '.';
 
         MdnshWrapper::Announcer announcer(QStringLiteral("myinstance"), serviceType, 1716);
@@ -184,7 +185,6 @@ private Q_SLOTS:
     void testCacheExpiry()
     {
         QFETCH(uint32_t, ttl);
-        const QString serviceType = QStringLiteral("_test._udp.local");
         MdnshWrapper::Discoverer discoverer;
         discoverer.startDiscovering(serviceType);
         QSignalSpy spy(&discoverer, &MdnshWrapper::Discoverer::serviceFound);
@@ -214,7 +214,6 @@ private Q_SLOTS:
 
     void testCacheTxtChanges()
     {
-        const QString serviceType = QStringLiteral("_test._udp.local");
         MdnshWrapper::Discoverer discoverer;
         discoverer.startDiscovering(serviceType);
         QSignalSpy spy(&discoverer, &MdnshWrapper::Discoverer::serviceFound);
@@ -254,8 +253,6 @@ private Q_SLOTS:
 
     void testCache()
     {
-        QString serviceType = QStringLiteral("_test._udp.local");
-
         MdnshWrapper::Discoverer discoverer;
         QSignalSpy spy(&discoverer, &MdnshWrapper::Discoverer::serviceFound);
         discoverer.startDiscovering(serviceType);
