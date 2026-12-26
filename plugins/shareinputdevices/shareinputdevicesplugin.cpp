@@ -90,13 +90,11 @@ ShareInputDevicesPlugin::ShareInputDevicesPlugin(QObject *parent, const QVariant
         sendPacket(packet);
     });
     connect(m_inputCaptureSession, &InputCaptureSession::scrollDelta, this, [this](double x, double y) {
-        qDebug() << "scrollDelta" << x << y;
         // scrollDirection in kdeconnect is inverted compared to what we get here
         NetworkPacket packet(PACKET_TYPE_MOUSEPAD_REQUEST, {{u"scroll"_s, true}, {u"dx"_s, x}, {u"dy"_s, y}});
         sendPacket(packet);
     });
     connect(m_inputCaptureSession, &InputCaptureSession::scrollDiscrete, this, [this](int x, int y) {
-        qDebug() << "scolldiscrete" << x << y;
         constexpr auto anglePer120Step = 15 / 120.0;
         NetworkPacket packet(PACKET_TYPE_MOUSEPAD_REQUEST, {{u"scroll"_s, true}, {u"dx"_s, x * anglePer120Step}, {u"dy"_s, -y * anglePer120Step}});
         sendPacket(packet);
@@ -106,7 +104,6 @@ ShareInputDevicesPlugin::ShareInputDevicesPlugin(QObject *parent, const QVariant
             key = Qt::Key_Tab;
             modifiers |= Qt::ShiftModifier;
         }
-        qDebug() << "sending key" << text << modifiers << specialKeysMap.value(key);
         NetworkPacket packet(PACKET_TYPE_MOUSEPAD_REQUEST,
                              {
                                  {u"key"_s, text},
