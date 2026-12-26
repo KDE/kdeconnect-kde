@@ -6,9 +6,11 @@
 
 #include "windowsnotificationslistener.h"
 
+#include <QCoreApplication>
 #include <QImage>
 
 #include <core/kdeconnectplugin.h>
+#include <core/kdeconnectpluginconfig.h>
 
 #include <winrt/Windows.ApplicationModel.h>
 #include <winrt/Windows.Foundation.Collections.h>
@@ -27,12 +29,21 @@ using namespace Windows::Storage::Streams;
 WindowsNotificationsListener::WindowsNotificationsListener(KdeConnectPlugin *aPlugin)
     : NotificationsListener(aPlugin)
 {
+    loadSettings();
+    connect(m_plugin->config(), &KdeConnectPluginConfig::configChanged, this, &WindowsNotificationsListener::loadSettings);
+
     setupWindowsUserNotificationListener();
 }
 
 WindowsNotificationsListener::~WindowsNotificationsListener()
 {
     UserNotificationListener::Current().NotificationChanged(m_notificationEventToken);
+}
+
+void WindowsNotificationsListener::loadSettings()
+{
+    m_settings->includeBody = m_plugin->config()->getBool(QStringLiteral("generalIncludeBody"), true);
+    m_settings->synchronizeIcons = m_plugin->config()->getBool(QStringLiteral("generalSynchronizeIcons"), true);
 }
 
 void WindowsNotificationsListener::setupWindowsUserNotificationListener()
@@ -44,10 +55,16 @@ void WindowsNotificationsListener::setupWindowsUserNotificationListener()
     }
 
     // Register the event handler for notifications
-    m_notificationEventToken = UserNotificationListener::Current().NotificationChanged({this, &WindowsNotificationsListener::onNotificationChanged});
+    m_notificationEventToken = UserNotificationListener::Current().NotificationChanged(
+        [listener = QPointer(this), settings = m_settings](const UserNotificationListener &sender, const UserNotificationChangedEventArgs &args) {
+            onNotificationChanged(listener, *settings, sender, args);
+        });
 }
 
-void WindowsNotificationsListener::onNotificationChanged(const UserNotificationListener &sender, const UserNotificationChangedEventArgs &args)
+void WindowsNotificationsListener::onNotificationChanged(const QPointer<WindowsNotificationsListener> &listener,
+                                                         const Settings &settings,
+                                                         const UserNotificationListener &sender,
+                                                         const UserNotificationChangedEventArgs &args)
 {
     // Get the notification from the event arguments
     const UserNotificationChangedKind changeKind = args.ChangeKind();
@@ -75,7 +92,7 @@ void WindowsNotificationsListener::onNotificationChanged(const UserNotificationL
     }
 
     std::wstring ticker = static_cast<std::wstring>(textElements.GetAt(0).Text());
-    if (m_plugin->config()->getBool(QStringLiteral("generalIncludeBody"), true)) {
+    if (settings.includeBody) {
         for (unsigned i = 1; i < textElements.Size(); ++i) {
             ticker += L"\n" + textElements.GetAt(i).Text();
         }
@@ -93,7 +110,7 @@ void WindowsNotificationsListener::onNotificationChanged(const UserNotificationL
                       {QStringLiteral("ticker"), content},
                       {QStringLiteral("isClearable"), true}}); // A Windows notification is always clearable
 
-    if (m_plugin->config()->getBool(QStringLiteral("generalSynchronizeIcons"), true)) {
+    if (settings.synchronizeIcons) {
         const RandomAccessStreamReference appLogoStreamReference = appDisplayInfo.GetLogo(Size(64, 64));
         if (appLogoStreamReference) { // Can be false when Package.appxmanifest doesn't contain icons
             // Read the logo stream into a buffer
@@ -119,14 +136,14 @@ void WindowsNotificationsListener::onNotificationChanged(const UserNotificationL
 
     // This callback is not called directly in the Qt main thread. To ensure
     // safe interaction with Qt objects, QMetaObject::invokeMethod is used to
-    // schedule the execution within the Qt event loop of the object's thread.
+    // schedule the execution within the Qt event loop of the main thread.
     QMetaObject::invokeMethod(
-        this,
-        [this, appName, content, np]() mutable {
-            if (!checkApplicationName(appName, QString()) || checkIsInBlacklist(appName, content)) {
+        qApp,
+        [listener, appName, content, np]() mutable {
+            if (!listener || !listener->checkApplicationName(appName, QString()) || listener->checkIsInBlacklist(appName, content)) {
                 return;
             }
-            m_plugin->sendPacket(np);
+            listener->m_plugin->sendPacket(np);
         },
         Qt::QueuedConnection);
 }
