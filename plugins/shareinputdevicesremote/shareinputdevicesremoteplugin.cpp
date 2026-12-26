@@ -37,7 +37,7 @@ void ShareInputDevicesRemotePlugin::receivePacket(const NetworkPacket &np)
             auto screens = QGuiApplication::screens();
             auto mousePadPlugin = device()->plugin(u"kdeconnect_mousepad"_s);
             if (screens.empty() || !mousePadPlugin) {
-                NetworkPacket packet(PACKET_TYPE_SHAREINPUTDEVICES, {{u"releaseDelta"_s, QPointF(0, 0)}});
+                NetworkPacket packet(PACKET_TYPE_SHAREINPUTDEVICES, {{u"releaseDeltax"_s, 0.0}, {u"releaseDeltay"_s, 0.0}});
                 sendPacket(packet);
                 return;
             }
