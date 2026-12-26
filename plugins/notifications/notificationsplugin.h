@@ -27,7 +27,6 @@ public:
     void connected() override;
     QString dbusPath() const override;
 
-    void clearNotifications();
     void dismissRequested(const QString &notification);
     void replyRequested(Notification *noti);
     void addNotification(Notification *noti);

@@ -70,15 +70,6 @@ void NotificationsPlugin::receivePacket(const NetworkPacket &np)
     }
 }
 
-void NotificationsPlugin::clearNotifications()
-{
-    qDeleteAll(m_pendingNotifications);
-    m_pendingNotifications.clear();
-    qDeleteAll(m_notifications);
-    m_notifications.clear();
-    Q_EMIT allNotificationsRemoved();
-}
-
 QStringList NotificationsPlugin::activeNotifications()
 {
     return m_notifications.keys();

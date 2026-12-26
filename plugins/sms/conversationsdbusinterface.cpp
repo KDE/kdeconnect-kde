@@ -20,7 +20,6 @@
 ConversationsDbusInterface::ConversationsDbusInterface(KdeConnectPlugin *plugin)
     : QDBusAbstractAdaptor(const_cast<Device *>(plugin->device()))
     , m_device(plugin->device()->id())
-    , m_lastId(0)
     , m_smsInterface(m_device)
 {
     ConversationMessage::registerDbusType();
@@ -127,12 +126,6 @@ void ConversationsDbusInterface::addMessages(const QList<ConversationMessage> &m
     conversationsWaitingForMessages.subtract(updatedConversationIDs);
     waitingForMessages.wakeAll();
     waitingForMessagesLock.unlock();
-}
-
-void ConversationsDbusInterface::removeMessage(const QString &internalId)
-{
-    // TODO: Delete the specified message from our internal structures
-    Q_UNUSED(internalId);
 }
 
 QList<ConversationMessage> ConversationsDbusInterface::getConversation(const qint64 &conversationID) const
@@ -253,11 +246,6 @@ void ConversationsDbusInterface::requestAllConversationThreads()
 {
     // Prepare the list of conversations by requesting the first in every thread
     m_smsInterface.requestAllConversations();
-}
-
-QString ConversationsDbusInterface::newId()
-{
-    return QString::number(++m_lastId);
 }
 
 void ConversationsDbusInterface::attachmentDownloaded(const QString &filePath, const QString &fileName)

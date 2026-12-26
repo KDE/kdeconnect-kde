@@ -43,7 +43,6 @@ public:
     ~ConversationsDbusInterface() override;
 
     void addMessages(const QList<ConversationMessage> &messages);
-    void removeMessage(const QString &internalId);
 
     /**
      * Return a shallow copy of the requested conversation
@@ -132,8 +131,6 @@ Q_SIGNALS:
     Q_SCRIPTABLE void attachmentReceived(QString filePath, QString fileName);
 
 private: // methods
-    QString newId(); // Generates successive identifiers to use as public ids
-
     /**
      * Send `messageText` with `attachmentUrls` to the addresses associated with
      * `referenceMessage`. The reference message is used to determine the
@@ -158,17 +155,6 @@ private: // attributes
      * Mapping of threadID to the set of uIDs known in the corresponding conversation
      */
     QHash<qint64, QSet<qint32>> m_known_messages;
-
-    /*
-     * Keep a map of all interfaces ever constructed
-     * Because of how Qt's Dbus is designed, we are unable to immediately delete the interface once
-     * the device has disconnected. We save the list of existing interfaces and delete them only after
-     * we have replaced them (in ConversationsDbusInterface's constructor)
-     * See the comment in ~NotificationsPlugin() for more information
-     */
-    static QMap<QString, ConversationsDbusInterface *> liveConversationInterfaces;
-
-    int m_lastId;
 
     SmsDbusInterface m_smsInterface;
 
