@@ -29,8 +29,8 @@ void PluginModel::setDeviceId(const QString &deviceId)
         return;
 
     m_deviceId = deviceId;
-    DeviceDbusInterface *device = new DeviceDbusInterface(m_deviceId);
-    m_config = KSharedConfig::openConfig(device->pluginsConfigFile());
+    DeviceDbusInterface device(m_deviceId);
+    m_config = KSharedConfig::openConfig(device.pluginsConfigFile());
 
     Q_EMIT deviceIdChanged(deviceId);
 }
