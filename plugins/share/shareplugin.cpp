@@ -190,7 +190,7 @@ void SharePlugin::receivePacket(const NetworkPacket &np)
                 proc->closeWriteChannel();
             } else {
                 QTemporaryFile tmpFile;
-                QString tmpFilename = QStringLiteral("kdeconnect-XXXXXX.txt");
+                QString tmpFilename = QDir::tempPath() + QStringLiteral("/kdeconnect-XXXXXX.txt");
                 tmpFile.setFileTemplate(tmpFilename);
                 tmpFile.setAutoRemove(false);
                 if (!tmpFile.open()) {
