@@ -126,7 +126,7 @@ void NotificationsModel::fetchNotificationData(NotificationDbusInterface *notifi
         data.appName = properties.value(QStringLiteral("appName")).toString();
         data.ticker = properties.value(QStringLiteral("ticker")).toString();
         data.title = properties.value(QStringLiteral("title")).toString();
-        data.text = properties.value(QStringLiteral("text")).toString();
+        data.htmlText = properties.value(QStringLiteral("htmlText")).toString();
         data.iconPath = properties.value(QStringLiteral("iconPath")).toString();
         data.replyId = properties.value(QStringLiteral("replyId")).toString();
         data.dismissable = properties.value(QStringLiteral("dismissable")).toBool();
@@ -225,7 +225,7 @@ QVariant NotificationsModel::data(const QModelIndex &index, int role) const
     case TitleModelRole:
         return data.title;
     case TextModelRole:
-        return data.text;
+        return data.htmlText;
     default:
         return QVariant();
     }

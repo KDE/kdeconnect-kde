@@ -76,7 +76,7 @@ private:
         QString appName;
         QString ticker;
         QString title;
-        QString text;
+        QString htmlText;
         QString iconPath;
         QString replyId;
         bool dismissable = false;

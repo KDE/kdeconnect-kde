@@ -144,6 +144,17 @@ void Notification::updateKNotification()
     m_notification->setPixmap(m_contents.iconPath.isEmpty() ? QPixmap() : QPixmap(m_contents.iconPath, "PNG"));
 }
 
+QString Notification::text() const
+{
+    return isConversation() ? getConversationMessages(false) : m_contents.text;
+}
+
+QString Notification::htmlText() const
+{
+    QString html = isConversation() ? getConversationMessages(true) : m_contents.text.toHtmlEscaped();
+    return html.replace(QLatin1Char('\n'), QLatin1String("<br/>"));
+}
+
 QString Notification::getConversationMessages(bool supportsMarkup) const
 {
     QString conversation;
@@ -197,8 +208,6 @@ void Notification::update(const NetworkPacket &np)
     m_contents.conversation = np.get<QJsonArray>(QStringLiteral("conversation"), QJsonArray());
     if (!m_contents.conversation.isEmpty()) {
         m_contents.title = isGroupConversation() ? m_contents.groupName : Message::fromObject(m_contents.conversation.at(0).toObject()).sender;
-        bool supportsMarkup = true; // The QML app and plasmoid, which query this via D-Bus, support HTML.
-        m_contents.text = getConversationMessages(supportsMarkup).replace(QLatin1Char('\n'), QLatin1String("<br/>"));
     }
 
     m_contents.actions.clear();

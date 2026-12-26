@@ -631,6 +631,7 @@ PlasmaComponents.ItemDelegate {
                                     PlasmaComponents.Label {
                                         id: notificationNotitext
                                         text: listitem.model.notitext
+                                        textFormat: Text.StyledText
                                         visible: text.length > 0
                                         elide: listitem.checked ? Text.ElideNone : Text.ElideRight
                                         maximumLineCount: listitem.checked ? 0 : 1

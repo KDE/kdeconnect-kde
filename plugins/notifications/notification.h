@@ -30,6 +30,7 @@ class Notification : public QObject
     Q_PROPERTY(QString ticker READ ticker NOTIFY ready)
     Q_PROPERTY(QString title READ title NOTIFY ready)
     Q_PROPERTY(QString text READ text NOTIFY ready)
+    Q_PROPERTY(QString htmlText READ htmlText NOTIFY ready)
     Q_PROPERTY(QString groupName READ groupName NOTIFY ready)
     Q_PROPERTY(bool isConversation READ isConversation NOTIFY ready)
     Q_PROPERTY(bool isGroupConversation READ isGroupConversation NOTIFY ready)
@@ -59,10 +60,8 @@ public:
     {
         return m_contents.title;
     }
-    QString text() const
-    {
-        return m_contents.text;
-    }
+    QString text() const; // Always plain text
+    QString htmlText() const; // Always escaped HTML
     QString groupName() const
     {
         return m_contents.groupName;

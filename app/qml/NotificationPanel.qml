@@ -193,7 +193,8 @@ Kirigami.ScrollablePage {
 
                             Kirigami.SelectableLabel {
                                 text: listitem.model.notitext
-                                visible: text.length > 0
+                                textFormat: TextEdit.RichText
+                                visible: listitem.model.notitext.length > 0
                                 wrapMode: TextEdit.Wrap
                                 Layout.fillWidth: true
                             }
