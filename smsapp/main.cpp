@@ -149,9 +149,9 @@ int main(int argc, char *argv[])
         parser.parse(args);
 
         data.m_initialMessage = parser.value(QStringLiteral("message"));
-        data.setDeviceId(parser.value(QStringLiteral("device")));
-
-        Q_EMIT data.deviceIdChanged();
+        if (parser.isSet(QStringLiteral("device"))) {
+            data.setDeviceId(parser.value(QStringLiteral("device")));
+        }
         Q_EMIT data.initialMessageChanged();
 
         raiseWindow(window);
