@@ -84,8 +84,10 @@ ShareInputDevicesPlugin::ShareInputDevicesPlugin(QObject *parent, const QVariant
             packet.set(pressed ? u"singlehold"_s : u"singlerelease"_s, true);
         } else if (button == BTN_RIGHT && pressed) {
             packet.set(u"rightclick"_s, true);
-        } else if (button == BTN_MIDDLE) {
+        } else if (button == BTN_MIDDLE && pressed) {
             packet.set(u"middleclick"_s, true);
+        } else {
+            return;
         }
         sendPacket(packet);
     });
