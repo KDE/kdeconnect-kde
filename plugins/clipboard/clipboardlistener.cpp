@@ -17,8 +17,6 @@
 #include <QStringLiteral>
 #include <QUrl>
 #include <QVariant>
-#include <QtCore>
-#include <QtWidgets/qapplication.h>
 
 QVariant ClipboardListener::currentContent()
 {

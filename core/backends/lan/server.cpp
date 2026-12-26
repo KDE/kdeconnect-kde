@@ -6,12 +6,8 @@
 
 #include "server.h"
 
-#include "kdeconnectconfig.h"
-#include "lanlinkprovider.h"
-
+#include <QDebug>
 #include <QNetworkProxy>
-#include <QSslError>
-#include <QSslKey>
 #include <QSslSocket>
 
 Server::Server(QObject *parent)

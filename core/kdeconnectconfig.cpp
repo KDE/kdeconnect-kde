@@ -8,16 +8,13 @@
 
 #include <KLocalizedString>
 
-#include <QCoreApplication>
 #include <QDebug>
 #include <QDir>
 #include <QFile>
-#include <QFileInfo>
 #include <QHostInfo>
 #include <QSettings>
 #include <QSslCertificate>
 #include <QStandardPaths>
-#include <QThread>
 #include <QUuid>
 
 #include "core_debug.h"

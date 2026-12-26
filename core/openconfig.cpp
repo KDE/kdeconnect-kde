@@ -21,8 +21,6 @@ void OpenConfig::openConfiguration(const QString &deviceId, const QString &plugi
 {
     QStringList args;
 
-    QString argument;
-
     if (!deviceId.isEmpty()) {
         args << QStringLiteral("--device");
         args << deviceId;

@@ -10,7 +10,6 @@
 #include <QDebug>
 #include <QNetworkAccessManager>
 #include <QPointer>
-#include <QProcess>
 
 #include "core_debug.h"
 #include "dbushelper.h"

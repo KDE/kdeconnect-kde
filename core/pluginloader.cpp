@@ -8,13 +8,10 @@
 
 #include <KPluginFactory>
 #include <KPluginMetaData>
-#include <QPluginLoader>
-#include <QStaticPlugin>
 #include <QVector>
 
 #include "core_debug.h"
 #include "device.h"
-#include "kdeconnectconfig.h"
 #include "kdeconnectplugin.h"
 
 PluginLoader *PluginLoader::instance()

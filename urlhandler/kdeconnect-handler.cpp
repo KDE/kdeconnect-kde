@@ -4,21 +4,17 @@
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
  */
 
-#include <QAbstractButton>
-#include <QAbstractListModel>
 #include <QApplication>
-#include <QComboBox>
 #include <QCommandLineParser>
+#include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDialog>
-#include <QFileDialog>
+#include <QDir>
 #include <QIcon>
 #include <QListWidget>
 #include <QMessageBox>
 #include <QQuickStyle>
-#include <QTextStream>
 #include <QUrl>
-#include <QtContainerFwd>
 
 #include <KAboutData>
 #include <KColorSchemeManager>
@@ -27,8 +23,6 @@
 #include <KIconTheme>
 #include <KLocalizedString>
 #include <KUrlRequester>
-
-#include <dbushelper.h>
 
 #include "dbusinterfaces/dbushelpers.h"
 #include "kdeconnect-version.h"
@@ -41,10 +35,6 @@ enum class HandlerMode {
     SingleArg,
     MultiArg,
 };
-
-/**
- * Show only devices that can be shared to
- */
 
 int main(int argc, char **argv)
 {
@@ -188,7 +178,6 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    QString failed;
     for (const auto &url : toSend) {
         const int currentDeviceIndex = uidialog.devicePicker->currentIndex();
         if (!url.isEmpty() && currentDeviceIndex >= 0) {

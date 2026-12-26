@@ -13,7 +13,6 @@
 #include <QDebug>
 #include <QFileInfo>
 #include <QNetworkAccessManager>
-#include <qalgorithms.h>
 
 #include <KFileUtils>
 #include <KLocalizedString>

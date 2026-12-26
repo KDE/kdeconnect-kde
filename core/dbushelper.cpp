@@ -13,15 +13,10 @@
 #include <QProcess>
 #include <QRegularExpression>
 #include <QStandardPaths>
-#include <QUrl>
-
-#include "kdeconnectconfig.h"
 
 #ifdef Q_OS_MACOS
-#include <KLocalizedString>
-#include <QRegularExpression>
 #include <QRegularExpressionMatch>
-#include <QStandardPaths>
+#include <QTextStream>
 #include <QThread>
 #endif
 
