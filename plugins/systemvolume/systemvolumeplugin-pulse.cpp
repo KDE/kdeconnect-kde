@@ -27,6 +27,8 @@ SystemvolumePlugin::SystemvolumePlugin(QObject *parent, const QVariantList &args
     : KdeConnectPlugin(parent, args)
     , sinksMap()
 {
+    connect(PulseAudioQt::Context::instance(), &PulseAudioQt::Context::sinkAdded, this, &SystemvolumePlugin::sendSinkList);
+    connect(PulseAudioQt::Context::instance(), &PulseAudioQt::Context::sinkRemoved, this, &SystemvolumePlugin::sendSinkList);
 }
 
 void SystemvolumePlugin::receivePacket(const NetworkPacket &np)
@@ -121,14 +123,6 @@ void SystemvolumePlugin::sendSinkList()
 
 void SystemvolumePlugin::connected()
 {
-    connect(PulseAudioQt::Context::instance(), &PulseAudioQt::Context::sinkAdded, this, [this] {
-        sendSinkList();
-    });
-
-    connect(PulseAudioQt::Context::instance(), &PulseAudioQt::Context::sinkRemoved, this, [this] {
-        sendSinkList();
-    });
-
     // Send the initial sink list. Despite the name, this function also recreates the sink map
     sendSinkList();
 }
