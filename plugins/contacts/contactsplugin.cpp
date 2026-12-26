@@ -12,6 +12,7 @@
 #include <QDir>
 #include <QFile>
 #include <QIODevice>
+#include <QSet>
 
 #include <core/device.h>
 
@@ -64,9 +65,13 @@ bool ContactsPlugin::handleResponseUIDsTimestamps(const NetworkPacket &np)
     QDir vcardsDir(vcardsPath);
     const QString dir = QDir::cleanPath(vcardsDir.absolutePath());
 
-    // Get a list of all file info in this directory
+    // Get the paths of all the vcards in this directory
     // Clean out IDs returned from the remote. Anything leftover should be deleted
-    QFileInfoList localVCards = vcardsDir.entryInfoList({QStringLiteral("*.vcard"), QStringLiteral("*.vcf")});
+    QSet<QString> localVCards;
+    const QStringList localFileNames = vcardsDir.entryList({QStringLiteral("*.vcard"), QStringLiteral("*.vcf")});
+    for (const QString &fileName : localFileNames) {
+        localVCards.insert(QDir::cleanPath(vcardsDir.absoluteFilePath(fileName)));
+    }
 
     const QStringList &uIDs = np.get<QStringList>(QStringLiteral("uids"));
 
@@ -89,8 +94,7 @@ bool ContactsPlugin::handleResponseUIDsTimestamps(const NetworkPacket &np)
         }
 
         // Remove this file from the list of known files
-        QFileInfo fileInfo(vcardFile);
-        localVCards.removeOne(fileInfo);
+        localVCards.remove(filename);
 
         // Check if the vcard needs to be updated
         if (!vcardFile.open(QIODevice::ReadOnly)) {
@@ -119,9 +123,8 @@ bool ContactsPlugin::handleResponseUIDsTimestamps(const NetworkPacket &np)
     }
 
     // Delete all locally-known files which were not reported by the remote device
-    for (const QFileInfo &unknownFile : localVCards) {
-        QFile toDelete(unknownFile.filePath());
-        toDelete.remove();
+    for (const QString &unknownFile : std::as_const(localVCards)) {
+        QFile::remove(unknownFile);
     }
 
     sendRequestWithIDs(PACKET_TYPE_CONTACTS_REQUEST_VCARDS_BY_UIDS, uIDsToUpdate);
