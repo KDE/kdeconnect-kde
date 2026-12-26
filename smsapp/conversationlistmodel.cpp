@@ -210,7 +210,7 @@ void ConversationListModel::createRowFromMessage(const ConversationMessage &mess
             // Craft a somewhat-descriptive string, like "pdf file"
             displayBody = i18nc("Used as a text placeholder when the most-recent message is an arbitrary attachment, resulting in something like \"pdf file\"",
                                 "%1 file",
-                                mimeType.right(mimeType.indexOf(QStringLiteral("/"))));
+                                mimeType.section(QLatin1Char('/'), 1));
         }
     }
 
