@@ -65,6 +65,8 @@ public:
     QDir pluginConfigDir(const QString &deviceId, const QString &pluginName); // Used by KdeConnectPluginConfig
 
 private:
+    Q_DISABLE_COPY(KdeConnectConfig)
+
     KdeConnectConfig();
 
     void loadOrGeneratePrivateKeyAndCertificate(const QString &keyPath, const QString &certPath);

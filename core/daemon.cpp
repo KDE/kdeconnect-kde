@@ -69,7 +69,7 @@ void Daemon::init()
 
     qCDebug(KDECONNECT_CORE) << "DBus registration complete";
 
-    auto configInstance = KdeConnectConfig::instance();
+    auto &configInstance = KdeConnectConfig::instance();
     const auto disabledLinkProviders = configInstance.disabledLinkProviders();
 
     qCDebug(KDECONNECT_CORE) << "Constructing Backends";
@@ -150,7 +150,7 @@ QSet<LinkProvider *> Daemon::getLinkProviders() const
 
 QStringList Daemon::linkProviders() const
 {
-    auto configInstance = KdeConnectConfig::instance();
+    auto &configInstance = KdeConnectConfig::instance();
     const auto disabledLinkProviders = configInstance.disabledLinkProviders();
     QStringList returnValue;
 
@@ -173,7 +173,7 @@ void Daemon::setLinkProviderState(const QString &linkProviderName, bool enabled)
 {
     qCDebug(KDECONNECT_CORE) << "setLinkProviderState called" << linkProviderName << enabled;
 
-    KdeConnectConfig configInstance = KdeConnectConfig::instance();
+    auto &configInstance = KdeConnectConfig::instance();
     LinkProvider *providerByName = nullptr;
     const auto allLinkProviders = getLinkProviders();
     for (LinkProvider *provider : allLinkProviders) {
