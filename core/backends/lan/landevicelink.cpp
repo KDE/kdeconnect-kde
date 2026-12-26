@@ -61,16 +61,7 @@ QHostAddress LanDeviceLink::hostAddress() const
     if (!m_socket) {
         return QHostAddress::Null;
     }
-    QHostAddress addr = m_socket->peerAddress();
-    if (addr.protocol() == QAbstractSocket::IPv6Protocol) {
-        bool success;
-        QHostAddress convertedAddr = QHostAddress(addr.toIPv4Address(&success));
-        if (success) {
-            qCDebug(KDECONNECT_CORE) << "Converting IPv6" << addr << "to IPv4" << convertedAddr;
-            addr = convertedAddr;
-        }
-    }
-    return addr;
+    return LanLinkProvider::normalizeAddress(m_socket->peerAddress());
 }
 
 bool LanDeviceLink::sendPacket(NetworkPacket &np)

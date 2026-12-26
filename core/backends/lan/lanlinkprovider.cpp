@@ -298,16 +298,7 @@ void LanLinkProvider::udpBroadcastReceived()
 // We discovered a device (via mDNS or UDP broadcast) and want to connect to it.
 void LanLinkProvider::deviceDiscovered(const QHostAddress &address, int port, const QString &deviceId, int protocolVersion)
 {
-    QHostAddress connectAddress = address;
-    if (address.protocol() == QAbstractSocket::IPv6Protocol) {
-        bool success;
-        // Handle ::ffff: addresses
-        const QHostAddress convertedAddress(address.toIPv4Address(&success));
-        if (success) {
-            qCDebug(KDECONNECT_CORE) << "Converting IPv6" << address << "to IPv4" << convertedAddress;
-            connectAddress = convertedAddress;
-        }
-    }
+    const QHostAddress connectAddress = normalizeAddress(address);
 
     if (protocolVersion < 8) {
         qCWarning(KDECONNECT_CORE) << "LanLinkProvider/encrypted: Ignoring device" << deviceId << "using too old protocol version" << protocolVersion;
@@ -604,12 +595,16 @@ static bool rateLimit(Map &lastConnectionTime, qint64 &lastCleanup, const Key &k
     return false;
 }
 
-bool LanLinkProvider::rateLimitByIp(const QHostAddress &address)
+QHostAddress LanLinkProvider::normalizeAddress(const QHostAddress &address)
 {
-    // Normalize IPv4-mapped IPv6 addresses (eg: from dual-stack sockets) so they match their IPv4 form
     bool isIPv4;
     const quint32 ipv4 = address.toIPv4Address(&isIPv4);
-    return rateLimit(m_lastConnectionTimeByIp, m_lastConnectionTimeByIpCleanup, isIPv4 ? QHostAddress(ipv4) : address);
+    return isIPv4 ? QHostAddress(ipv4) : address;
+}
+
+bool LanLinkProvider::rateLimitByIp(const QHostAddress &address)
+{
+    return rateLimit(m_lastConnectionTimeByIp, m_lastConnectionTimeByIpCleanup, normalizeAddress(address));
 }
 
 bool LanLinkProvider::rateLimitByDeviceId(const QString &deviceId)

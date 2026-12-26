@@ -57,6 +57,11 @@ public:
     static void configureSocket(QSslSocket *socket);
     static void enableKeepAlive(QSslSocket *socket);
 
+    /**
+     * Converts IPv4-mapped IPv6 addresses (eg: from dual-stack sockets) to their IPv4 form, and returns any other address as is
+     */
+    static QHostAddress normalizeAddress(const QHostAddress &address);
+
 #ifdef BUILD_TESTING
     // Must be called before onStart()
     void testSetLoopbackAddress(const QHostAddress &address)
