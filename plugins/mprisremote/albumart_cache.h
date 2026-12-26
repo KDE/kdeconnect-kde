@@ -11,7 +11,6 @@
 #include <QCache>
 #include <QDir>
 #include <QObject>
-#include <QReadWriteLock>
 #include <QSharedPointer>
 #include <optional>
 
@@ -93,7 +92,6 @@ private:
     using Index = QCache<QString, IndexItem>;
     QDir m_cacheDir;
     Index m_cachedFiles;
-    QReadWriteLock m_cacheLock;
 };
 
 #endif // ALBUMARTCACHE_H

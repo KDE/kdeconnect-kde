@@ -7,7 +7,6 @@
 #include "albumart_cache.h"
 
 #include <QDir>
-#include <QReadLocker>
 #include <QStandardPaths>
 
 #include "filetransferjob.h"
@@ -53,7 +52,6 @@ AlbumArtCache::IndexItem AlbumArtCache::getAlbumArt(const QString &remoteUrl, Mp
         // Can't fetch an empty remoteUrl. Do we want to add a separate status for this?
         return IndexItem{IndexItem::FAILED};
     }
-    QReadLocker locker{&instance()->m_cacheLock};
     IndexItem *item = instance()->m_cachedFiles.object(remoteUrl);
     if (item != nullptr) {
         if (item->fetchStatus == IndexItem::SUCCESS) {
@@ -90,17 +88,14 @@ void AlbumArtCache::handleAlbumArt(const NetworkPacket &np)
     }
     auto player = np.get<QString>(QStringLiteral("player"));
     // TODO: Track in-flight requests and reject if not present
-    {
-        QReadLocker locker{&instance()->m_cacheLock};
-        auto *entry = m_cachedFiles.object(remoteUrl);
-        if (entry != nullptr) {
-            if (entry->fetchStatus == IndexItem::SUCCESS) {
-                qCDebug(KDECONNECT_PLUGIN_MPRISREMOTE) << "Cache hit" << entry->file->localPath.fileName() << "for" << remoteUrl;
-                Q_EMIT albumArtFetched(player, remoteUrl, entry->file);
-                return;
-            } else {
-                // fetch again
-            }
+    auto *entry = m_cachedFiles.object(remoteUrl);
+    if (entry != nullptr) {
+        if (entry->fetchStatus == IndexItem::SUCCESS) {
+            qCDebug(KDECONNECT_PLUGIN_MPRISREMOTE) << "Cache hit" << entry->file->localPath.fileName() << "for" << remoteUrl;
+            Q_EMIT albumArtFetched(player, remoteUrl, entry->file);
+            return;
+        } else {
+            // fetch again
         }
     }
     if (!np.hasPayload()) {
@@ -121,7 +116,6 @@ void AlbumArtCache::handleAlbumArt(const NetworkPacket &np)
         qCDebug(KDECONNECT_PLUGIN_MPRISREMOTE) << "Finished art transfer! from" << remoteUrl << "to" << localUrl << "size" << fileSize;
         auto *indexItem = new IndexItem{localUrl};
         auto localPath = indexItem->file;
-        QWriteLocker locker{&instance()->m_cacheLock};
         m_cachedFiles.insert(remoteUrl, indexItem, fileSize);
         if (!QFile{localUrl.toLocalFile()}.exists()) {
             qCWarning(KDECONNECT_PLUGIN_MPRISREMOTE) << "File doesn't exist" << localUrl;
