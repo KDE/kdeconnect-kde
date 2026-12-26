@@ -586,6 +586,23 @@ static mdns_record_t createMdnsRecord(const Announcer::AnnouncedInfo &self,
     return answer;
 }
 
+// Creates the additional records to send along an answer: the given ones (skipping addresses we don't have) and all the TXT records
+static QVector<mdns_record_t>
+createAdditionalRecords(const Announcer::AnnouncedInfo &self, const struct sockaddr *fromAddress, std::initializer_list<mdns_record_type_t> recordTypes)
+{
+    QVector<mdns_record_t> additional;
+    for (mdns_record_type_t recordType : recordTypes) {
+        if ((recordType == MDNS_RECORDTYPE_A && self.addressesV4.empty()) || (recordType == MDNS_RECORDTYPE_AAAA && self.addressesV6.empty())) {
+            continue;
+        }
+        additional.append(createMdnsRecord(self, recordType, fromAddress));
+    }
+    for (auto txtIterator = self.txtRecords.cbegin(); txtIterator != self.txtRecords.cend(); txtIterator++) {
+        additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_TXT, nullptr, txtIterator));
+    }
+    return additional;
+}
+
 // Callback handling questions incoming on service sockets
 static int service_callback(int sock,
                             const struct sockaddr *from,
@@ -619,184 +636,57 @@ static int service_callback(int sock,
     mdns_string_t nameMdnsString = mdns_string_extract(data, size, &name_offset, nameBuffer, sizeof(nameBuffer));
     QByteArray name = QByteArray(nameMdnsString.str, nameMdnsString.length);
 
+    auto sendAnswer = [&](const mdns_record_t &answer, const QVector<mdns_record_t> &additional = {}) {
+        if (rclass & MDNS_UNICAST_RESPONSE) {
+            return mdns_query_answer_unicast(sock,
+                                             from,
+                                             addrlen,
+                                             sendbuffer,
+                                             sizeof(sendbuffer),
+                                             query_id,
+                                             (mdns_record_type_t)record_type,
+                                             nameMdnsString.str,
+                                             nameMdnsString.length,
+                                             answer,
+                                             nullptr,
+                                             0,
+                                             additional.constData(),
+                                             additional.length());
+        }
+        return mdns_query_answer_multicast(sock, sendbuffer, sizeof(sendbuffer), answer, nullptr, 0, additional.constData(), additional.length());
+    };
+
     int ret = 0;
 
     if (name == dnsSdName) {
         if ((record_type == MDNS_RECORDTYPE_PTR) || (record_type == MDNS_RECORDTYPE_ANY)) {
             // The PTR query was for the DNS-SD domain, send answer with a PTR record for the service name we advertise.
-
-            mdns_record_t answer = createMdnsRecord(self, MDNS_RECORDTYPE_PTR);
-
-            uint16_t unicast = (rclass & MDNS_UNICAST_RESPONSE);
-            if (unicast) {
-                ret = mdns_query_answer_unicast(sock,
-                                                from,
-                                                addrlen,
-                                                sendbuffer,
-                                                sizeof(sendbuffer),
-                                                query_id,
-                                                (mdns_record_type_t)record_type,
-                                                nameMdnsString.str,
-                                                nameMdnsString.length,
-                                                answer,
-                                                nullptr,
-                                                0,
-                                                nullptr,
-                                                0);
-            } else {
-                ret = mdns_query_answer_multicast(sock, sendbuffer, sizeof(sendbuffer), answer, nullptr, 0, nullptr, 0);
-            }
+            ret = sendAnswer(createMdnsRecord(self, MDNS_RECORDTYPE_PTR));
         }
     } else if (name == self.serviceType) {
         if ((record_type == MDNS_RECORDTYPE_PTR) || (record_type == MDNS_RECORDTYPE_ANY)) {
             // The PTR query was for our service, answer a PTR record reverse mapping the queried service name
             // to our service instance name and add additional records containing the SRV record mapping the
             // service instance name to our qualified hostname and port, as well as any IPv4/IPv6 and TXT records
-
-            mdns_record_t answer = createMdnsRecord(self, MDNS_RECORDTYPE_PTR);
-
-            QVector<mdns_record_t> additional;
-            additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_SRV));
-            if (!self.addressesV4.empty()) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_A, from));
-            }
-            if (!self.addressesV6.empty()) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_AAAA, from));
-            }
-
-            for (auto txtIterator = self.txtRecords.cbegin(); txtIterator != self.txtRecords.cend(); txtIterator++) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_TXT, nullptr, txtIterator));
-            }
-
-            uint16_t unicast = (rclass & MDNS_UNICAST_RESPONSE);
-            if (unicast) {
-                ret = mdns_query_answer_unicast(sock,
-                                                from,
-                                                addrlen,
-                                                sendbuffer,
-                                                sizeof(sendbuffer),
-                                                query_id,
-                                                (mdns_record_type_t)record_type,
-                                                nameMdnsString.str,
-                                                nameMdnsString.length,
-                                                answer,
-                                                nullptr,
-                                                0,
-                                                additional.constData(),
-                                                additional.length());
-            } else {
-                ret = mdns_query_answer_multicast(sock, sendbuffer, sizeof(sendbuffer), answer, nullptr, 0, additional.constData(), additional.length());
-            }
+            ret = sendAnswer(createMdnsRecord(self, MDNS_RECORDTYPE_PTR),
+                             createAdditionalRecords(self, from, {MDNS_RECORDTYPE_SRV, MDNS_RECORDTYPE_A, MDNS_RECORDTYPE_AAAA}));
         }
     } else if (name == self.serviceInstance) {
         if ((record_type == MDNS_RECORDTYPE_SRV) || (record_type == MDNS_RECORDTYPE_ANY)) {
             // The SRV query was for our service instance, answer a SRV record mapping the service
             // instance name to our qualified hostname (typically "<hostname>.local.") and port, as
             // well as any IPv4/IPv6 address for the hostname as A/AAAA records and TXT records
-
-            mdns_record_t answer = createMdnsRecord(self, MDNS_RECORDTYPE_SRV);
-
-            QVector<mdns_record_t> additional;
-            if (!self.addressesV4.empty()) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_A, from));
-            }
-            if (!self.addressesV6.empty()) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_AAAA, from));
-            }
-
-            for (auto txtIterator = self.txtRecords.cbegin(); txtIterator != self.txtRecords.cend(); txtIterator++) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_TXT, nullptr, txtIterator));
-            }
-
-            uint16_t unicast = (rclass & MDNS_UNICAST_RESPONSE);
-            if (unicast) {
-                ret = mdns_query_answer_unicast(sock,
-                                                from,
-                                                addrlen,
-                                                sendbuffer,
-                                                sizeof(sendbuffer),
-                                                query_id,
-                                                (mdns_record_type_t)record_type,
-                                                nameMdnsString.str,
-                                                nameMdnsString.length,
-                                                answer,
-                                                nullptr,
-                                                0,
-                                                additional.constData(),
-                                                additional.length());
-            } else {
-                ret = mdns_query_answer_multicast(sock, sendbuffer, sizeof(sendbuffer), answer, nullptr, 0, additional.constData(), additional.length());
-            }
+            ret = sendAnswer(createMdnsRecord(self, MDNS_RECORDTYPE_SRV), createAdditionalRecords(self, from, {MDNS_RECORDTYPE_A, MDNS_RECORDTYPE_AAAA}));
         }
     } else if (name == self.hostname) {
         if (((record_type == MDNS_RECORDTYPE_A) || (record_type == MDNS_RECORDTYPE_ANY)) && !self.addressesV4.empty()) {
             // The A query was for our qualified hostname and we have an IPv4 address, answer with an A
             // record mapping the hostname to an IPv4 address, as well as an AAAA record and TXT records
-
-            mdns_record_t answer = createMdnsRecord(self, MDNS_RECORDTYPE_A, from);
-
-            QVector<mdns_record_t> additional;
-            if (!self.addressesV6.empty()) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_AAAA, from));
-            }
-
-            for (auto txtIterator = self.txtRecords.cbegin(); txtIterator != self.txtRecords.cend(); txtIterator++) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_TXT, nullptr, txtIterator));
-            }
-
-            uint16_t unicast = (rclass & MDNS_UNICAST_RESPONSE);
-            if (unicast) {
-                ret = mdns_query_answer_unicast(sock,
-                                                from,
-                                                addrlen,
-                                                sendbuffer,
-                                                sizeof(sendbuffer),
-                                                query_id,
-                                                (mdns_record_type_t)record_type,
-                                                nameMdnsString.str,
-                                                nameMdnsString.length,
-                                                answer,
-                                                nullptr,
-                                                0,
-                                                additional.constData(),
-                                                additional.length());
-            } else {
-                ret = mdns_query_answer_multicast(sock, sendbuffer, sizeof(sendbuffer), answer, nullptr, 0, additional.constData(), additional.length());
-            }
+            ret = sendAnswer(createMdnsRecord(self, MDNS_RECORDTYPE_A, from), createAdditionalRecords(self, from, {MDNS_RECORDTYPE_AAAA}));
         } else if (((record_type == MDNS_RECORDTYPE_AAAA) || (record_type == MDNS_RECORDTYPE_ANY)) && !self.addressesV6.empty()) {
             // The AAAA query was for our qualified hostname and we have an IPv6 address, answer with an AAAA
-            // record mapping the hostname to an IPv4 address, as well as an A record and TXT records
-
-            mdns_record_t answer = createMdnsRecord(self, MDNS_RECORDTYPE_AAAA, from);
-
-            QVector<mdns_record_t> additional;
-            if (!self.addressesV4.empty()) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_A, from));
-            }
-
-            for (auto txtIterator = self.txtRecords.cbegin(); txtIterator != self.txtRecords.cend(); txtIterator++) {
-                additional.append(createMdnsRecord(self, MDNS_RECORDTYPE_TXT, nullptr, txtIterator));
-            }
-
-            uint16_t unicast = (rclass & MDNS_UNICAST_RESPONSE);
-            if (unicast) {
-                ret = mdns_query_answer_unicast(sock,
-                                                from,
-                                                addrlen,
-                                                sendbuffer,
-                                                sizeof(sendbuffer),
-                                                query_id,
-                                                (mdns_record_type_t)record_type,
-                                                nameMdnsString.str,
-                                                nameMdnsString.length,
-                                                answer,
-                                                nullptr,
-                                                0,
-                                                additional.constData(),
-                                                additional.length());
-            } else {
-                ret = mdns_query_answer_multicast(sock, sendbuffer, sizeof(sendbuffer), answer, nullptr, 0, additional.constData(), additional.length());
-            }
+            // record mapping the hostname to an IPv6 address, as well as an A record and TXT records
+            ret = sendAnswer(createMdnsRecord(self, MDNS_RECORDTYPE_AAAA, from), createAdditionalRecords(self, from, {MDNS_RECORDTYPE_A}));
         }
     } // else request is not for me
     if (ret < 0) {
