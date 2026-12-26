@@ -494,16 +494,10 @@ QString Device::encryptionInfo() const
     QString result;
     const QCryptographicHash::Algorithm digestAlgorithm = QCryptographicHash::Algorithm::Sha256;
 
-    QString localChecksum = QString::fromLatin1(KdeConnectConfig::instance().certificate().digest(digestAlgorithm).toHex());
-    for (int i = 2; i < localChecksum.size(); i += 3) {
-        localChecksum.insert(i, QLatin1Char(':')); // Improve readability
-    }
+    const QString localChecksum = QString::fromLatin1(KdeConnectConfig::instance().certificate().digest(digestAlgorithm).toHex(':'));
     result += i18n("SHA256 fingerprint of your device certificate is: %1\n", localChecksum);
 
-    QString remoteChecksum = QString::fromLatin1(certificate().digest(digestAlgorithm).toHex());
-    for (int i = 2; i < remoteChecksum.size(); i += 3) {
-        remoteChecksum.insert(i, QLatin1Char(':')); // Improve readability
-    }
+    const QString remoteChecksum = QString::fromLatin1(certificate().digest(digestAlgorithm).toHex(':'));
     result += i18n("SHA256 fingerprint of remote device certificate is: %1\n", remoteChecksum);
 
     result += i18n("Protocol version: %1\n", d->m_deviceInfo.protocolVersion);
