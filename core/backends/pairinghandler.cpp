@@ -47,13 +47,13 @@ void PairingHandler::packetReceived(const NetworkPacket &np)
             Q_EMIT unpaired();
             [[fallthrough]]; // Treat as unpaired from here
         case PairState::NotPaired:
-            m_pairingTimestamp = np.get<long>(QStringLiteral("timestamp"), -1L);
-            if (m_pairingTimestamp == -1L) {
+            m_pairingTimestamp = np.get<qint64>(QStringLiteral("timestamp"), -1);
+            if (m_pairingTimestamp == -1) {
                 qCWarning(KDECONNECT_CORE) << "Ignoring pairing request without timestamp";
                 return;
             }
-            long currentTimestamp = QDateTime::currentDateTime().toSecsSinceEpoch();
-            if (abs(m_pairingTimestamp - currentTimestamp) > ALLOWED_TIMESTAMP_TIME_DIFFERENCE_SECONDS) {
+            const qint64 currentTimestamp = QDateTime::currentDateTime().toSecsSinceEpoch();
+            if (qAbs(m_pairingTimestamp - currentTimestamp) > ALLOWED_TIMESTAMP_TIME_DIFFERENCE_SECONDS) {
                 Q_EMIT pairingFailed(i18n("Device clocks are out of sync"));
                 return;
             }

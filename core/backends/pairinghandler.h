@@ -46,7 +46,7 @@ private:
     void pairingDone();
 
     QTimer m_pairingTimeout;
-    long m_pairingTimestamp;
+    qint64 m_pairingTimestamp;
 
     Device *m_device;
     PairState m_pairState;
