@@ -38,9 +38,6 @@
 
 K_PLUGIN_CLASS_WITH_JSON(RunCommandPlugin, "kdeconnect_runcommand.json")
 
-QMetaObject::Connection stderrConn;
-QMetaObject::Connection stdoutConn;
-
 RunCommandPlugin::RunCommandPlugin(QObject *parent, const QVariantList &args)
     : KdeConnectPlugin(parent, args)
 {
@@ -96,10 +93,10 @@ void RunCommandPlugin::startCommand(const NetworkPacket &np)
 #endif
     process->setProcessChannelMode(QProcess::SeparateChannels);
 
-    stderrConn = connect(process, &QProcess::readyReadStandardError, this, [this, currentId] {
+    connect(process, &QProcess::readyReadStandardError, this, [this, currentId] {
         onProcessReadyReadState(currentId, true);
     });
-    stderrConn = connect(process, &QProcess::readyReadStandardOutput, this, [this, currentId] {
+    connect(process, &QProcess::readyReadStandardOutput, this, [this, currentId] {
         onProcessReadyReadState(currentId, false);
     });
     connect(process, &QProcess::finished, this, [this, currentId](int exitCode, QProcess::ExitStatus exitStatus) {
