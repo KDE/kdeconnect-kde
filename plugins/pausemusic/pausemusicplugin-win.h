@@ -38,6 +38,7 @@ public:
 private:
     void updatePlayersList();
     bool updateSinksList();
+    void releaseSinksList();
 
     bool valid;
     IMMDeviceEnumerator *deviceEnumerator;

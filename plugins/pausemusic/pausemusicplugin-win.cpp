@@ -27,9 +27,17 @@ PauseMusicPlugin::PauseMusicPlugin(QObject *parent, const QVariantList &args)
     }
 }
 
+void PauseMusicPlugin::releaseSinksList()
+{
+    for (IAudioEndpointVolume *sink : std::as_const(sinksList)) {
+        sink->Release();
+    }
+    sinksList.clear();
+}
+
 bool PauseMusicPlugin::updateSinksList()
 {
-    sinksList.clear();
+    releaseSinksList();
     if (!valid)
         return false;
 
@@ -60,7 +68,8 @@ bool PauseMusicPlugin::updateSinksList()
 
         deviceProperties->GetValue(PKEY_Device_FriendlyName, &deviceProperty);
         name = QString::fromWCharArray(deviceProperty.pwszVal);
-        // PropVariantClear(&deviceProperty);
+        PropVariantClear(&deviceProperty);
+        deviceProperties->Release();
 
         hr = device->Activate(__uuidof(IAudioEndpointVolume), CLSCTX_ALL, NULL, (void **)&endpoint);
         if (hr != S_OK) {
@@ -71,9 +80,10 @@ bool PauseMusicPlugin::updateSinksList()
             continue;
         }
 
-        // Register Callback
         if (!sinksList.contains(name)) {
             sinksList[name] = endpoint;
+        } else {
+            endpoint->Release();
         }
         device->Release();
     }
@@ -103,6 +113,12 @@ void PauseMusicPlugin::updatePlayersList()
 
 PauseMusicPlugin::~PauseMusicPlugin()
 {
+    // Everything has to be released before calling CoUninitialize
+    playersList.clear();
+    releaseSinksList();
+    if (valid) {
+        deviceEnumerator->Release();
+    }
     CoUninitialize();
 }
 
