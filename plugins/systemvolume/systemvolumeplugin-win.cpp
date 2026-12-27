@@ -57,9 +57,9 @@ public:
         if (IID_IUnknown == riid) {
             AddRef();
             *ppvInterface = (IUnknown *)this;
-        } else if (__uuidof(IMMNotificationClient) == riid) {
+        } else if (__uuidof(IAudioEndpointVolumeCallback) == riid) {
             AddRef();
-            *ppvInterface = (IMMNotificationClient *)this;
+            *ppvInterface = (IAudioEndpointVolumeCallback *)this;
         } else {
             *ppvInterface = NULL;
             return E_NOINTERFACE;
