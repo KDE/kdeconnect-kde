@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-19 00:46+0000\n"
+"POT-Creation-Date: 2026-12-27 03:02+0000\n"
 "PO-Revision-Date: 2026-03-09 10:44+0100\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -112,7 +112,7 @@ msgctxt "Label, for a list of items like files or urls"
 msgid "Shared content:"
 msgstr "Contento compartite:"
 
-#: kdeconnect-handler.cpp:201
+#: kdeconnect-handler.cpp:205
 #, kde-format
 msgid "Couldn't share %1"
 msgstr "Non pote impartir %1"

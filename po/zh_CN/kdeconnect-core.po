@@ -157,10 +157,9 @@ msgid "Could not store certificate file: %1"
 msgstr "无法保存证书文件：%1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "KDE Connect 启动失败"
+msgstr "KDE Connect 需要您的权限"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -171,8 +170,10 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"要从其他设备控制这台 Mac，请将 KDE Connect 添加到“系统与应用程序保护覆盖”列表"
+"中，并选择“覆盖系统保护”。"
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "打开设置"
