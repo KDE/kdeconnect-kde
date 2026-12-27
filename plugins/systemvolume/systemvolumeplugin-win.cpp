@@ -431,8 +431,10 @@ void SystemvolumePlugin::receivePacket(const NetworkPacket &np)
                 IMMDevice *defaultDevice = nullptr;
                 deviceEnumerator->GetDefaultAudioEndpoint(eRender, eMultimedia, &defaultDevice);
                 LPWSTR defaultId = NULL;
-                defaultDevice->GetId(&defaultId);
-                defaultDevice->Release();
+                if (defaultDevice) {
+                    defaultDevice->GetId(&defaultId);
+                    defaultDevice->Release();
+                }
                 // get current sink's device ID
                 QString qDefaultId = QString::fromWCharArray(defaultId);
                 CoTaskMemFree(defaultId);
