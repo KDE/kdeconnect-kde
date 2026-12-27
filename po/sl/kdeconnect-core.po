@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 15:18+0000\n"
+"POT-Creation-Date: 2026-12-26 20:27+0000\n"
 "PO-Revision-Date: 2026-12-24 07:14+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -23,22 +23,22 @@ msgstr ""
 msgid "Couldn't find an available port"
 msgstr "Ni mogoče najti na voljo prostih vrat"
 
-#: backends/lan/compositeuploadjob.cpp:112
+#: backends/lan/compositeuploadjob.cpp:116
 #, kde-format
 msgid "Failed to send packet to %1"
 msgstr "Pošiljanje paketa za %1 ni uspelo"
 
-#: backends/lan/compositeuploadjob.cpp:304
+#: backends/lan/compositeuploadjob.cpp:309
 #, kde-format
 msgid "Timeout waiting for receiver to connect"
 msgstr "Časovna omejitev čakanja na povezavo sprejemnika"
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "Sending to %1"
 msgstr "Pošiljanje k %1"
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "File"
 msgstr "Datoteka"
@@ -105,27 +105,27 @@ msgctxt "The destination of a file operation"
 msgid "Destination"
 msgstr "Cilj"
 
-#: device.cpp:505
+#: device.cpp:498
 #, kde-format
 msgid "SHA256 fingerprint of your device certificate is: %1\n"
 msgstr "Prstni odtis potrdila SHA256 vaše naprave je: %1\n"
 
-#: device.cpp:511
+#: device.cpp:501
 #, kde-format
 msgid "SHA256 fingerprint of remote device certificate is: %1\n"
 msgstr "Prstni odtis potrdila SHA256 oddaljene naprave je: %1\n"
 
-#: device.cpp:513
+#: device.cpp:503
 #, kde-format
 msgid "Protocol version: %1\n"
 msgstr "Protokol različice: %1\n"
 
-#: filetransferjob.cpp:55
+#: filetransferjob.cpp:54
 #, kde-format
 msgid "Filename already present"
 msgstr "Ime datoteke je že uporabljeno"
 
-#: filetransferjob.cpp:71
+#: filetransferjob.cpp:70
 #, kde-format
 msgid "Could not create destination file: %1"
 msgstr "Ciljne datoteke ni bilo mogoče ustvariti: %1"
@@ -135,27 +135,27 @@ msgstr "Ciljne datoteke ni bilo mogoče ustvariti: %1"
 msgid "Received incomplete file from: %1"
 msgstr "Prejeta nepopolna datoteka od: %1"
 
-#: kdeconnectconfig.cpp:433 kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:430 kdeconnectconfig.cpp:464
 #, kde-format
 msgid "KDE Connect failed to start"
 msgstr "KDE Connect se ni zagnal"
 
-#: kdeconnectconfig.cpp:433
+#: kdeconnectconfig.cpp:430
 #, kde-format
 msgid "Could not generate the private key."
 msgstr "Ni bilo mogoče generirati zasebnega ključa."
 
-#: kdeconnectconfig.cpp:452
+#: kdeconnectconfig.cpp:449
 #, kde-format
 msgid "Could not store private key file: %1"
 msgstr "Datoteke zasebnega ključa ni bilo mogoče shraniti: %1"
 
-#: kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:464
 #, kde-format
 msgid "Could not generate the device certificate."
 msgstr "Ni bilo mogoče generirati potrdila za napravo."
 
-#: kdeconnectconfig.cpp:483
+#: kdeconnectconfig.cpp:480
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "Datoteke potrdila ni bilo mogoče shraniti: %1"

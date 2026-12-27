@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:58+0000\n"
+"POT-Creation-Date: 2026-12-27 01:03+0000\n"
 "PO-Revision-Date: 2026-11-11 22:59+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -101,9 +101,7 @@ msgstr "Воспроизвести"
 msgid "Remote lock successful"
 msgstr "Удалённая блокировка выполнена успешно"
 
-#: lockdevice/lockdeviceplugin-win.cpp:61
-#: lockdevice/lockdeviceplugin-win.cpp:62 lockdevice/lockdeviceplugin.cpp:92
-#: lockdevice/lockdeviceplugin.cpp:94
+#: lockdevice/lockdeviceplugin-win.cpp:63 lockdevice/lockdeviceplugin.cpp:92
 #, kde-format
 msgid "Remote lock failed"
 msgstr "Сбой удалённой блокировки"
@@ -375,29 +373,29 @@ msgstr ""
 "Этот шаблон применяется к сводной информации и, если выбрано выше, к телу "
 "уведомлений."
 
-#: sftp/mounter.cpp:164
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "Не удалось запустить sshfs."
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "Процесс sshfs аварийно завершился"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "Неизвестная ошибка в sshfs"
 
-#: sftp/mounter.cpp:183
+#: sftp/mounter.cpp:187
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr ""
 "Ошибка при обращении к файловой системе, процесс sshfs завершился с кодом "
 "возврата %0"
 
-#: sftp/mounter.cpp:192
+#: sftp/mounter.cpp:196
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "Не удалось подключить файловую систему: устройство не отвечает."
@@ -533,19 +531,19 @@ msgstr "Пропущенный вызов от %1"
 msgid "Mute Call"
 msgstr "Выключить звук звонка"
 
-#: virtualmonitor/virtualmonitorplugin.cpp:184
+#: virtualmonitor/virtualmonitorplugin.cpp:190
 #, kde-format
 msgid "Remote device does not have a VNC or RDP client (eg. krdc) installed."
 msgstr ""
 "На удалённом устройстве не установлено приложение, обеспечивающее поддержку "
 "VNC или RDP (например, krdc)."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:187
+#: virtualmonitor/virtualmonitorplugin.cpp:193
 #, kde-format
 msgid "The krdp package is required on the local device."
 msgstr "На это устройство необходимо установить пакет krdp."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:190
+#: virtualmonitor/virtualmonitorplugin.cpp:196
 #, kde-format
 msgid "Cannot start a request without a resolution"
 msgstr "Невозможно начать запрос без указания разрешения."

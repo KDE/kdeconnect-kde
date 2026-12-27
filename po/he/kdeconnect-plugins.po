@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:58+0000\n"
+"POT-Creation-Date: 2026-12-27 01:03+0000\n"
 "PO-Revision-Date: 2026-07-28 08:47+0300\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
@@ -97,9 +97,7 @@ msgstr "נגינה"
 msgid "Remote lock successful"
 msgstr "הנעילה המרוחקת הצליחה"
 
-#: lockdevice/lockdeviceplugin-win.cpp:61
-#: lockdevice/lockdeviceplugin-win.cpp:62 lockdevice/lockdeviceplugin.cpp:92
-#: lockdevice/lockdeviceplugin.cpp:94
+#: lockdevice/lockdeviceplugin-win.cpp:63 lockdevice/lockdeviceplugin.cpp:92
 #, kde-format
 msgid "Remote lock failed"
 msgstr "נעילה מרוחקת נכשלה"
@@ -368,27 +366,27 @@ msgstr ""
 "ביטוי רגולרי שמסנן אילו התראות לא תישלחנה.\n"
 "הביטוי יחול על הכותרת, ואם נבחר למעלה, גם על תוכן ההתראה."
 
-#: sftp/mounter.cpp:164
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "הפעלת sshfs נכשלה"
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "התהליך sshfs קרס"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "שגיאה לא ידועה ב־sshfs"
 
-#: sftp/mounter.cpp:183
+#: sftp/mounter.cpp:187
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "שגיאה בגישה למערכת הקבצים. sshfs סיים עם קוד השגיאה %0"
 
-#: sftp/mounter.cpp:192
+#: sftp/mounter.cpp:196
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "עיגון מערכת הקבצים נכשל: המכשיר לא מגיב"
@@ -524,17 +522,17 @@ msgstr "שיחה שלא נענתה מאת %1"
 msgid "Mute Call"
 msgstr "השתקת שיחה"
 
-#: virtualmonitor/virtualmonitorplugin.cpp:184
+#: virtualmonitor/virtualmonitorplugin.cpp:190
 #, kde-format
 msgid "Remote device does not have a VNC or RDP client (eg. krdc) installed."
 msgstr "במכשיר המרוחק לא מותקן לקוח VNC או RDP (למשל: krdc)."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:187
+#: virtualmonitor/virtualmonitorplugin.cpp:193
 #, kde-format
 msgid "The krdp package is required on the local device."
 msgstr "חבילת krdp נחוצה במכשיר המקומי."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:190
+#: virtualmonitor/virtualmonitorplugin.cpp:196
 #, kde-format
 msgid "Cannot start a request without a resolution"
 msgstr "לא ניתן להתחיל בקשה בלי רזולוציה"

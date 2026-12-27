@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:58+0000\n"
+"POT-Creation-Date: 2026-12-27 01:03+0000\n"
 "PO-Revision-Date: 2024-12-20 21:51+0530\n"
 "Last-Translator: kali <skkalwar999@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -95,9 +95,7 @@ msgstr ""
 msgid "Remote lock successful"
 msgstr "दूरस्थ ताला सफल"
 
-#: lockdevice/lockdeviceplugin-win.cpp:61
-#: lockdevice/lockdeviceplugin-win.cpp:62 lockdevice/lockdeviceplugin.cpp:92
-#: lockdevice/lockdeviceplugin.cpp:94
+#: lockdevice/lockdeviceplugin-win.cpp:63 lockdevice/lockdeviceplugin.cpp:92
 #, kde-format
 msgid "Remote lock failed"
 msgstr "दूरस्थं ताला विफलम् अभवत्"
@@ -386,27 +384,27 @@ msgstr ""
 "काः सूचनाः न प्रेषणीयाः इति परिभाषितं नियमितव्यञ्जनम्।\n"
 "एतत् प्रतिरूपं सारांशस्य उपरि, यदि उपरि चयनितं तर्हि सूचनानां निकायस्य कृते प्रयुक्तं भवति ।"
 
-#: sftp/mounter.cpp:164
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "sshfs आरभ्यतुं असफलम्"
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "sshfs प्रक्रिया दुर्घटना अभवत्"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "sshfs इत्यत्र अज्ञातदोषः"
 
-#: sftp/mounter.cpp:183
+#: sftp/mounter.cpp:187
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "सञ्चिकातन्त्रं अभिगत्य त्रुटिः । sshfs %0 निर्गमनसङ्केतेन समाप्तम्"
 
-#: sftp/mounter.cpp:192
+#: sftp/mounter.cpp:196
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "सञ्चिकातन्त्रं माउण्ट् कर्तुं असफलम्: यन्त्रं प्रतिक्रियां न ददाति"
@@ -545,17 +543,17 @@ msgstr "%1 तः गम्यमानः आह्वानः"
 msgid "Mute Call"
 msgstr "मूक आह्वान"
 
-#: virtualmonitor/virtualmonitorplugin.cpp:184
+#: virtualmonitor/virtualmonitorplugin.cpp:190
 #, kde-format
 msgid "Remote device does not have a VNC or RDP client (eg. krdc) installed."
 msgstr ""
 
-#: virtualmonitor/virtualmonitorplugin.cpp:187
+#: virtualmonitor/virtualmonitorplugin.cpp:193
 #, kde-format
 msgid "The krdp package is required on the local device."
 msgstr ""
 
-#: virtualmonitor/virtualmonitorplugin.cpp:190
+#: virtualmonitor/virtualmonitorplugin.cpp:196
 #, kde-format
 msgid "Cannot start a request without a resolution"
 msgstr ""

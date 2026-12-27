@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 15:18+0000\n"
+"POT-Creation-Date: 2026-12-26 20:27+0000\n"
 "PO-Revision-Date: 2026-12-24 05:29+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -23,22 +23,22 @@ msgstr ""
 msgid "Couldn't find an available port"
 msgstr "ხელმისაწვდომი პორტის მოძებნის შეცდომა"
 
-#: backends/lan/compositeuploadjob.cpp:112
+#: backends/lan/compositeuploadjob.cpp:116
 #, kde-format
 msgid "Failed to send packet to %1"
 msgstr "%1-თან პაკეტების გაგზავნის შეცდომა"
 
-#: backends/lan/compositeuploadjob.cpp:304
+#: backends/lan/compositeuploadjob.cpp:309
 #, kde-format
 msgid "Timeout waiting for receiver to connect"
 msgstr "მიმღების დაკავშირების მოლოდინის ვადა ამოიწურა"
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "Sending to %1"
 msgstr "%1-თან გაგზავნა"
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "File"
 msgstr "ფაილი"
@@ -103,27 +103,27 @@ msgctxt "The destination of a file operation"
 msgid "Destination"
 msgstr "დანიშნულება"
 
-#: device.cpp:505
+#: device.cpp:498
 #, kde-format
 msgid "SHA256 fingerprint of your device certificate is: %1\n"
 msgstr "თქვენი მოწყობილობის სერტიფიკატის SHA256 ანაბეჭდია: %1\n"
 
-#: device.cpp:511
+#: device.cpp:501
 #, kde-format
 msgid "SHA256 fingerprint of remote device certificate is: %1\n"
 msgstr "დაშორებული მოწყობილობის სერტიფიკატის SHA256 ანაბეჭდია: %1\n"
 
-#: device.cpp:513
+#: device.cpp:503
 #, kde-format
 msgid "Protocol version: %1\n"
 msgstr "პროკოლის ვერსია: %1\n"
 
-#: filetransferjob.cpp:55
+#: filetransferjob.cpp:54
 #, kde-format
 msgid "Filename already present"
 msgstr "ფაილის სახელი უკვე არსებობს"
 
-#: filetransferjob.cpp:71
+#: filetransferjob.cpp:70
 #, kde-format
 msgid "Could not create destination file: %1"
 msgstr "სამიზნე ფაილის შექმნა ვერ მოხერხდა: %1"
@@ -133,27 +133,27 @@ msgstr "სამიზნე ფაილის შექმნა ვერ �
 msgid "Received incomplete file from: %1"
 msgstr "მიღებულია დაუსრულებელი ფაილი წყაროდან: %1"
 
-#: kdeconnectconfig.cpp:433 kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:430 kdeconnectconfig.cpp:464
 #, kde-format
 msgid "KDE Connect failed to start"
 msgstr "KDE Connect-ის გაშვების შეცდომა"
 
-#: kdeconnectconfig.cpp:433
+#: kdeconnectconfig.cpp:430
 #, kde-format
 msgid "Could not generate the private key."
 msgstr "პირადი გასაღების გენერაციის შეცდომა."
 
-#: kdeconnectconfig.cpp:452
+#: kdeconnectconfig.cpp:449
 #, kde-format
 msgid "Could not store private key file: %1"
 msgstr "პირადი გასაღების დამახსოვრების შეცდომა: %1"
 
-#: kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:464
 #, kde-format
 msgid "Could not generate the device certificate."
 msgstr "მოწყობილობის სერტიფიკატის გენერაციის შეცდომა."
 
-#: kdeconnectconfig.cpp:483
+#: kdeconnectconfig.cpp:480
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "სერტიფიკატის ფაილის დამახსოვრების შეცდომა: %1"

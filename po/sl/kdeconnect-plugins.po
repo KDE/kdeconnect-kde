@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:58+0000\n"
+"POT-Creation-Date: 2026-12-27 01:03+0000\n"
 "PO-Revision-Date: 2026-07-27 07:14+0200\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -96,9 +96,7 @@ msgstr "Predvajaj"
 msgid "Remote lock successful"
 msgstr "Oddaljeni zaklep uspešen"
 
-#: lockdevice/lockdeviceplugin-win.cpp:61
-#: lockdevice/lockdeviceplugin-win.cpp:62 lockdevice/lockdeviceplugin.cpp:92
-#: lockdevice/lockdeviceplugin.cpp:94
+#: lockdevice/lockdeviceplugin-win.cpp:63 lockdevice/lockdeviceplugin.cpp:92
 #, kde-format
 msgid "Remote lock failed"
 msgstr "Oddaljeni zaklep ni uspel"
@@ -368,27 +366,27 @@ msgstr ""
 "Ta vzorec se uporablja za povzetek in, če je izbran zgoraj, telo telesa "
 "obvestil."
 
-#: sftp/mounter.cpp:164
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "Zagon sshfs ni uspel"
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "proces sshfs je izpadel"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "Neznana napaka pri sshfs"
 
-#: sftp/mounter.cpp:183
+#: sftp/mounter.cpp:187
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "Napaka pri dostopu do sistema datotek. sshfs končal z izhodno kodo %0"
 
-#: sftp/mounter.cpp:192
+#: sftp/mounter.cpp:196
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "Priklop sistema datotek ni uspel: naprava se ne odziva"
@@ -524,17 +522,17 @@ msgstr "Zgrešeni klic od %1"
 msgid "Mute Call"
 msgstr "Klic brez zvoka"
 
-#: virtualmonitor/virtualmonitorplugin.cpp:184
+#: virtualmonitor/virtualmonitorplugin.cpp:190
 #, kde-format
 msgid "Remote device does not have a VNC or RDP client (eg. krdc) installed."
 msgstr "Oddaljena naprava nima nameščenega odjemalca VNC ali RDP (npr. krdc)."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:187
+#: virtualmonitor/virtualmonitorplugin.cpp:193
 #, kde-format
 msgid "The krdp package is required on the local device."
 msgstr "Na lokalni napravi je potreben paket krdp."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:190
+#: virtualmonitor/virtualmonitorplugin.cpp:196
 #, kde-format
 msgid "Cannot start a request without a resolution"
 msgstr "Zahteve ni mogoče začeti brez ločljivosti"

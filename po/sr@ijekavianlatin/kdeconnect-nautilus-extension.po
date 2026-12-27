@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:51+0000\n"
+"POT-Creation-Date: 2026-12-26 20:27+0000\n"
 "PO-Revision-Date: 2026-11-16 12:41+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "X-Text-Markup: kde4\n"
 "X-Environment: kde\n"
 
-#: kdeconnect-share.py:105
+#: kdeconnect-share.py:104
 #, python-format
 msgid "Send to %s via KDE Connect"
 msgstr "Pošalji na %s preko KDE‑konekcije"
 
-#: kdeconnect-share.py:112
+#: kdeconnect-share.py:111
 msgid "Send via KDE Connect"
 msgstr "Pošalji preko KDE‑konekcije"

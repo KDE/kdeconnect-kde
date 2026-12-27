@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 15:18+0000\n"
+"POT-Creation-Date: 2026-12-26 20:27+0000\n"
 "PO-Revision-Date: 2026-06-01 16:38+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -23,22 +23,22 @@ msgstr ""
 msgid "Couldn't find an available port"
 msgstr "Tókst ekki að finna tiltækt tengi"
 
-#: backends/lan/compositeuploadjob.cpp:112
+#: backends/lan/compositeuploadjob.cpp:116
 #, kde-format
 msgid "Failed to send packet to %1"
 msgstr "Mistókst að senda pakka til %1"
 
-#: backends/lan/compositeuploadjob.cpp:304
+#: backends/lan/compositeuploadjob.cpp:309
 #, kde-format
 msgid "Timeout waiting for receiver to connect"
 msgstr "Of löng bið eftir að móttakari tengist"
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "Sending to %1"
 msgstr "Sendi til %1"
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "File"
 msgstr "Skrá"
@@ -104,27 +104,27 @@ msgctxt "The destination of a file operation"
 msgid "Destination"
 msgstr "Áfangastaður"
 
-#: device.cpp:505
+#: device.cpp:498
 #, kde-format
 msgid "SHA256 fingerprint of your device certificate is: %1\n"
 msgstr "SHA256-fingrafar á vottorði tækisins þíns er: %1\n"
 
-#: device.cpp:511
+#: device.cpp:501
 #, kde-format
 msgid "SHA256 fingerprint of remote device certificate is: %1\n"
 msgstr "SHA256-fingrafar á vottorði fjartengda tækisins er: %1\n"
 
-#: device.cpp:513
+#: device.cpp:503
 #, kde-format
 msgid "Protocol version: %1\n"
 msgstr "Útgáfa samskiptastaðals: %1\n"
 
-#: filetransferjob.cpp:55
+#: filetransferjob.cpp:54
 #, kde-format
 msgid "Filename already present"
 msgstr "Skráarheiti er þegar til staðar"
 
-#: filetransferjob.cpp:71
+#: filetransferjob.cpp:70
 #, fuzzy, kde-format
 #| msgid "Could not store certificate file: %1"
 msgid "Could not create destination file: %1"
@@ -135,27 +135,27 @@ msgstr "Tókst ekki að geyma vottorðsskrá: %1"
 msgid "Received incomplete file from: %1"
 msgstr "Tók við ófullgerðri skrá frá: %1"
 
-#: kdeconnectconfig.cpp:433 kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:430 kdeconnectconfig.cpp:464
 #, kde-format
 msgid "KDE Connect failed to start"
 msgstr "Tókst ekki að ræsa KDE Connect"
 
-#: kdeconnectconfig.cpp:433
+#: kdeconnectconfig.cpp:430
 #, kde-format
 msgid "Could not generate the private key."
 msgstr "Gat ekki myndað einkalykil."
 
-#: kdeconnectconfig.cpp:452
+#: kdeconnectconfig.cpp:449
 #, kde-format
 msgid "Could not store private key file: %1"
 msgstr "Tókst ekki að geyma einkalykilsskrá: %1"
 
-#: kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:464
 #, kde-format
 msgid "Could not generate the device certificate."
 msgstr "Gat ekki útbúið vottorð tækis."
 
-#: kdeconnectconfig.cpp:483
+#: kdeconnectconfig.cpp:480
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "Tókst ekki að geyma vottorðsskrá: %1"

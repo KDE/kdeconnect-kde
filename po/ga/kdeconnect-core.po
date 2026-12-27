@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 15:18+0000\n"
+"POT-Creation-Date: 2026-12-26 20:27+0000\n"
 "PO-Revision-Date: 2026-02-03 18:38+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>\n"
 "Language-Team: Irish Gaelic <kde-i18n-doc@kde.org>\n"
@@ -23,22 +23,22 @@ msgstr ""
 msgid "Couldn't find an available port"
 msgstr "Níorbh fhéidir port atá ar fáil a aimsiú"
 
-#: backends/lan/compositeuploadjob.cpp:112
+#: backends/lan/compositeuploadjob.cpp:116
 #, kde-format
 msgid "Failed to send packet to %1"
 msgstr "Theip ar an bpacáiste a sheoladh chuig %1"
 
-#: backends/lan/compositeuploadjob.cpp:304
+#: backends/lan/compositeuploadjob.cpp:309
 #, kde-format
 msgid "Timeout waiting for receiver to connect"
 msgstr ""
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "Sending to %1"
 msgstr "Ag seoladh chuig %1"
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "File"
 msgstr "Comhad"
@@ -107,27 +107,27 @@ msgctxt "The destination of a file operation"
 msgid "Destination"
 msgstr "Ceann Scríbe"
 
-#: device.cpp:505
+#: device.cpp:498
 #, kde-format
 msgid "SHA256 fingerprint of your device certificate is: %1\n"
 msgstr "Is é méarloirg SHA256 theastas do ghléis: %1\n"
 
-#: device.cpp:511
+#: device.cpp:501
 #, kde-format
 msgid "SHA256 fingerprint of remote device certificate is: %1\n"
 msgstr "Is é méarloirg SHA256 teastas gléis iargúlta: %1\n"
 
-#: device.cpp:513
+#: device.cpp:503
 #, kde-format
 msgid "Protocol version: %1\n"
 msgstr "Leagan prótacail: %1\n"
 
-#: filetransferjob.cpp:55
+#: filetransferjob.cpp:54
 #, kde-format
 msgid "Filename already present"
 msgstr "Ainm comhaid ann cheana féin"
 
-#: filetransferjob.cpp:71
+#: filetransferjob.cpp:70
 #, fuzzy, kde-format
 #| msgid "Could not store certificate file: %1"
 msgid "Could not create destination file: %1"
@@ -138,27 +138,27 @@ msgstr "Níorbh fhéidir comhad teastais a stóráil: %1"
 msgid "Received incomplete file from: %1"
 msgstr "Fuarthas comhad neamhiomlán ó: %1"
 
-#: kdeconnectconfig.cpp:433 kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:430 kdeconnectconfig.cpp:464
 #, kde-format
 msgid "KDE Connect failed to start"
 msgstr "Theip ar thosú KDE Connect"
 
-#: kdeconnectconfig.cpp:433
+#: kdeconnectconfig.cpp:430
 #, kde-format
 msgid "Could not generate the private key."
 msgstr "Níorbh fhéidir an eochair phríobháideach a ghiniúint."
 
-#: kdeconnectconfig.cpp:452
+#: kdeconnectconfig.cpp:449
 #, kde-format
 msgid "Could not store private key file: %1"
 msgstr "Níorbh fhéidir comhad eochrach príobháideach a stóráil: %1"
 
-#: kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:464
 #, kde-format
 msgid "Could not generate the device certificate."
 msgstr "Níorbh fhéidir an deimhniú gléis a ghiniúint."
 
-#: kdeconnectconfig.cpp:483
+#: kdeconnectconfig.cpp:480
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "Níorbh fhéidir comhad teastais a stóráil: %1"

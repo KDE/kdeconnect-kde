@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:58+0000\n"
+"POT-Creation-Date: 2026-12-27 01:03+0000\n"
 "PO-Revision-Date: 2026-12-21 21:41+0100\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -99,9 +99,7 @@ msgstr "Abspielen"
 msgid "Remote lock successful"
 msgstr "Fernsperre erfolgreich"
 
-#: lockdevice/lockdeviceplugin-win.cpp:61
-#: lockdevice/lockdeviceplugin-win.cpp:62 lockdevice/lockdeviceplugin.cpp:92
-#: lockdevice/lockdeviceplugin.cpp:94
+#: lockdevice/lockdeviceplugin-win.cpp:63 lockdevice/lockdeviceplugin.cpp:92
 #, kde-format
 msgid "Remote lock failed"
 msgstr "Fernsperre fehlgeschlagen"
@@ -373,29 +371,29 @@ msgstr ""
 "Dieses Muster wird auf die Zusammenfassung und, wenn oben ausgewählt, den "
 "Textkörper von Benachrichtigungen angewendet."
 
-#: sftp/mounter.cpp:164
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "Start von „sshfs“ ist fehlgeschlagen"
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "„sshfs“-Prozess abgestürzt"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "Unbekannter „sshfs“-Fehler"
 
-#: sftp/mounter.cpp:183
+#: sftp/mounter.cpp:187
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr ""
 "Fehler beim Zugriff auf das Dateisystem, „sshfs“ wurde mit dem Rückgabewert "
 "%0 beendet"
 
-#: sftp/mounter.cpp:192
+#: sftp/mounter.cpp:196
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "Fehler beim Einhängen des Dateisystems: Das Gerät antwortet nicht"
@@ -532,18 +530,18 @@ msgstr "Verpasster Anruf von %1"
 msgid "Mute Call"
 msgstr "Anruf stummschalten"
 
-#: virtualmonitor/virtualmonitorplugin.cpp:184
+#: virtualmonitor/virtualmonitorplugin.cpp:190
 #, kde-format
 msgid "Remote device does not have a VNC or RDP client (eg. krdc) installed."
 msgstr ""
 "Auf dem fernen Gerät ist kein VNC- oder RDP-Client (z. B. krdc) installiert."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:187
+#: virtualmonitor/virtualmonitorplugin.cpp:193
 #, kde-format
 msgid "The krdp package is required on the local device."
 msgstr "Das Paket „krdc“ ist auf dem lokalen Gerät erforderlich."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:190
+#: virtualmonitor/virtualmonitorplugin.cpp:196
 #, kde-format
 msgid "Cannot start a request without a resolution"
 msgstr "Ohne Auflösung kann keine Anforderung begonnen werden"

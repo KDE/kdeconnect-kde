@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-core\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 15:18+0000\n"
+"POT-Creation-Date: 2026-12-26 20:27+0000\n"
 "PO-Revision-Date: 2026-09-15 14:29+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -25,22 +25,22 @@ msgstr ""
 msgid "Couldn't find an available port"
 msgstr "找不到任何可用的連接埠"
 
-#: backends/lan/compositeuploadjob.cpp:112
+#: backends/lan/compositeuploadjob.cpp:116
 #, kde-format
 msgid "Failed to send packet to %1"
 msgstr "無法傳送封包到 %1"
 
-#: backends/lan/compositeuploadjob.cpp:304
+#: backends/lan/compositeuploadjob.cpp:309
 #, kde-format
 msgid "Timeout waiting for receiver to connect"
 msgstr "等待接收者連線時逾時"
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "Sending to %1"
 msgstr "正在傳送到 %1"
 
-#: backends/lan/compositeuploadjob.cpp:357
+#: backends/lan/compositeuploadjob.cpp:362
 #, kde-format
 msgid "File"
 msgstr "檔案"
@@ -104,27 +104,27 @@ msgctxt "The destination of a file operation"
 msgid "Destination"
 msgstr "目的地"
 
-#: device.cpp:505
+#: device.cpp:498
 #, kde-format
 msgid "SHA256 fingerprint of your device certificate is: %1\n"
 msgstr "本機裝置憑證的 SHA256 指紋是：%1\n"
 
-#: device.cpp:511
+#: device.cpp:501
 #, kde-format
 msgid "SHA256 fingerprint of remote device certificate is: %1\n"
 msgstr "遠端裝置憑證的 SHA256 指紋是：%1\n"
 
-#: device.cpp:513
+#: device.cpp:503
 #, kde-format
 msgid "Protocol version: %1\n"
 msgstr "協定版本：%1\n"
 
-#: filetransferjob.cpp:55
+#: filetransferjob.cpp:54
 #, kde-format
 msgid "Filename already present"
 msgstr "檔案名稱已存在"
 
-#: filetransferjob.cpp:71
+#: filetransferjob.cpp:70
 #, kde-format
 msgid "Could not create destination file: %1"
 msgstr "無法建立目標檔案：%1"
@@ -134,27 +134,27 @@ msgstr "無法建立目標檔案：%1"
 msgid "Received incomplete file from: %1"
 msgstr "已從該位置接收到不完全檔案：%1"
 
-#: kdeconnectconfig.cpp:433 kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:430 kdeconnectconfig.cpp:464
 #, kde-format
 msgid "KDE Connect failed to start"
 msgstr "KDE Connect 無法執行"
 
-#: kdeconnectconfig.cpp:433
+#: kdeconnectconfig.cpp:430
 #, kde-format
 msgid "Could not generate the private key."
 msgstr "無法產生私鑰。"
 
-#: kdeconnectconfig.cpp:452
+#: kdeconnectconfig.cpp:449
 #, kde-format
 msgid "Could not store private key file: %1"
 msgstr "無法儲存私鑰檔案：%1"
 
-#: kdeconnectconfig.cpp:467
+#: kdeconnectconfig.cpp:464
 #, kde-format
 msgid "Could not generate the device certificate."
 msgstr "無法產生裝置憑證。"
 
-#: kdeconnectconfig.cpp:483
+#: kdeconnectconfig.cpp:480
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "無法儲存憑證檔案：%1"

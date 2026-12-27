@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:51+0000\n"
+"POT-Creation-Date: 2026-12-26 20:27+0000\n"
 "PO-Revision-Date: 2024-04-22 21:50+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-i18n-doc@kde.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 24.02.2\n"
 
-#: kdeconnect-share.py:105
+#: kdeconnect-share.py:104
 #, python-format
 msgid "Send to %s via KDE Connect"
 msgstr "கே.டீ.யீ. கனெக்ட் மூலம் %s-க்கு அனுப்பு"
 
-#: kdeconnect-share.py:112
+#: kdeconnect-share.py:111
 msgid "Send via KDE Connect"
 msgstr "கே.டீ.யீ. கனெக்ட் மூலம் அனுப்பு"

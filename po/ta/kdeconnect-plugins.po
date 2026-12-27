@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:58+0000\n"
+"POT-Creation-Date: 2026-12-27 01:03+0000\n"
 "PO-Revision-Date: 2026-05-10 16:40+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -95,9 +95,7 @@ msgstr "வாசி"
 msgid "Remote lock successful"
 msgstr "தொலை பூட்டல் வெற்றியடைந்த‍து"
 
-#: lockdevice/lockdeviceplugin-win.cpp:61
-#: lockdevice/lockdeviceplugin-win.cpp:62 lockdevice/lockdeviceplugin.cpp:92
-#: lockdevice/lockdeviceplugin.cpp:94
+#: lockdevice/lockdeviceplugin-win.cpp:63 lockdevice/lockdeviceplugin.cpp:92
 #, kde-format
 msgid "Remote lock failed"
 msgstr "தொலை பூட்டல் தோல்வியடைந்த‍து"
@@ -368,27 +366,27 @@ msgstr ""
 "இச்சுருங்குறித்தொடர், தலைப்பிற்கு (மற்றும் மேலே குறிக்கப்பட்டிருந்தால், உடற்பகுதிக்கு), "
 "பொருந்த வேண்டும்."
 
-#: sftp/mounter.cpp:164
+#: sftp/mounter.cpp:168
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "sshfs தனைத் துவக்கு முடியவில்லை"
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:172
 #, kde-format
 msgid "sshfs process crashed"
 msgstr "sshfs பணி முறிவடைந்தது"
 
-#: sftp/mounter.cpp:172
+#: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "sshfs-இல் தெரியாத சிக்கல்"
 
-#: sftp/mounter.cpp:183
+#: sftp/mounter.cpp:187
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "கோப்பு முறைமையை அணுகுவதில் சிக்கல். %0 எனும் நிலையுடன் sshfs நின்றது."
 
-#: sftp/mounter.cpp:192
+#: sftp/mounter.cpp:196
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "கோப்பு முறைமையை ஏற்ற முடியவில்லை: சாதனம் பதிலளிக்கவில்லை"
@@ -526,17 +524,17 @@ msgstr "%1 தனிலிருந்தான தவறிய அழைப்�
 msgid "Mute Call"
 msgstr "மணியை ஒலியடக்கு"
 
-#: virtualmonitor/virtualmonitorplugin.cpp:184
+#: virtualmonitor/virtualmonitorplugin.cpp:190
 #, kde-format
 msgid "Remote device does not have a VNC or RDP client (eg. krdc) installed."
 msgstr "தொலை சாதனத்தில் VNC நிரலோ RDP நிரலோ (எ.கா. krdc) இல்லை."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:187
+#: virtualmonitor/virtualmonitorplugin.cpp:193
 #, kde-format
 msgid "The krdp package is required on the local device."
 msgstr "இந்த சாதனத்தில் krdp நிறுவப்பட்டிருக்க வேண்டும்."
 
-#: virtualmonitor/virtualmonitorplugin.cpp:190
+#: virtualmonitor/virtualmonitorplugin.cpp:196
 #, kde-format
 msgid "Cannot start a request without a resolution"
 msgstr "பகுதிறனை குறிப்பிடாமல் கோரிக்கையிட முடியாது"

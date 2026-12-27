@@ -506,6 +506,3 @@ msgstr "KDE Connect iOS 应用"
 #, kde-format
 msgid "App Store"
 msgstr "Арр Store"
-
-#~ msgid "Send Ping"
-#~ msgstr "发送 Ping"

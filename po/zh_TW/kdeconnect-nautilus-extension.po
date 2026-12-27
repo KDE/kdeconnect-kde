@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:51+0000\n"
+"POT-Creation-Date: 2026-12-26 20:27+0000\n"
 "PO-Revision-Date: 2024-11-28 16:39+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -21,11 +21,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 24.08.3\n"
 
-#: kdeconnect-share.py:105
+#: kdeconnect-share.py:104
 #, python-format
 msgid "Send to %s via KDE Connect"
 msgstr "使用 KDE Connect 傳送至 %s"
 
-#: kdeconnect-share.py:112
+#: kdeconnect-share.py:111
 msgid "Send via KDE Connect"
 msgstr "使用 KDE Connect 傳送"
