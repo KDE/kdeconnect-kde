@@ -32,6 +32,7 @@ private:
     class CMMNotificationClient;
     class CAudioEndpointVolumeCallback;
 
+    bool comInitialized;
     bool valid;
     IMMDeviceEnumerator *deviceEnumerator;
     CMMNotificationClient *deviceCallback;

@@ -218,7 +218,8 @@ SystemvolumePlugin::SystemvolumePlugin(QObject *parent, const QVariantList &args
     : KdeConnectPlugin(parent, args)
     , sinkList()
 {
-    CoInitialize(nullptr);
+    // Fails if the thread already uses a different concurrency model, and then we must not call CoUninitialize
+    comInitialized = SUCCEEDED(CoInitialize(nullptr));
     deviceEnumerator = nullptr;
     deviceCallback = nullptr;
     HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_INPROC_SERVER, __uuidof(IMMDeviceEnumerator), (LPVOID *)&(deviceEnumerator));
@@ -245,7 +246,9 @@ SystemvolumePlugin::~SystemvolumePlugin()
         deviceEnumerator->Release();
         deviceEnumerator = nullptr;
     }
-    CoUninitialize();
+    if (comInitialized) {
+        CoUninitialize();
+    }
 }
 
 bool SystemvolumePlugin::sendSinkList()

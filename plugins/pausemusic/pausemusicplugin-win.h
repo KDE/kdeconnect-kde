@@ -40,6 +40,7 @@ private:
     bool updateSinksList();
     void releaseSinksList();
 
+    bool comInitialized;
     bool valid;
     IMMDeviceEnumerator *deviceEnumerator;
     QHash<QString, IAudioEndpointVolume *> sinksList;

@@ -17,7 +17,8 @@ K_PLUGIN_CLASS_WITH_JSON(PauseMusicPlugin, "kdeconnect_pausemusic.json")
 PauseMusicPlugin::PauseMusicPlugin(QObject *parent, const QVariantList &args)
     : KdeConnectPlugin(parent, args)
 {
-    CoInitialize(nullptr);
+    // Fails if the thread already uses a different concurrency model, and then we must not call CoUninitialize
+    comInitialized = SUCCEEDED(CoInitialize(nullptr));
     deviceEnumerator = nullptr;
     HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_INPROC_SERVER, __uuidof(IMMDeviceEnumerator), (LPVOID *)&deviceEnumerator);
     valid = (hr == S_OK);
@@ -119,7 +120,9 @@ PauseMusicPlugin::~PauseMusicPlugin()
     if (valid) {
         deviceEnumerator->Release();
     }
-    CoUninitialize();
+    if (comInitialized) {
+        CoUninitialize();
+    }
 }
 
 void PauseMusicPlugin::receivePacket(const NetworkPacket &np)
