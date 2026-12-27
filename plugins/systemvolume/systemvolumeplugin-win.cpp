@@ -245,6 +245,7 @@ SystemvolumePlugin::~SystemvolumePlugin()
         deviceEnumerator->Release();
         deviceEnumerator = nullptr;
     }
+    CoUninitialize();
 }
 
 bool SystemvolumePlugin::sendSinkList()
@@ -268,6 +269,7 @@ bool SystemvolumePlugin::sendSinkList()
 
     if (!deviceCount) {
         qWarning("No audio devices detected");
+        devices->Release();
         return false;
     }
 
@@ -276,6 +278,7 @@ bool SystemvolumePlugin::sendSinkList()
 
     if (!defaultDevice) {
         qWarning("No default audio device detected");
+        devices->Release();
         return false;
     }
 
@@ -307,6 +310,7 @@ bool SystemvolumePlugin::sendSinkList()
         deviceProperties->GetValue(PKEY_Device_DeviceDesc, &deviceProperty);
         desc = QString::fromWCharArray(deviceProperty.pwszVal);
         PropVariantClear(&deviceProperty);
+        deviceProperties->Release();
 
         QJsonObject sinkObject;
         sinkObject.insert(QStringLiteral("name"), name);
@@ -335,14 +339,18 @@ bool SystemvolumePlugin::sendSinkList()
             callback = new CAudioEndpointVolumeCallback(*this, name);
             endpoint->RegisterControlChangeNotify(callback);
             sinkList[name] = qMakePair(endpoint, callback);
+        } else {
+            endpoint->Release();
         }
 
         QString qDeviceId = QString::fromWCharArray(deviceId);
         idToNameMap[qDeviceId] = name;
 
+        CoTaskMemFree(deviceId);
         device->Release();
         array.append(sinkObject);
     }
+    CoTaskMemFree(defaultId);
     devices->Release();
     defaultDevice->Release();
 
@@ -427,6 +435,7 @@ void SystemvolumePlugin::receivePacket(const NetworkPacket &np)
                 defaultDevice->Release();
                 // get current sink's device ID
                 QString qDefaultId = QString::fromWCharArray(defaultId);
+                CoTaskMemFree(defaultId);
                 QString currentDeviceId = idToNameMap.key(name);
                 if (qDefaultId != currentDeviceId) {
                     setDefaultAudioPlaybackDevice(name, np.get<bool>(QStringLiteral("enabled")));
