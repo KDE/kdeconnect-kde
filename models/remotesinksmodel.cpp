@@ -21,7 +21,11 @@ RemoteSinksModel::RemoteSinksModel(QObject *parent)
     QDBusServiceWatcher *watcher =
         new QDBusServiceWatcher(DaemonDbusInterface::activatedService(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, &RemoteSinksModel::refreshSinkList);
-    connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, &RemoteSinksModel::refreshSinkList);
+    connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, [this] {
+        beginResetModel();
+        m_sinkList.clear();
+        endResetModel();
+    });
 }
 
 QHash<int, QByteArray> RemoteSinksModel::roleNames() const
