@@ -164,7 +164,7 @@ void ConversationModel::requestMessages(enum RequestMessageRole role)
         // Maybe the UI is fetching too many entries at once, or maybe the model is not responding,
         // because there are no more messages, or for some other reason.
         // This check is mainly to avoid any potential overflows
-        this->lastRequestedMessageIndex = maxRequestBatchSize;
+        this->lastRequestedMessageIndex = numMessages + maxRequestBatchSize;
         qCDebug(KDECONNECT_SMS_CONVERSATION_MODEL) << "Reached a maximum number of pending messages";
     }
 
