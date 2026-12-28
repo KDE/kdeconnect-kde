@@ -429,7 +429,10 @@ int main(int argc, char **argv)
             return 1;
 
         SftpDbusInterface sftpIface(device);
-        (void)blockOnReply<bool>(sftpIface.startBrowsing());
+        if (!blockOnReply<bool>(sftpIface.startBrowsing())) {
+            QTextStream(stderr) << i18n("error: couldn't send the request to the device") << Qt::endl;
+            return 1;
+        }
 #else
     } else if (parser.isSet(QStringLiteral("mount"))) {
         QString device = getDevice(iface, parser);

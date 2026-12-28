@@ -29,8 +29,7 @@ SftpPlugin::SftpPlugin(QObject *parent, const QVariantList &args)
 bool SftpPlugin::startBrowsing()
 {
     NetworkPacket np(PACKET_TYPE_SFTP_REQUEST, {{QStringLiteral("startBrowsing"), true}});
-    sendPacket(np);
-    return false;
+    return sendPacket(np);
 }
 
 void SftpPlugin::receivePacket(const NetworkPacket &np)
