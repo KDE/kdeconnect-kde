@@ -35,7 +35,14 @@ Kirigami.ApplicationWindow {
 
     Component {
         id: deviceComp
-        DevicePage {}
+        DevicePage {
+            onCurrentDeviceChanged: {
+                if (!currentDevice) {
+                    pageStack.clear();
+                    pageStack.push(Qt.resolvedUrl("WelcomePage.qml"));
+                }
+            }
+        }
     }
 
     function openDevice(deviceId, pluginConfig) {
