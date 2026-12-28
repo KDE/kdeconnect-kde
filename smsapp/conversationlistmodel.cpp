@@ -64,6 +64,7 @@ void ConversationListModel::setDeviceId(const QString &deviceId)
         disconnect(m_conversationsInterface, &DeviceConversationsDbusInterface::conversationUpdated, this, &ConversationListModel::handleConversationUpdated);
         delete m_conversationsInterface;
         m_conversationsInterface = nullptr;
+        m_deviceId.clear();
     }
 
     // This method still gets called *with a valid deviceID* when the device is not connected while the component is setting up
