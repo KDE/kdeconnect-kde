@@ -131,28 +131,35 @@ bool ConnectionMultiplexer::tryParseMessage()
         return false;
     }
 
-    // Don't read out of bounds if the other endpoint sends less data than the message type requires
-    if ((message_type == MESSAGE_READ && message_length < 2) || (message_type == MESSAGE_PROTOCOL_VERSION && message_length < 4)) {
-        qCWarning(KDECONNECT_CORE) << "Received a malformed multiplexer message, closing the connection";
+    const auto rejectMessage = [this](const char *reason) {
+        qCWarning(KDECONNECT_CORE) << "Received a malformed multiplexer message:" << reason << "- closing the connection";
         mSocket->commitTransaction();
         close();
         return false;
-    }
+    };
 
-    Q_ASSERT(receivedProtocolVersion || message_type == MESSAGE_PROTOCOL_VERSION);
+    if (!receivedProtocolVersion && message_type != MESSAGE_PROTOCOL_VERSION) {
+        return rejectMessage("no protocol version received");
+    }
 
     // Parse the different message types
     if (message_type == MESSAGE_OPEN_CHANNEL) {
         // The other endpoint requested us to open a channel
-        Q_ASSERT(message_length == 0);
+        if (message_length != 0) {
+            return rejectMessage("unexpected open channel payload");
+        }
 
         addChannel(message_uuid);
     } else if (message_type == MESSAGE_READ) {
         // The other endpoint has read some data and requests more data
-        Q_ASSERT(message_length == 2);
+        if (message_length != 2) {
+            return rejectMessage("invalid read request length");
+        }
         // Read the number of bytes requested (2 bytes, Big-Endian)
         uint16_t additional_read = qFromBigEndian<uint16_t>(data.data());
-        Q_ASSERT(additional_read > 0);
+        if (additional_read == 0) {
+            return rejectMessage("empty read request");
+        }
 
         // Check if we haven't closed the channel in the meanwhile
         //    (note: different from the user's endpoint of a closed channel, since we might have outstanding buffers)
@@ -169,7 +176,9 @@ bool ConnectionMultiplexer::tryParseMessage()
         }
     } else if (message_type == MESSAGE_WRITE) {
         // The other endpoint has written data into a channel (because we requested it)
-        Q_ASSERT(message_length > 0);
+        if (message_length == 0) {
+            return rejectMessage("empty write");
+        }
 
         // Check if we haven't closed the channel in the meanwhile
         //    (note: different from the user's endpoint of a closed channel, since we might have outstanding buffers)
@@ -177,7 +186,9 @@ bool ConnectionMultiplexer::tryParseMessage()
         if (iter != channels.end() && (*iter)->connected) {
             auto channel = *iter;
 
-            Q_ASSERT(channel->requestedReadAmount >= message_length);
+            if (channel->requestedReadAmount < message_length) {
+                return rejectMessage("more data written than requested");
+            }
 
             // We received some data, so update the buffer and the amount of outstanding read requests
             channel->requestedReadAmount -= message_length;
@@ -190,7 +201,9 @@ bool ConnectionMultiplexer::tryParseMessage()
         }
     } else if (message_type == MESSAGE_CLOSE_CHANNEL) {
         // The other endpoint wants to close a channel
-        Q_ASSERT(message_length == 0);
+        if (message_length != 0) {
+            return rejectMessage("unexpected close channel payload");
+        }
 
         // Check if we haven't closed the channel in the meanwhile
         //    (note: different from the user's endpoint of a closed channel, since we might have outstanding buffers)
@@ -204,16 +217,19 @@ bool ConnectionMultiplexer::tryParseMessage()
         }
     } else if (message_type == MESSAGE_PROTOCOL_VERSION) {
         // Checks for protocol compatibility
+        if (message_length < 4) {
+            return rejectMessage("protocol version too short");
+        }
         // Read the lowest & highest version supported (each 2 bytes, Big-Endian)
         uint16_t lowest_version = qFromBigEndian<uint16_t>(&data.data()[0]);
         uint16_t highest_version = qFromBigEndian<uint16_t>(&data.data()[2]);
 
-        Q_ASSERT(lowest_version == 1);
-        Q_ASSERT(highest_version >= 1);
+        if (lowest_version > 1 || highest_version < 1) {
+            return rejectMessage("unsupported protocol version");
+        }
         receivedProtocolVersion = true;
     } else {
-        // Other message types are not supported
-        Q_ASSERT(false);
+        return rejectMessage("unknown message type");
     }
 
     mSocket->commitTransaction();
