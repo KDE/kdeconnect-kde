@@ -22,6 +22,7 @@ class NotificationsPlugin : public KdeConnectPlugin
 
 public:
     using KdeConnectPlugin::KdeConnectPlugin;
+    ~NotificationsPlugin() override;
 
     void receivePacket(const NetworkPacket &np) override;
     void connected() override;
