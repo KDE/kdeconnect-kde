@@ -40,6 +40,9 @@ void TelephonyPlugin::createNotification(const NetworkPacket &np)
             m_currentCallNotification->close();
         }
         return;
+    } else {
+        qCWarning(KDECONNECT_PLUGIN_TELEPHONY) << "Ignoring unknown event" << event;
+        return;
     }
 
     Q_EMIT callReceived(type, phoneNumber, contactName);
