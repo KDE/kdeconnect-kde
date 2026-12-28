@@ -22,12 +22,6 @@ class FileTransferJob;
 
 class KDECONNECTCORE_EXPORT NetworkPacket
 {
-    Q_GADGET
-    Q_PROPERTY(QString type READ type MEMBER m_type)
-    Q_PROPERTY(QVariantMap body READ body MEMBER m_body)
-    Q_PROPERTY(QVariantMap payloadTransferInfo READ payloadTransferInfo MEMBER m_payloadTransferInfo)
-    Q_PROPERTY(qint64 payloadSize READ payloadSize MEMBER m_payloadSize)
-
 public:
     // TODO: Move this to a more reasonable place for the current protocol version
     const static int s_protocolVersion;

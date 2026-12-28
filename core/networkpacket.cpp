@@ -12,8 +12,6 @@
 #include <QDateTime>
 #include <QDebug>
 #include <QJsonDocument>
-#include <QMetaObject>
-#include <QMetaProperty>
 
 #include "dbushelper.h"
 #include "filetransferjob.h"
@@ -96,5 +94,3 @@ FileTransferJob *NetworkPacket::createPayloadTransferJob(const QUrl &destination
 {
     return new FileTransferJob(this, destination);
 }
-
-#include "moc_networkpacket.cpp"
