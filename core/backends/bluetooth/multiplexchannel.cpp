@@ -8,6 +8,8 @@
 #include "core_debug.h"
 #include "multiplexchannelstate.h"
 
+#include <utility>
+
 MultiplexChannel::MultiplexChannel(QSharedPointer<MultiplexChannelState> state)
     : state{state}
 {
@@ -97,6 +99,20 @@ qint64 MultiplexChannel::writeData(const char *data, qint64 len)
 bool MultiplexChannel::canReadLine() const
 {
     return isReadable() && (QIODevice::canReadLine() || state->read_buffer.contains('\n'));
+}
+
+QByteArray MultiplexChannel::readFullLine()
+{
+    partialLine.append(readLine());
+    if (!partialLine.endsWith('\n')) {
+        return QByteArray();
+    }
+    return std::exchange(partialLine, QByteArray());
+}
+
+qint64 MultiplexChannel::partialLineSize() const
+{
+    return partialLine.size();
 }
 
 bool MultiplexChannel::isSequential() const

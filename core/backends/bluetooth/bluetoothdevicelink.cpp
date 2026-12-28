@@ -11,7 +11,11 @@
 #include "bluetoothuploadjob.h"
 #include "connectionmultiplexer.h"
 #include "core_debug.h"
+#include "kdeconnectconfig.h"
 #include "multiplexchannel.h"
+
+static const int MAX_PACKET_SIZE = 32 * 1024 * 1024;
+static const int MAX_UNPAIRED_PACKET_SIZE = 64 * 1024;
 
 BluetoothDeviceLink::BluetoothDeviceLink(const DeviceInfo &deviceInfo,
                                          BluetoothLinkProvider *parent,
@@ -53,10 +57,15 @@ bool BluetoothDeviceLink::sendPacket(NetworkPacket &np)
 
 void BluetoothDeviceLink::dataReceived()
 {
-    while (mChannel->canReadLine()) {
+    while (true) {
+        QByteArray line = mChannel->readFullLine();
+        if (line.isEmpty()) {
+            break;
+        }
+
         NetworkPacket packet;
-        // Don't store the line in a variable, so it's freed before the plugins handle the packet
-        bool success = NetworkPacket::unserialize(mChannel->readLine(), &packet);
+        bool success = NetworkPacket::unserialize(line, &packet);
+        line = QByteArray(); // Free it before the plugins handle the packet
         if (!success) {
             // unserialize already logs
             continue;
@@ -70,6 +79,12 @@ void BluetoothDeviceLink::dataReceived()
         }
 
         Q_EMIT receivedPacket(packet);
+    }
+
+    const qint64 pendingSize = mChannel->partialLineSize();
+    if (pendingSize > MAX_PACKET_SIZE || (pendingSize > MAX_UNPAIRED_PACKET_SIZE && !KdeConnectConfig::instance().trustedDevices().contains(deviceId()))) {
+        qCWarning(KDECONNECT_CORE) << "Received a packet that's too large, closing connection" << deviceId();
+        mChannel->close();
     }
 }
 

@@ -16,6 +16,8 @@
 #include "kdeconnectconfig.h"
 #include "multiplexchannel.h"
 
+static const int MAX_IDENTITY_PACKET_SIZE = 64 * 1024;
+
 BluetoothLinkProviderImpl::BluetoothLinkProviderImpl(BluetoothLinkProvider *parent)
     : QObject(parent)
     , mServiceUuid(QBluetoothUuid(QStringLiteral("185f3df4-3268-4e3f-9fca-d4d5059915bd")))
@@ -191,14 +193,16 @@ void BluetoothLinkProviderImpl::clientConnected(QPointer<QBluetoothSocket> socke
 void BluetoothLinkProviderImpl::clientIdentityReceived(const QBluetoothAddress &peer, QSharedPointer<MultiplexChannel> socket)
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::clientIdentityReceived executed";
-    socket->startTransaction();
 
-    QByteArray identityArray = socket->readLine();
+    const QByteArray identityArray = socket->readFullLine();
     if (identityArray.isEmpty()) {
-        socket->rollbackTransaction();
+        if (socket->partialLineSize() > MAX_IDENTITY_PACKET_SIZE) {
+            qCWarning(KDECONNECT_CORE) << "BluetoothLinkProviderImpl: Identity packet is too large";
+            mSockets.take(peer)->deleteLater();
+            socket->close();
+        }
         return;
     }
-    socket->commitTransaction();
 
     disconnect(socket.data(), &MultiplexChannel::readyRead, this, nullptr);
 
@@ -312,26 +316,20 @@ void BluetoothLinkProviderImpl::handleIncomingSocket(QBluetoothSocket *socket)
 void BluetoothLinkProviderImpl::serverDataReceived(const QBluetoothAddress &peer, QSharedPointer<MultiplexChannel> socket)
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serverDataReceived executed";
-    QByteArray identityArray;
     if (!socket) {
         qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serverDataReceived but socket no longer exists";
         return;
     }
 
-    socket->startTransaction();
-    if (socket->isReadable() == false || socket->canReadLine() == false) {
-        qCWarning(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serverDataReceived socket is not readable, bailing out";
-        socket->rollbackTransaction();
-        return;
-    }
-    identityArray = socket->readLine();
-
+    const QByteArray identityArray = socket->readFullLine();
     if (identityArray.isEmpty()) {
-        qCWarning(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serverDataReceived identity array is empty, bailing out";
-        socket->rollbackTransaction();
+        if (socket->partialLineSize() > MAX_IDENTITY_PACKET_SIZE) {
+            qCWarning(KDECONNECT_CORE) << "BluetoothLinkProviderImpl: Identity packet is too large";
+            mSockets.take(peer)->deleteLater();
+            socket->close();
+        }
         return;
     }
-    socket->commitTransaction();
 
     disconnect(socket.data(), &MultiplexChannel::readyRead, this, nullptr);
 

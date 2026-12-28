@@ -41,12 +41,30 @@ public:
 
     bool isSequential() const override;
 
+    /**
+     * Reads a line of any length, or returns an empty array if it hasn't been fully received yet.
+     *
+     * Use this instead of canReadLine() + readLine(), which can't handle lines longer than BUFFER_SIZE:
+     * the other endpoint can't send the rest of the line until we read the start of it.
+     */
+    QByteArray readFullLine();
+
+    /**
+     * The size of the incomplete line that readFullLine() is holding
+     */
+    qint64 partialLineSize() const;
+
 protected:
     qint64 readData(char *data, qint64 maxlen) override;
     qint64 writeData(const char *data, qint64 len) override;
 
 private:
     QSharedPointer<MultiplexChannelState> state;
+
+    /**
+     * The start of a line, already read but not returned by readFullLine() yet
+     */
+    QByteArray partialLine;
 
     /**
      * Disconnects the channel
