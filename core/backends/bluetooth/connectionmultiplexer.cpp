@@ -131,6 +131,14 @@ bool ConnectionMultiplexer::tryParseMessage()
         return false;
     }
 
+    // Don't read out of bounds if the other endpoint sends less data than the message type requires
+    if ((message_type == MESSAGE_READ && message_length < 2) || (message_type == MESSAGE_PROTOCOL_VERSION && message_length < 4)) {
+        qCWarning(KDECONNECT_CORE) << "Received a malformed multiplexer message, closing the connection";
+        mSocket->commitTransaction();
+        close();
+        return false;
+    }
+
     Q_ASSERT(receivedProtocolVersion || message_type == MESSAGE_PROTOCOL_VERSION);
 
     // Parse the different message types
@@ -196,7 +204,6 @@ bool ConnectionMultiplexer::tryParseMessage()
         }
     } else if (message_type == MESSAGE_PROTOCOL_VERSION) {
         // Checks for protocol compatibility
-        Q_ASSERT(message_length >= 4);
         // Read the lowest & highest version supported (each 2 bytes, Big-Endian)
         uint16_t lowest_version = qFromBigEndian<uint16_t>(&data.data()[0]);
         uint16_t highest_version = qFromBigEndian<uint16_t>(&data.data()[2]);
