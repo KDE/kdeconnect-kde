@@ -157,7 +157,7 @@ bool SmsPlugin::handleSmsAttachmentFile(const NetworkPacket &np)
             // Notify SMS app about the newly downloaded attachment
             m_conversationInterface->attachmentDownloaded(ftjob->destination().path(), fileName);
         } else {
-            qCDebug(KDECONNECT_PLUGIN_SMS) << ftjob->errorString() << (ftjob ? ftjob->destination() : QUrl());
+            qCDebug(KDECONNECT_PLUGIN_SMS) << job->errorString() << (ftjob ? ftjob->destination() : QUrl());
         }
     });
     job->start();
