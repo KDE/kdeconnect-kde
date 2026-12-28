@@ -182,7 +182,10 @@ void Daemon::setLinkProviderState(const QString &linkProviderName, bool enabled)
             break;
         }
     }
-    Q_ASSERT(providerByName);
+    if (!providerByName) {
+        qCWarning(KDECONNECT_CORE) << "No link provider named" << linkProviderName;
+        return;
+    }
 
     auto disabledLinkProviders = configInstance.disabledLinkProviders();
     if (!enabled && !disabledLinkProviders.contains(providerByName->id())) {
