@@ -75,6 +75,12 @@ void Mounter::onPacketReceived(const NetworkPacket &np)
 {
     unmount(false);
 
+    const QHostAddress addr = m_sftp->device()->getLocalIpAddress();
+    if (addr == QHostAddress::Null) {
+        qCDebug(KDECONNECT_PLUGIN_SFTP) << "Device doesn't have a LanDeviceLink, unable to get IP address";
+        return;
+    }
+
     m_proc = new KProcess();
     m_proc->setOutputChannelMode(KProcess::MergedChannels);
     m_proc->setUnixProcessParameters(QProcess::UnixProcessFlag::CloseFileDescriptors);
@@ -94,11 +100,6 @@ void Mounter::onPacketReceived(const NetworkPacket &np)
         path = np.get<QString>(QStringLiteral("path"));
     }
 
-    QHostAddress addr = m_sftp->device()->getLocalIpAddress();
-    if (addr == QHostAddress::Null) {
-        qCDebug(KDECONNECT_PLUGIN_SFTP) << "Device doesn't have a LanDeviceLink, unable to get IP address";
-        return;
-    }
     QString ip = addr.toString();
     if (addr.protocol() == QAbstractSocket::IPv6Protocol) {
         ip.prepend(QLatin1Char('['));
@@ -167,9 +168,8 @@ void Mounter::onError(QProcess::ProcessError error)
         m_started = false;
         Q_EMIT failed(i18n("Failed to start sshfs"));
     } else if (error == QProcess::ProcessError::Crashed) {
+        // Reported by onFinished(), which is always called after a crash
         qCDebug(KDECONNECT_PLUGIN_SFTP) << "sshfs process crashed";
-        m_started = false;
-        Q_EMIT failed(i18n("sshfs process crashed"));
     } else {
         qCDebug(KDECONNECT_PLUGIN_SFTP) << "sshfs process error" << error;
         m_started = false;
@@ -182,6 +182,8 @@ void Mounter::onFinished(int exitCode, QProcess::ExitStatus exitStatus)
     if (exitStatus == QProcess::NormalExit && exitCode == 0) {
         qCDebug(KDECONNECT_PLUGIN_SFTP) << "Process finished (exit code: " << exitCode << ")";
         Q_EMIT unmounted();
+    } else if (exitStatus == QProcess::CrashExit) {
+        Q_EMIT failed(i18n("sshfs process crashed"));
     } else {
         qCDebug(KDECONNECT_PLUGIN_SFTP) << "Process failed (exit code:" << exitCode << ")";
         Q_EMIT failed(i18n("Error when accessing filesystem. sshfs finished with exit code %0").arg(exitCode));
