@@ -123,7 +123,7 @@ void RunCommandPlugin::onProcessFinished(unsigned int id, int exitCode, QProcess
     NetworkPacket npOutput(PACKET_TYPE_RUNCOMMAND_OUTPUT,
                            {
                                {QStringLiteral("commandFinished"), true},
-                               {QStringLiteral("success"), exitCode != EXIT_FAILURE},
+                               {QStringLiteral("success"), exitStatus == QProcess::NormalExit && exitCode == 0},
                                {QStringLiteral("exitCode"), exitCode},
                                {QStringLiteral("id"), id},
                            });
