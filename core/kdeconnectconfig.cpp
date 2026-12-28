@@ -301,10 +301,11 @@ DeviceInfo KdeConnectConfig::getTrustedDevice(const QString &id)
     QString name = d->m_trustedDevices->value(QStringLiteral("name"), QLatin1String("unnamed")).toString();
     QString typeString = d->m_trustedDevices->value(QStringLiteral("type"), QLatin1String("unknown")).toString();
     DeviceType type = DeviceType::FromString(typeString);
+    int protocolVersion = d->m_trustedDevices->value(QStringLiteral("protocolVersion"), 0).toInt();
 
     d->m_trustedDevices->endGroup();
 
-    return DeviceInfo(id, certificate, name, type);
+    return DeviceInfo(id, certificate, name, type, protocolVersion);
 }
 
 void KdeConnectConfig::removeTrustedDevice(const QString &deviceId)
