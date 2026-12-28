@@ -17,7 +17,6 @@
 
 #include <KApplicationTrader>
 #include <KIO/Job>
-#include <KIO/MkpathJob>
 #include <KIO/OpenUrlJob>
 #include <KJobTrackerInterface>
 #include <KLocalizedString>
@@ -48,9 +47,7 @@ QUrl SharePlugin::destinationDir() const
         dir.setPath(dir.path().arg(device()->name()));
     }
 
-    KJob *job = KIO::mkpath(dir);
-    bool ret = job->exec();
-    if (!ret) {
+    if (!QDir().mkpath(dir.toLocalFile())) {
         qWarning() << "couldn't create" << dir;
     }
 
