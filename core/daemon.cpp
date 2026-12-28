@@ -237,12 +237,7 @@ void Daemon::onNewDeviceLink(DeviceLink *link)
                              << link->provider();
     if (isKnown) {
         Device *device = it.value();
-        bool wasReachable = device->isReachable();
         device->addLink(link);
-        if (!wasReachable) {
-            Q_EMIT deviceVisibilityChanged(id, true);
-            Q_EMIT deviceListChanged();
-        }
     } else {
         Device *device = new Device(this, link);
         addDevice(device);
