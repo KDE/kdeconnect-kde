@@ -208,10 +208,16 @@ int main(int argc, char **argv)
         blockOnReply(iface.forceOnNetworkChange());
     } else if (parser.isSet(QStringLiteral("enable-backend"))) {
         const QString backendName = parser.value(QStringLiteral("enable-backend"));
-        blockOnReply(iface.setLinkProviderState(backendName, true));
+        if (!blockOnReply<bool>(iface.setLinkProviderState(backendName, true))) {
+            QTextStream(stderr) << i18n("error: no backend named \"%1\"", backendName) << Qt::endl;
+            return 1;
+        }
     } else if (parser.isSet(QStringLiteral("disable-backend"))) {
         const QString backendName = parser.value(QStringLiteral("disable-backend"));
-        blockOnReply(iface.setLinkProviderState(backendName, false));
+        if (!blockOnReply<bool>(iface.setLinkProviderState(backendName, false))) {
+            QTextStream(stderr) << i18n("error: no backend named \"%1\"", backendName) << Qt::endl;
+            return 1;
+        }
     } else if (parser.isSet(QStringLiteral("share"))) {
         QString device = getDevice(iface, parser);
         if (device.isEmpty())

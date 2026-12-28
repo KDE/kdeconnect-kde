@@ -69,7 +69,7 @@ public Q_SLOTS:
     Q_SCRIPTABLE QStringList linkProviders() const;
 
     /// Set the state of a link provider.
-    Q_SCRIPTABLE void setLinkProviderState(const QString &linkProvider, bool enabled);
+    Q_SCRIPTABLE bool setLinkProviderState(const QString &linkProvider, bool enabled);
 
     Q_SCRIPTABLE virtual void sendSimpleNotification(const QString &eventId, const QString &title, const QString &text, const QString &iconName) = 0;
 

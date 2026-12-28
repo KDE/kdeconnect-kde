@@ -169,7 +169,7 @@ QStringList Daemon::linkProviders() const
     return returnValue;
 }
 
-void Daemon::setLinkProviderState(const QString &linkProviderName, bool enabled)
+bool Daemon::setLinkProviderState(const QString &linkProviderName, bool enabled)
 {
     qCDebug(KDECONNECT_CORE) << "setLinkProviderState called" << linkProviderName << enabled;
 
@@ -184,7 +184,7 @@ void Daemon::setLinkProviderState(const QString &linkProviderName, bool enabled)
     }
     if (!providerByName) {
         qCWarning(KDECONNECT_CORE) << "No link provider named" << linkProviderName;
-        return;
+        return false;
     }
 
     auto disabledLinkProviders = configInstance.disabledLinkProviders();
@@ -198,11 +198,12 @@ void Daemon::setLinkProviderState(const QString &linkProviderName, bool enabled)
         providerByName->enable();
     } else {
         qCDebug(KDECONNECT_CORE) << "No changes to the disabledLinkProviders have been made, returning";
-        return;
+        return true;
     }
 
     configInstance.setDisabledLinkProviders(disabledLinkProviders);
     Q_EMIT linkProvidersChanged(linkProviders());
+    return true;
 }
 
 QStringList Daemon::devices(bool onlyReachable, bool onlyTrusted) const
