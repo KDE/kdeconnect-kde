@@ -21,6 +21,8 @@ MultiplexChannel::MultiplexChannel(QSharedPointer<MultiplexChannelState> state)
 
 MultiplexChannel::~MultiplexChannel()
 {
+    // QIODevice doesn't close itself when destroyed. Without this, the other endpoint would wait forever for us to read.
+    Q_EMIT state->requestClose();
 }
 
 bool MultiplexChannel::atEnd() const
