@@ -437,7 +437,10 @@ int main(int argc, char **argv)
             return 1;
 
         SftpDbusInterface sftpIface(device);
-        (void)blockOnReply<bool>(sftpIface.mountAndWait());
+        if (!blockOnReply<bool>(sftpIface.mountAndWait())) {
+            QTextStream(stderr) << i18n("error: ") << blockOnReply<QString>(sftpIface.getMountError()) << Qt::endl;
+            return 1;
+        }
     } else if (parser.isSet(QStringLiteral("get-mount-point"))) {
         QString device = getDevice(iface, parser);
         if (device.isEmpty())
