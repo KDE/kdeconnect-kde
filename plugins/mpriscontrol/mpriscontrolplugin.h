@@ -36,6 +36,8 @@ public:
         return m_mediaPlayer2PlayerInterface.data();
     }
 
+    int prevVolume = -1;
+
 private:
     QString m_serviceName;
     QSharedPointer<OrgFreedesktopDBusPropertiesInterface> m_propertiesInterface;
@@ -66,6 +68,5 @@ private:
     bool sendAlbumArt(const NetworkPacket &np);
 
     QHash<QString, MprisPlayer> playerList;
-    int prevVolume;
     QDBusServiceWatcher *m_watcher;
 };

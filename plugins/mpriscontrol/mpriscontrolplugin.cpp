@@ -34,7 +34,6 @@ MprisPlayer::MprisPlayer(const QString &serviceName, const QString &dbusObjectPa
 
 MprisControlPlugin::MprisControlPlugin(QObject *parent, const QVariantList &args)
     : KdeConnectPlugin(parent, args)
-    , prevVolume(-1)
 {
     m_watcher =
         new QDBusServiceWatcher(QStringLiteral("org.mpris.MediaPlayer2*"), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
@@ -122,8 +121,8 @@ void MprisControlPlugin::seeked(qlonglong position)
 void MprisControlPlugin::propertiesChanged(const QString & /*propertyInterface*/, const QVariantMap &properties)
 {
     OrgFreedesktopDBusPropertiesInterface *propertiesInterface = (OrgFreedesktopDBusPropertiesInterface *)sender();
-    const auto end = playerList.constEnd();
-    const auto it = std::find_if(playerList.constBegin(), end, [propertiesInterface](const MprisPlayer &player) {
+    const auto end = playerList.end();
+    const auto it = std::find_if(playerList.begin(), end, [propertiesInterface](const MprisPlayer &player) {
         return (player.propertiesInterface() == propertiesInterface);
     });
     if (it == end) {
@@ -138,9 +137,9 @@ void MprisControlPlugin::propertiesChanged(const QString & /*propertyInterface*/
     bool somethingToSend = false;
     if (properties.contains(QStringLiteral("Volume"))) {
         int volume = (int)(properties[QStringLiteral("Volume")].toDouble() * 100);
-        if (volume != prevVolume) {
+        if (volume != it->prevVolume) {
             np.set(QStringLiteral("volume"), volume);
-            prevVolume = volume;
+            it->prevVolume = volume;
             somethingToSend = true;
         }
     }
