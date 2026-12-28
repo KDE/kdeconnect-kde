@@ -27,6 +27,23 @@ if (NOT WIN32)
     ecm_add_test(mdnsnamecompressiontest.cpp LINK_LIBRARIES ${kdeconnect_libraries})
 endif()
 ecm_add_test(mdnstest.cpp LINK_LIBRARIES ${kdeconnect_libraries})
+if (BLUETOOTH_ENABLED)
+    find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Bluetooth)
+    # Builds its own copy of the multiplexer, using a fake QBluetoothSocket
+    set(bluetooth_dir ${CMAKE_SOURCE_DIR}/core/backends/bluetooth)
+    ecm_add_test(
+        bluetoothmultiplexertest.cpp
+        ${bluetooth_dir}/connectionmultiplexer.cpp
+        ${bluetooth_dir}/multiplexchannel.cpp
+        ${bluetooth_dir}/multiplexchannelstate.cpp
+        TEST_NAME bluetoothmultiplexertest
+        LINK_LIBRARIES ${kdeconnect_libraries} Qt::Bluetooth
+    )
+    target_include_directories(bluetoothmultiplexertest BEFORE PRIVATE bluetoothmock)
+    ecm_qt_declare_logging_category(bluetoothmultiplexertest
+        HEADER kdeconnect_debug.h
+        IDENTIFIER KDECONNECT_CORE CATEGORY_NAME kdeconnect.core)
+endif()
 
 # Do not touch the clipboard of the running session (and avoid a KSystemClipboard deadlock on exit under Wayland)
 set_tests_properties(notificationstest pluginloadtest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
