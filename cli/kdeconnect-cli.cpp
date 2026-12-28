@@ -205,11 +205,7 @@ int main(int argc, char **argv)
         // Exit with 1 if we didn't find a device
         return int(devices.isEmpty());
     } else if (parser.isSet(QStringLiteral("refresh"))) {
-        QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                          QStringLiteral("/modules/kdeconnect"),
-                                                          QStringLiteral("org.kde.kdeconnect.daemon"),
-                                                          QStringLiteral("forceOnNetworkChange"));
-        blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
+        blockOnReply(iface.forceOnNetworkChange());
     } else if (parser.isSet(QStringLiteral("enable-backend"))) {
         const QString backendName = parser.value(QStringLiteral("enable-backend"));
         blockOnReply(iface.setLinkProviderState(backendName, true));
@@ -235,13 +231,8 @@ int main(int argc, char **argv)
             urls.append(url.toString());
         }
 
-        QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                          QLatin1String("/modules/kdeconnect/devices/%1/share").arg(device),
-                                                          QStringLiteral("org.kde.kdeconnect.device.share"),
-                                                          QStringLiteral("shareUrls"));
-
-        msg.setArguments(QVariantList{QVariant(urls)});
-        blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
+        ShareDbusInterface shareIface(device);
+        blockOnReply(shareIface.shareUrls(urls));
 
         for (const QString &url : std::as_const(urls)) {
             QTextStream(stdout) << i18nc("A file or URL was shared", "Shared %1", url) << Qt::endl;
@@ -251,13 +242,10 @@ int main(int argc, char **argv)
         if (device.isEmpty())
             return 1;
 
-        QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                          QLatin1String("/modules/kdeconnect/devices/%1/share").arg(device),
-                                                          QStringLiteral("org.kde.kdeconnect.device.share"),
-                                                          QStringLiteral("shareText"));
-        msg.setArguments(QVariantList{parser.value(QStringLiteral("share-text"))});
-        blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
-        QTextStream(stdout) << i18n("Shared text: %1", parser.value(QStringLiteral("share-text"))) << Qt::endl;
+        const QString text = parser.value(QStringLiteral("share-text"));
+        ShareDbusInterface shareIface(device);
+        blockOnReply(shareIface.shareText(text));
+        QTextStream(stdout) << i18n("Shared text: %1", text) << Qt::endl;
     } else if (parser.isSet(QStringLiteral("lock")) || parser.isSet(QStringLiteral("unlock"))) {
         QString device = getDevice(iface, parser);
         if (device.isEmpty())
@@ -318,11 +306,8 @@ int main(int argc, char **argv)
         if (device.isEmpty())
             return 1;
 
-        QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                          QLatin1String("/modules/kdeconnect/devices/%1/clipboard").arg(device),
-                                                          QStringLiteral("org.kde.kdeconnect.device.clipboard"),
-                                                          QStringLiteral("sendClipboard"));
-        blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
+        ClipboardDbusInterface clipboardIface(device);
+        blockOnReply(clipboardIface.sendClipboard());
     } else if (parser.isSet(QStringLiteral("ping")) || parser.isSet(QStringLiteral("ping-msg"))) {
         QString device = getDevice(iface, parser);
         if (device.isEmpty())
@@ -376,35 +361,27 @@ int main(int argc, char **argv)
         if (device.isEmpty())
             return 1;
 
-        QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                          QLatin1String("/modules/kdeconnect/devices/%1/findmyphone").arg(device),
-                                                          QStringLiteral("org.kde.kdeconnect.device.findmyphone"),
-                                                          QStringLiteral("ring"));
-        blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
+        FindMyPhoneDeviceDbusInterface findMyPhoneIface(device);
+        blockOnReply(findMyPhoneIface.ring());
     } else if (parser.isSet(QStringLiteral("send-keys"))) {
         QString device = getDevice(iface, parser);
         if (device.isEmpty())
             return 1;
 
         QString seq = parser.value(QStringLiteral("send-keys"));
-        QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                          QLatin1String("/modules/kdeconnect/devices/%1/remotekeyboard").arg(device),
-                                                          QStringLiteral("org.kde.kdeconnect.device.remotekeyboard"),
-                                                          QStringLiteral("sendKeyPress"));
+        RemoteKeyboardDbusInterface keyboardIface(device);
         if (seq.trimmed() == QLatin1String("-")) {
             // from stdin
             QFile in;
             if (in.open(stdin, QIODevice::ReadOnly | QIODevice::Unbuffered)) {
                 while (!in.atEnd()) {
                     QByteArray line = in.readLine(); // sanitize to ASCII-codes > 31?
-                    msg.setArguments({QString::fromLatin1(line), -1, false, false, false, false});
-                    blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
+                    blockOnReply(keyboardIface.sendKeyPress(QString::fromLatin1(line), -1));
                 }
                 in.close();
             }
         } else {
-            msg.setArguments({seq, -1, false, false, false});
-            blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
+            blockOnReply(keyboardIface.sendKeyPress(seq, -1));
         }
     } else if (parser.isSet(QStringLiteral("list-notifications"))) {
         QString device = getDevice(iface, parser);
@@ -451,32 +428,23 @@ int main(int argc, char **argv)
         if (device.isEmpty())
             return 1;
 
-        QDBusMessage msgBrowse = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                                QLatin1String("/modules/kdeconnect/devices/%1/sftp").arg(device),
-                                                                QStringLiteral("org.kde.kdeconnect.device.sftp"),
-                                                                QStringLiteral("startBrowsing"));
-        blockOnReply(QDBusConnection::sessionBus().asyncCall(msgBrowse));
+        SftpDbusInterface sftpIface(device);
+        (void)blockOnReply<bool>(sftpIface.startBrowsing());
 #else
     } else if (parser.isSet(QStringLiteral("mount"))) {
         QString device = getDevice(iface, parser);
         if (device.isEmpty())
             return 1;
 
-        QDBusMessage msgMount = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                               QLatin1String("/modules/kdeconnect/devices/%1/sftp").arg(device),
-                                                               QStringLiteral("org.kde.kdeconnect.device.sftp"),
-                                                               QStringLiteral("mountAndWait"));
-        blockOnReply(QDBusConnection::sessionBus().asyncCall(msgMount));
+        SftpDbusInterface sftpIface(device);
+        (void)blockOnReply<bool>(sftpIface.mountAndWait());
     } else if (parser.isSet(QStringLiteral("get-mount-point"))) {
         QString device = getDevice(iface, parser);
         if (device.isEmpty())
             return 1;
 
-        QDBusMessage msgMountPoint = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                                    QLatin1String("/modules/kdeconnect/devices/%1/sftp").arg(device),
-                                                                    QStringLiteral("org.kde.kdeconnect.device.sftp"),
-                                                                    QStringLiteral("mountPoint"));
-        QString mountPoint = blockOnReply<QString>(QDBusConnection::sessionBus().call(msgMountPoint));
+        SftpDbusInterface sftpIface(device);
+        QString mountPoint = blockOnReply<QString>(sftpIface.mountPoint());
         QTextStream(stdout) << mountPoint << Qt::endl;
 #endif
     } else {
