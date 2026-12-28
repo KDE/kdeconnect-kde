@@ -69,7 +69,6 @@ void DBusAsyncResponse::setPendingCall(QVariant variant)
 {
     if (QDBusPendingCall *call = const_cast<QDBusPendingCall *>(DBusResponseWaiter::instance()->extractPendingCall(variant))) {
         QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(*call);
-        watcher->setProperty("pendingCallVariant", variant);
         connect(watcher, &QDBusPendingCallWatcher::finished, this, &DBusAsyncResponse::onCallFinished);
         connect(watcher, &QDBusPendingCallWatcher::finished, watcher, &QObject::deleteLater);
         connect(&m_timeout, &QTimer::timeout, watcher, &QObject::deleteLater);
@@ -82,20 +81,12 @@ void DBusAsyncResponse::setPendingCall(QVariant variant)
 void DBusAsyncResponse::onCallFinished(QDBusPendingCallWatcher *watcher)
 {
     m_timeout.stop();
-    QVariant variant = watcher->property("pendingCallVariant");
 
-    if (QDBusPendingCall *call = const_cast<QDBusPendingCall *>(DBusResponseWaiter::instance()->extractPendingCall(variant))) {
-        if (call->isError()) {
-            Q_EMIT error(call->error().message());
-        } else {
-            QDBusMessage reply = call->reply();
-
-            if (reply.arguments().count() > 0) {
-                Q_EMIT success(reply.arguments().at(0));
-            } else {
-                Q_EMIT success(QVariant());
-            }
-        }
+    if (watcher->isError()) {
+        Q_EMIT error(watcher->error().message());
+    } else {
+        const QList<QVariant> arguments = watcher->reply().arguments();
+        Q_EMIT success(arguments.isEmpty() ? QVariant() : arguments.first());
     }
     if (m_autodelete) {
         deleteLater();
