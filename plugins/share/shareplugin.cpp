@@ -75,28 +75,21 @@ static QString cleanFilename(const QString &filename)
     return idx >= 0 ? filename.mid(idx + 1) : filename;
 }
 
-void SharePlugin::setDateModified(const QUrl &destination, const qint64 timestamp)
+void SharePlugin::setTimestamps(const QUrl &destination, const qint64 dateCreated, const qint64 dateModified)
 {
-    if (timestamp == 0) {
+    if (dateCreated == 0 && dateModified == 0) {
         return;
     }
     QFile receivedFile(destination.toLocalFile());
     if (!receivedFile.exists() || !receivedFile.open(QIODevice::ReadWrite)) {
         return;
     }
-    receivedFile.setFileTime(QDateTime::fromMSecsSinceEpoch(timestamp), QFileDevice::FileTime(QFileDevice::FileModificationTime));
-}
-
-void SharePlugin::setDateCreated(const QUrl &destination, const qint64 timestamp)
-{
-    if (timestamp == 0) {
-        return;
+    if (dateCreated != 0) {
+        receivedFile.setFileTime(QDateTime::fromMSecsSinceEpoch(dateCreated), QFileDevice::FileTime(QFileDevice::FileBirthTime));
     }
-    QFile receivedFile(destination.toLocalFile());
-    if (!receivedFile.exists() || !receivedFile.open(QIODevice::ReadWrite)) {
-        return;
+    if (dateModified != 0) {
+        receivedFile.setFileTime(QDateTime::fromMSecsSinceEpoch(dateModified), QFileDevice::FileTime(QFileDevice::FileModificationTime));
     }
-    receivedFile.setFileTime(QDateTime::fromMSecsSinceEpoch(timestamp), QFileDevice::FileTime(QFileDevice::FileBirthTime));
 }
 
 static bool isWebUrl(QUrl &url)
@@ -238,8 +231,7 @@ void SharePlugin::finished(KJob *job, const qint64 dateCreated, const qint64 dat
 {
     FileTransferJob *ftjob = qobject_cast<FileTransferJob *>(job);
     if (ftjob && !job->error()) {
-        setDateCreated(ftjob->destination(), dateCreated);
-        setDateModified(ftjob->destination(), dateModified);
+        setTimestamps(ftjob->destination(), dateCreated, dateModified);
         Q_EMIT shareReceived(ftjob->destination().toString());
         qCDebug(KDECONNECT_PLUGIN_SHARE) << "File transfer finished." << ftjob->destination();
         if (open) {

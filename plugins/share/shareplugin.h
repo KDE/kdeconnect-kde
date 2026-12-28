@@ -48,8 +48,7 @@ private:
     void shareUrl(const QUrl &url, bool open);
     QUrl destinationDir() const;
     QUrl getFileDestination(const QString filename) const;
-    void setDateModified(const QUrl &destination, const qint64 timestamp);
-    void setDateCreated(const QUrl &destination, const qint64 timestamp);
+    void setTimestamps(const QUrl &destination, const qint64 dateCreated, const qint64 dateModified);
 
     QPointer<CompositeFileTransferJob> m_compositeJob;
 };
