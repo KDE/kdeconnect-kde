@@ -213,15 +213,13 @@ QSslKey KdeConnectConfig::privateKey()
 
 DeviceInfo KdeConnectConfig::deviceInfo()
 {
-    const auto incoming = PluginLoader::instance()->incomingCapabilities();
-    const auto outgoing = PluginLoader::instance()->outgoingCapabilities();
     return DeviceInfo(deviceId(),
                       certificate(),
                       name(),
                       deviceType(),
                       NetworkPacket::s_protocolVersion,
-                      QSet(incoming.begin(), incoming.end()),
-                      QSet(outgoing.begin(), outgoing.end()));
+                      PluginLoader::instance()->incomingCapabilities(),
+                      PluginLoader::instance()->outgoingCapabilities());
 }
 
 QSsl::KeyAlgorithm KdeConnectConfig::privateKeyAlgorithm()

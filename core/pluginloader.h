@@ -29,8 +29,8 @@ public:
     KPluginMetaData getPluginInfo(const QString &name) const;
     KdeConnectPlugin *instantiatePluginForDevice(const QString &name, Device *device) const;
 
-    QStringList incomingCapabilities() const;
-    QStringList outgoingCapabilities() const;
+    QSet<QString> incomingCapabilities() const;
+    QSet<QString> outgoingCapabilities() const;
     QSet<QString> pluginsForCapabilities(const QSet<QString> &incoming, const QSet<QString> &outgoing) const;
 
 private:

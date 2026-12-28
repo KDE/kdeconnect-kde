@@ -63,24 +63,28 @@ KdeConnectPlugin *PluginLoader::instantiatePluginForDevice(const QString &plugin
     }
 }
 
-QStringList PluginLoader::incomingCapabilities() const
+QSet<QString> PluginLoader::incomingCapabilities() const
 {
-    QSet<QString> ret;
-    for (const KPluginMetaData &service : plugins) {
-        QStringList rawValues = service.value(QStringLiteral("X-KdeConnect-SupportedPacketType"), QStringList());
-        ret += QSet<QString>(rawValues.begin(), rawValues.end());
+    static QSet<QString> ret;
+    if (ret.isEmpty()) {
+        for (const KPluginMetaData &service : plugins) {
+            QStringList rawValues = service.value(QStringLiteral("X-KdeConnect-SupportedPacketType"), QStringList());
+            ret += QSet<QString>(rawValues.begin(), rawValues.end());
+        }
     }
-    return ret.values();
+    return ret;
 }
 
-QStringList PluginLoader::outgoingCapabilities() const
+QSet<QString> PluginLoader::outgoingCapabilities() const
 {
-    QSet<QString> ret;
-    for (const KPluginMetaData &service : plugins) {
-        QStringList rawValues = service.value(QStringLiteral("X-KdeConnect-OutgoingPacketType"), QStringList());
-        ret += QSet<QString>(rawValues.begin(), rawValues.end());
+    static QSet<QString> ret;
+    if (ret.isEmpty()) {
+        for (const KPluginMetaData &service : plugins) {
+            QStringList rawValues = service.value(QStringLiteral("X-KdeConnect-OutgoingPacketType"), QStringList());
+            ret += QSet<QString>(rawValues.begin(), rawValues.end());
+        }
     }
-    return ret.values();
+    return ret;
 }
 
 QSet<QString> PluginLoader::pluginsForCapabilities(const QSet<QString> &incoming, const QSet<QString> &outgoing) const
