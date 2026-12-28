@@ -33,7 +33,7 @@ bool CompositeFileTransferJob::isRunning() const
 
 void CompositeFileTransferJob::start()
 {
-    QMetaObject::invokeMethod(this, "startNextSubJob", Qt::QueuedConnection);
+    // The first subjob gets started by addSubjob()
     m_running = true;
 }
 
