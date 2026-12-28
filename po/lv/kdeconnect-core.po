@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 20:27+0000\n"
-"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"PO-Revision-Date: 2026-12-27 17:20+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -162,10 +162,9 @@ msgid "Could not store certificate file: %1"
 msgstr "Neizdevās saglabāt sertifikāta datni: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "Neizdevās palaist „KDE Connect“"
+msgstr "„KDE Connect“ vajadzīga jūsu atļauja"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -176,11 +175,14 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"Lai vadītu šo „Mac“ datoru no citām savām ierīcēm, pievienojiet „KDE "
+"Connect“ sarakstam „System & App Protection Override“ un izvēlieties "
+"„Override System Protections“."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "Atvērt iestatījumus"
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: Jau ir sapārota"
