@@ -151,7 +151,9 @@ void LanLinkProvider::onStart()
 
     broadcastUdpDiscoveryPacket();
 
-    m_mdnsDiscovery->onStart();
+    if (!m_testMode) {
+        m_mdnsDiscovery->onStart();
+    }
 
     qCDebug(KDECONNECT_CORE) << "LanLinkProvider started";
 }
@@ -161,7 +163,9 @@ void LanLinkProvider::onStop()
     if (m_disabled) {
         return;
     }
-    m_mdnsDiscovery->onStop();
+    if (!m_testMode) {
+        m_mdnsDiscovery->onStop();
+    }
     m_udpSocket.close();
     m_server->close();
     qCDebug(KDECONNECT_CORE) << "LanLinkProvider stopped";
@@ -193,7 +197,9 @@ void LanLinkProvider::debouncedOnNetworkChange()
     Q_ASSERT(m_tcpPort != 0);
 
     broadcastUdpDiscoveryPacket();
-    m_mdnsDiscovery->onNetworkChange();
+    if (!m_testMode) {
+        m_mdnsDiscovery->onNetworkChange();
+    }
 }
 
 void LanLinkProvider::broadcastUdpDiscoveryPacket()
