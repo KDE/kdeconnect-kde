@@ -5,7 +5,6 @@
  */
 
 #include "remotesinksmodel.h"
-#include "models_debug.h"
 
 #include <QDebug>
 
@@ -19,13 +18,9 @@ RemoteSinksModel::RemoteSinksModel(QObject *parent)
     connect(this, &QAbstractItemModel::rowsRemoved, this, &RemoteSinksModel::rowsChanged);
 
     QDBusServiceWatcher *watcher =
-        new QDBusServiceWatcher(DaemonDbusInterface::activatedService(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
+        new QDBusServiceWatcher(DaemonDbusInterface::service(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, &RemoteSinksModel::refreshSinkList);
-    connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, [this] {
-        beginResetModel();
-        m_sinkList.clear();
-        endResetModel();
-    });
+    connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, &RemoteSinksModel::clearSinks);
 }
 
 QHash<int, QByteArray> RemoteSinksModel::roleNames() const
@@ -95,11 +90,6 @@ void RemoteSinksModel::refreshSinkList()
         return;
     }
 
-    if (!m_dbusInterface->isValid()) {
-        qCWarning(KDECONNECT_MODELS) << "dbus interface not valid";
-        return;
-    }
-
     beginResetModel();
     m_sinkList.clear();
 
@@ -121,10 +111,6 @@ void RemoteSinksModel::refreshSinkList()
 QVariant RemoteSinksModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid() || index.row() < 0 || index.row() >= m_sinkList.count()) {
-        return QVariant();
-    }
-
-    if (!m_dbusInterface || !m_dbusInterface->isValid()) {
         return QVariant();
     }
 
@@ -152,10 +138,6 @@ bool RemoteSinksModel::setData(const QModelIndex &index, const QVariant &value, 
         return false;
     }
 
-    if (!m_dbusInterface || !m_dbusInterface->isValid()) {
-        return false;
-    }
-
     const QString sinkName = m_sinkList[index.row()].name;
     switch (role) {
     case VolumeRole:
@@ -177,6 +159,15 @@ int RemoteSinksModel::rowCount(const QModelIndex &parent) const
     }
 
     return m_sinkList.count();
+}
+
+void RemoteSinksModel::clearSinks()
+{
+    if (!m_sinkList.isEmpty()) {
+        beginResetModel();
+        m_sinkList.clear();
+        endResetModel();
+    }
 }
 
 #include "moc_remotesinksmodel.cpp"

@@ -31,7 +31,7 @@ NotificationsModel::NotificationsModel(QObject *parent)
     connect(this, &QAbstractItemModel::rowsRemoved, this, &NotificationsModel::updateAnyDismissable);
 
     QDBusServiceWatcher *watcher =
-        new QDBusServiceWatcher(DaemonDbusInterface::activatedService(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
+        new QDBusServiceWatcher(DaemonDbusInterface::service(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, &NotificationsModel::refreshNotificationList);
     connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, &NotificationsModel::clearNotifications);
 }
@@ -160,11 +160,6 @@ void NotificationsModel::refreshNotificationList()
     }
 
     clearNotifications();
-
-    if (!m_dbusInterface->isValid()) {
-        qCWarning(KDECONNECT_MODELS) << "dbus interface not valid";
-        return;
-    }
 
     QDBusPendingReply<QStringList> pendingNotificationIds = m_dbusInterface->activeNotifications();
     QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(pendingNotificationIds, this);

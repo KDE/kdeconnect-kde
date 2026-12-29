@@ -206,7 +206,13 @@ KIO::WorkerResult KioKdeconnect::listAllDevices()
     infoMessage(i18n("Listing devices…"));
 
     // TODO: Change to all devices and show different icons for connected and disconnected?
-    const QStringList devices = m_dbusInterface->devices(true, true);
+    QDBusReply<QStringList> devicesReply = m_dbusInterface->devices(true, true);
+
+    if (auto result = handleDBusError(devicesReply); !result.success()) {
+        return result;
+    }
+
+    const QStringList devices = devicesReply.value();
 
     for (const QString &deviceId : devices) {
         DeviceDbusInterface interface(deviceId);
@@ -321,10 +327,6 @@ KIO::WorkerResult KioKdeconnect::listDevice(const QString &device)
 KIO::WorkerResult KioKdeconnect::listDir(const QUrl &url)
 {
     qCDebug(KDECONNECT_KIO) << "Listing..." << url;
-
-    if (!m_dbusInterface->isValid()) {
-        return KIO::WorkerResult::fail(KIO::Error::ERR_WORKER_DEFINED, i18n("Could not contact background service."));
-    }
 
     const KdeConnectUrl kurl(url);
 

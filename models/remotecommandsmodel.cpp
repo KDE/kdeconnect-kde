@@ -5,7 +5,6 @@
  */
 
 #include "remotecommandsmodel.h"
-#include "models_debug.h"
 
 #include <QDebug>
 
@@ -19,7 +18,7 @@ RemoteCommandsModel::RemoteCommandsModel(QObject *parent)
     connect(this, &QAbstractItemModel::rowsRemoved, this, &RemoteCommandsModel::rowsChanged);
 
     QDBusServiceWatcher *watcher =
-        new QDBusServiceWatcher(DaemonDbusInterface::activatedService(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
+        new QDBusServiceWatcher(DaemonDbusInterface::service(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, &RemoteCommandsModel::refreshCommandList);
     connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, &RemoteCommandsModel::clearCommands);
 }
@@ -68,11 +67,6 @@ void RemoteCommandsModel::refreshCommandList()
 
     clearCommands();
 
-    if (!m_dbusInterface->isValid()) {
-        qCWarning(KDECONNECT_MODELS) << "dbus interface not valid";
-        return;
-    }
-
     const auto cmds = QJsonDocument::fromJson(m_dbusInterface->commands()).object();
 
     beginResetModel();
@@ -92,10 +86,6 @@ void RemoteCommandsModel::refreshCommandList()
 QVariant RemoteCommandsModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid() || index.row() < 0 || index.row() >= m_commandList.count()) {
-        return QVariant();
-    }
-
-    if (!m_dbusInterface || !m_dbusInterface->isValid()) {
         return QVariant();
     }
 
