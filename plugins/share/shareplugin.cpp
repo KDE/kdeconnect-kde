@@ -41,17 +41,17 @@ SharePlugin::SharePlugin(QObject *parent, const QVariantList &args)
 QUrl SharePlugin::destinationDir() const
 {
     const QString defaultDownloadPath = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
-    QUrl dir = QUrl::fromLocalFile(KShell::tildeExpand(config()->getString(QStringLiteral("incoming_path"), defaultDownloadPath)));
+    QString dir = KShell::tildeExpand(config()->getString(QStringLiteral("incoming_path"), defaultDownloadPath));
 
-    if (dir.path().contains(QLatin1String("%1"))) {
-        dir.setPath(dir.path().arg(device()->name()));
+    if (dir.contains(QLatin1String("%1"))) {
+        dir = dir.arg(device()->name());
     }
 
-    if (!QDir().mkpath(dir.toLocalFile())) {
+    if (!QDir().mkpath(dir)) {
         qWarning() << "couldn't create" << dir;
     }
 
-    return dir;
+    return QUrl::fromLocalFile(dir);
 }
 
 QUrl SharePlugin::getFileDestination(const QString filename) const
