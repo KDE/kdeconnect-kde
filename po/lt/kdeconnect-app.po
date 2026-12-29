@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 00:58+0000\n"
 "PO-Revision-Date: 2026-12-05 13:33+0200\n"
 "Last-Translator: Moo <<>>\n"
 "Language-Team: none\n"
@@ -391,18 +391,18 @@ msgstr "Atsakyti"
 msgid "Dismiss"
 msgstr "Atmesti"
 
-#: qml/NotificationPanel.qml:215
+#: qml/NotificationPanel.qml:216
 #, kde-format
 msgid "Cancel"
 msgstr "Atsisakyti"
 
-#: qml/NotificationPanel.qml:233
+#: qml/NotificationPanel.qml:234
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
 msgstr "Atsakyti %1…"
 
-#: qml/NotificationPanel.qml:252
+#: qml/NotificationPanel.qml:253
 #, kde-format
 msgid "Send"
 msgstr "Siųsti"

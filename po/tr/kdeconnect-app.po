@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 00:58+0000\n"
 "PO-Revision-Date: 2026-11-24 17:16+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -390,18 +390,18 @@ msgstr "Yanıtla"
 msgid "Dismiss"
 msgstr "At"
 
-#: qml/NotificationPanel.qml:215
+#: qml/NotificationPanel.qml:216
 #, kde-format
 msgid "Cancel"
 msgstr "İptal"
 
-#: qml/NotificationPanel.qml:233
+#: qml/NotificationPanel.qml:234
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
 msgstr "%1 kişisini yanıtla…"
 
-#: qml/NotificationPanel.qml:252
+#: qml/NotificationPanel.qml:253
 #, kde-format
 msgid "Send"
 msgstr "Gönder"

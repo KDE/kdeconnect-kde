@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 00:58+0000\n"
 "PO-Revision-Date: 2025-07-08 22:50+0200\n"
 "Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -388,18 +388,18 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: qml/NotificationPanel.qml:215
+#: qml/NotificationPanel.qml:216
 #, kde-format
 msgid "Cancel"
 msgstr ""
 
-#: qml/NotificationPanel.qml:233
+#: qml/NotificationPanel.qml:234
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
 msgstr ""
 
-#: qml/NotificationPanel.qml:252
+#: qml/NotificationPanel.qml:253
 #, fuzzy, kde-format
 #| msgid "Send Ping"
 msgid "Send"

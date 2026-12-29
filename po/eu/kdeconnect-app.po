@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 00:58+0000\n"
 "PO-Revision-Date: 2026-10-10 14:13+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -393,18 +393,18 @@ msgstr "Erantzun"
 msgid "Dismiss"
 msgstr "Baztertu"
 
-#: qml/NotificationPanel.qml:215
+#: qml/NotificationPanel.qml:216
 #, kde-format
 msgid "Cancel"
 msgstr "Utzi"
 
-#: qml/NotificationPanel.qml:233
+#: qml/NotificationPanel.qml:234
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
 msgstr "%1(e)ri erantzun…"
 
-#: qml/NotificationPanel.qml:252
+#: qml/NotificationPanel.qml:253
 #, kde-format
 msgid "Send"
 msgstr "Bidali"

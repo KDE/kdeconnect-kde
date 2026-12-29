@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-app\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"POT-Creation-Date: 2026-12-29 00:58+0000\n"
 "PO-Revision-Date: 2026-12-21 20:14+0100\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -390,18 +390,18 @@ msgstr "Antworten"
 msgid "Dismiss"
 msgstr "Schließen"
 
-#: qml/NotificationPanel.qml:215
+#: qml/NotificationPanel.qml:216
 #, kde-format
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: qml/NotificationPanel.qml:233
+#: qml/NotificationPanel.qml:234
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
 msgstr "%1 antworten …"
 
-#: qml/NotificationPanel.qml:252
+#: qml/NotificationPanel.qml:253
 #, kde-format
 msgid "Send"
 msgstr "Senden"

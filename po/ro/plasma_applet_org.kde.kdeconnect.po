@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 10:20+0000\n"
+"POT-Creation-Date: 2026-12-28 13:48+0000\n"
 "PO-Revision-Date: 2026-03-18 21:08+0000\n"
 "Last-Translator: Sergiu Bivol <sergiu@cip.md>\n"
 "Language-Team: Romanian <kde-i18n-ro@kde.org>\n"
@@ -134,28 +134,28 @@ msgstr "Răspunde"
 msgid "Dismiss"
 msgstr "Revocă"
 
-#: package/contents/ui/DeviceDelegate.qml:652
+#: package/contents/ui/DeviceDelegate.qml:653
 #, kde-format
 msgid "Cancel"
 msgstr "Renunță"
 
-#: package/contents/ui/DeviceDelegate.qml:667
+#: package/contents/ui/DeviceDelegate.qml:668
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
 msgstr "Răspunde pentru %1…"
 
-#: package/contents/ui/DeviceDelegate.qml:685
+#: package/contents/ui/DeviceDelegate.qml:686
 #, kde-format
 msgid "Send"
 msgstr "Expediază"
 
-#: package/contents/ui/DeviceDelegate.qml:717
+#: package/contents/ui/DeviceDelegate.qml:718
 #, kde-format
 msgid "Run command"
 msgstr "Rulează o comandă"
 
-#: package/contents/ui/DeviceDelegate.qml:724
+#: package/contents/ui/DeviceDelegate.qml:725
 #, kde-format
 msgid "Add command"
 msgstr "Adaugă o comandă"
