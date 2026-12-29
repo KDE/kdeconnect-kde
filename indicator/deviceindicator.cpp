@@ -100,6 +100,7 @@ DeviceIndicator::DeviceIndicator(DeviceDbusInterface *device)
         // Not parented to the indicator, which can be deleted by a menu refresh while the dialog is open
         auto dialog = new QFileDialog();
         dialog->setFileMode(QFileDialog::ExistingFiles);
+        dialog->setDirectory(QStandardPaths::writableLocation(QStandardPaths::HomeLocation));
         dialog->setAttribute(Qt::WA_DeleteOnClose);
         connect(dialog, &QFileDialog::urlsSelected, device, [device](const QList<QUrl> &urls) {
             QStringList urlsAsQStringList;
