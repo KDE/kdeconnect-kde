@@ -109,7 +109,7 @@ Comment[sv]=Underrättelser från dina apparater
 Comment[ta]=உங்கள் சாதனங்களிலிருந்து வரும் அறிவிப்புகள்
 Comment[tr]=Aygıtınızdan bildirimler
 Comment[uk]=Сповіщення з вашого пристрою
-Comment[uz]=Qurlamalaringizdan bildirişnomalar
+Comment[uz]=Qurilmalaringizdan bildirişnomalar
 Comment[zh_CN]=来自您设备的通知
 Comment[zh_TW]=從您的裝置接收到通知
 
@@ -220,7 +220,7 @@ Comment[sv]=Begäran om ihopparning mottagen från en apparat
 Comment[ta]=ஒரு சாதனத்தால் இணைப்பு கோரப்பட்டது
 Comment[tr]=Bir aygıttan alınan eşleştirme isteği
 Comment[uk]=Від пристрою отримано запит щодо пов’язування
-Comment[uz]=Qurlamadan juftlaş sörovi qabul qilindi
+Comment[uz]=Qurilmadan juftlaş sörovi qabul qilindi
 Comment[zh_CN]=收到来自一个设备的配对请求
 Comment[zh_TW]=從您的裝置當中收到配對請求
 ShowPopupsInDndMode=true
