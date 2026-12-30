@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 02:53+0000\n"
-"PO-Revision-Date: 2026-10-07 19:19+0300\n"
+"PO-Revision-Date: 2026-12-30 00:47+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: battery/batteryplugin.cpp:106
 #, kde-format
@@ -37,7 +37,7 @@ msgstr "Bu aygıttan panoyu kendiliğinden paylaş"
 #: clipboard/kdeconnect_clipboard_config.qml:42
 #, kde-format
 msgid "Including passwords (as marked by password managers)"
-msgstr "Parolalar dahil (parola yöneticileri tarafından imlendiği gibi)"
+msgstr "Parolalar dâhil (parola yöneticileri tarafından imlendiği gibi)"
 
 #: clipboard/kdeconnect_clipboard_config.qml:55
 #, kde-format
