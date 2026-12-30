@@ -189,7 +189,7 @@ PlasmaComponents.ItemDelegate {
             PlasmaCore.ToolTipArea {
                 anchors.fill: parent
                 z: -1  // Behind content so it doesn't block interactions
-                
+
                 // Show only when hovering empty space (not hovering any interactive buttons)
                 active: deviceHeaderContainer.hovered && !overflowMenu.hovered && !virtualMonitorButton.hovered && !dismissAllButton.hovered
                 mainText: i18n("File Transfer")
@@ -233,7 +233,7 @@ PlasmaComponents.ItemDelegate {
                         display: PlasmaComponents.AbstractButton.IconOnly
                         checked: visible && !!virtualmonitor.plugin?.active
                         checkable: true
-                        
+
                         hoverEnabled: true
                         PlasmaComponents.ToolTip.text: i18n("Virtual Display")
 
@@ -407,13 +407,13 @@ PlasmaComponents.ItemDelegate {
             // Dismiss all animation - slides and fades out the entire container
             SequentialAnimation {
                 id: dismissAllAnimation
-                NumberAnimation { 
+                NumberAnimation {
                     target: notificationsColumn
                     property: "x"
                     to: notificationsContainer.LayoutMirroring.enabled ? -notificationsContainer.width : notificationsContainer.width
                     duration: Kirigami.Units.shortDuration
                 }
-                ScriptAction { 
+                ScriptAction {
                     script: {
                         notificationsModel.dismissAll();
                     }
@@ -444,16 +444,6 @@ PlasmaComponents.ItemDelegate {
                     }
                 }
 
-                // Smooth fade in for new items
-                add: Transition {
-                    NumberAnimation {
-                        properties: "opacity"
-                        from: 0
-                        to: 1
-                        duration: Kirigami.Units.shortDuration
-                    }
-                }
-
                 Repeater {
                     id: notificationsView
 
@@ -474,6 +464,13 @@ PlasmaComponents.ItemDelegate {
                         height: implicitHeight
 
                         clip: true
+
+                        // Not a Column "add" transition: "move" would interrupt it
+                        NumberAnimation on opacity {
+                            from: 0
+                            to: 1
+                            duration: Kirigami.Units.shortDuration
+                        }
 
                         // Control animation suppression (for instant collapsing)
                         property bool _suppressAnimations: false
