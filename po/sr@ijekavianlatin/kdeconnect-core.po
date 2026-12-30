@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-core\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 20:27+0000\n"
+"POT-Creation-Date: 2026-12-29 16:38+0000\n"
 "PO-Revision-Date: 2026-12-24 10:00+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -138,27 +138,27 @@ msgstr "Ne mogu da napravim odredišni fajl: %1"
 msgid "Received incomplete file from: %1"
 msgstr "Primljen nedovršen fajl od: %1"
 
-#: kdeconnectconfig.cpp:430 kdeconnectconfig.cpp:464
+#: kdeconnectconfig.cpp:429 kdeconnectconfig.cpp:463
 #, kde-format
 msgid "KDE Connect failed to start"
 msgstr "Propalo pokretanje KDE‑konekcije"
 
-#: kdeconnectconfig.cpp:430
+#: kdeconnectconfig.cpp:429
 #, kde-format
 msgid "Could not generate the private key."
 msgstr "Ne mogu da generišem lični ključ."
 
-#: kdeconnectconfig.cpp:449
+#: kdeconnectconfig.cpp:448
 #, kde-format
 msgid "Could not store private key file: %1"
 msgstr "Ne mogu da smjestim fajl ličnog ključa: %1"
 
-#: kdeconnectconfig.cpp:464
+#: kdeconnectconfig.cpp:463
 #, kde-format
 msgid "Could not generate the device certificate."
 msgstr "Ne mogu da generišem sertifikat uređaja."
 
-#: kdeconnectconfig.cpp:480
+#: kdeconnectconfig.cpp:479
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "Ne mogu da smjestim fajl sertifikata: %1"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 20:27+0000\n"
+"POT-Creation-Date: 2026-12-29 16:38+0000\n"
 "PO-Revision-Date: 2026-12-24 05:29+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -133,27 +133,27 @@ msgstr "სამიზნე ფაილის შექმნა ვერ �
 msgid "Received incomplete file from: %1"
 msgstr "მიღებულია დაუსრულებელი ფაილი წყაროდან: %1"
 
-#: kdeconnectconfig.cpp:430 kdeconnectconfig.cpp:464
+#: kdeconnectconfig.cpp:429 kdeconnectconfig.cpp:463
 #, kde-format
 msgid "KDE Connect failed to start"
 msgstr "KDE Connect-ის გაშვების შეცდომა"
 
-#: kdeconnectconfig.cpp:430
+#: kdeconnectconfig.cpp:429
 #, kde-format
 msgid "Could not generate the private key."
 msgstr "პირადი გასაღების გენერაციის შეცდომა."
 
-#: kdeconnectconfig.cpp:449
+#: kdeconnectconfig.cpp:448
 #, kde-format
 msgid "Could not store private key file: %1"
 msgstr "პირადი გასაღების დამახსოვრების შეცდომა: %1"
 
-#: kdeconnectconfig.cpp:464
+#: kdeconnectconfig.cpp:463
 #, kde-format
 msgid "Could not generate the device certificate."
 msgstr "მოწყობილობის სერტიფიკატის გენერაციის შეცდომა."
 
-#: kdeconnectconfig.cpp:480
+#: kdeconnectconfig.cpp:479
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "სერტიფიკატის ფაილის დამახსოვრების შეცდომა: %1"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-02-03 18:39+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@yahoo.com>\n"
 "Language-Team: Irish Gaelic <kde-i18n-doc@kde.org>\n"
@@ -49,17 +49,17 @@ msgstr "Gléas fáinne"
 msgid "Send files"
 msgstr "Seol comhaid"
 
-#: deviceindicator.cpp:124
+#: deviceindicator.cpp:125
 #, kde-format
 msgid "SMS Messages…"
 msgstr "Teachtaireachtaí SMS…"
 
-#: deviceindicator.cpp:137
+#: deviceindicator.cpp:138
 #, kde-format
 msgid "Run command"
 msgstr "Rith an t-ordú"
 
-#: deviceindicator.cpp:139
+#: deviceindicator.cpp:140
 #, kde-format
 msgid "Add commands"
 msgstr "Cuir orduithe leis"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2024-03-27 23:45+0100\n"
 "Last-Translator: Enol P. <enolp@softastur.org>\n"
 "Language-Team: Asturian <alministradores@softastur.org>\n"
@@ -42,22 +42,17 @@ msgstr ""
 msgid "Listing devices…"
 msgstr ""
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, kde-format
 msgid "Accessing device…"
 msgstr ""
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr ""
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr ""
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr ""

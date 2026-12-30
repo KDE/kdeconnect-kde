@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:58+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2020-01-28 02:48+0000\n"
 "Last-Translator: Subin Siby <subins2000@gmail.com>\n"
 "Language-Team: SMC <smc.org.in>\n"
@@ -260,64 +260,64 @@ msgstr "ഈ ഉപകരണം എത്തിച്ചേരാന്‍ കഴ
 msgid "Please choose a file"
 msgstr "ഒരു ഫയൽ തിരഞ്ഞെടുക്കുക"
 
-#: qml/Main.qml:93
+#: qml/Main.qml:100
 #, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
 msgstr ""
 
-#: qml/Main.qml:94
+#: qml/Main.qml:101
 #, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
 msgstr ""
 
-#: qml/Main.qml:113
+#: qml/Main.qml:120
 #, fuzzy, kde-format
 #| msgid "Find Device"
 msgid "Devices"
 msgstr "ഉപകരണം കണ്ടെത്തുക"
 
-#: qml/Main.qml:121
+#: qml/Main.qml:128
 #, kde-format
 msgctxt "@action:button"
 msgid "Refresh"
 msgstr ""
 
-#: qml/Main.qml:124
+#: qml/Main.qml:131
 #, fuzzy, kde-format
 #| msgid "Find Device"
 msgctxt "@action:button accessible"
 msgid "Refresh Devices"
 msgstr "ഉപകരണം കണ്ടെത്തുക"
 
-#: qml/Main.qml:160
+#: qml/Main.qml:167
 #, kde-format
 msgid "Remembered"
 msgstr "ഓർമ്മിച്ചത്"
 
-#: qml/Main.qml:162
+#: qml/Main.qml:169
 #, kde-format
 msgid "Available"
 msgstr "ലഭ്യമായത്"
 
-#: qml/Main.qml:164
+#: qml/Main.qml:171
 #, kde-format
 msgid "Connected"
 msgstr "ബന്ധിപ്പിച്ചു"
 
-#: qml/Main.qml:169
+#: qml/Main.qml:176
 #, kde-format
 msgid "No devices found"
 msgstr "ഉപകരണങ്ങളൊന്നും കണ്ടെത്തിയില്ല"
 
-#: qml/Main.qml:248
+#: qml/Main.qml:255
 #, kde-format
 msgctxt "@action:button"
 msgid "Settings"
 msgstr ""
 
-#: qml/Main.qml:263
+#: qml/Main.qml:270
 #, kde-format
 msgid "Settings"
 msgstr ""

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2024-01-29 22:59-0600\n"
 "Last-Translator: A S Alam <aalam@punlinux.org>\n"
 "Language-Team: Punjabi <kde-i18n-doc@kde.org>\n"
@@ -43,23 +43,21 @@ msgstr "%0 ਕੋਲ ਕੋਈ ਰਿਮੋਟ ਫਾਇਲ-ਸਿਸਟਮ ਪ�
 msgid "Listing devices…"
 msgstr "...ਡਿਵਾਈਸ ਲਿਸਟ ਕੀਤੇ ਜਾ ਰਹੇ ਹਨ"
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, fuzzy, kde-format
 #| msgid "Accessing device..."
 msgid "Accessing device…"
 msgstr "...ਡਿਵਾਈਸ ਅਸੈਸ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "ਬੈਕਗਰਾਊਂਡ ਸੇਵਾ ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr ""
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr ""
+
+#~ msgid "Could not contact background service."
+#~ msgstr "ਬੈਕਗਰਾਊਂਡ ਸੇਵਾ ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"

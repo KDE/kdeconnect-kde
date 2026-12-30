@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:58+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-12-03 09:12+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -262,62 +262,62 @@ msgstr "الجهاز غير قابل الوصول"
 msgid "Please choose a file"
 msgstr "رجاءً اختر ملفا"
 
-#: qml/Main.qml:93
+#: qml/Main.qml:100
 #, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
 msgstr "افتح قائمة الأجهزة"
 
-#: qml/Main.qml:94
+#: qml/Main.qml:101
 #, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
 msgstr "أغلق قائمة الأجهزة"
 
-#: qml/Main.qml:113
+#: qml/Main.qml:120
 #, kde-format
 msgid "Devices"
 msgstr "الأجهزة"
 
-#: qml/Main.qml:121
+#: qml/Main.qml:128
 #, kde-format
 msgctxt "@action:button"
 msgid "Refresh"
 msgstr "حدّث"
 
-#: qml/Main.qml:124
+#: qml/Main.qml:131
 #, kde-format
 msgctxt "@action:button accessible"
 msgid "Refresh Devices"
 msgstr "حدّث الأجهزة"
 
-#: qml/Main.qml:160
+#: qml/Main.qml:167
 #, kde-format
 msgid "Remembered"
 msgstr "متذكَّرة"
 
-#: qml/Main.qml:162
+#: qml/Main.qml:169
 #, kde-format
 msgid "Available"
 msgstr "متوفّرة"
 
-#: qml/Main.qml:164
+#: qml/Main.qml:171
 #, kde-format
 msgid "Connected"
 msgstr "متّصل"
 
-#: qml/Main.qml:169
+#: qml/Main.qml:176
 #, kde-format
 msgid "No devices found"
 msgstr "لم يُعثر على أجهزة"
 
-#: qml/Main.qml:248
+#: qml/Main.qml:255
 #, kde-format
 msgctxt "@action:button"
 msgid "Settings"
 msgstr "إعدادات"
 
-#: qml/Main.qml:263
+#: qml/Main.qml:270
 #, kde-format
 msgid "Settings"
 msgstr "إعدادات"

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:03+0000\n"
-"PO-Revision-Date: 2026-10-07 19:19+0300\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
+"PO-Revision-Date: 2026-12-30 00:47+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: battery/batteryplugin.cpp:106
 #, kde-format
@@ -37,7 +37,7 @@ msgstr "Bu aygıttan panoyu kendiliğinden paylaş"
 #: clipboard/kdeconnect_clipboard_config.qml:42
 #, kde-format
 msgid "Including passwords (as marked by password managers)"
-msgstr "Parolalar dahil (parola yöneticileri tarafından imlendiği gibi)"
+msgstr "Parolalar dâhil (parola yöneticileri tarafından imlendiği gibi)"
 
 #: clipboard/kdeconnect_clipboard_config.qml:55
 #, kde-format
@@ -366,38 +366,38 @@ msgstr ""
 "Bu dizgi, özeti ve yukarıda seçilmiş olması durumunda bildirimlerin "
 "gövdesine uygulanır."
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:169
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "Sshfs başlatılamadı"
-
-#: sftp/mounter.cpp:172
-#, kde-format
-msgid "sshfs process crashed"
-msgstr "sshfs işlemi çöktü"
 
 #: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "Sshfs’de bilinmeyen hata"
 
-#: sftp/mounter.cpp:187
+#: sftp/mounter.cpp:186
+#, kde-format
+msgid "sshfs process crashed"
+msgstr "sshfs işlemi çöktü"
+
+#: sftp/mounter.cpp:189
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr ""
 "Dosya sistemine erişirken hata oluştu. sshfs çıkış kodu %0 ile tamamlandı"
 
-#: sftp/mounter.cpp:196
+#: sftp/mounter.cpp:198
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "Dosya sistemi bağlanamadı: Aygıt yanıt vermiyor"
 
-#: sftp/sftpplugin-win.cpp:97
+#: sftp/sftpplugin-win.cpp:96
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: sftp/sftpplugin-win.cpp:98
+#: sftp/sftpplugin-win.cpp:97
 #, kde-format
 msgid "Cannot handle SFTP protocol. Apologies for the inconvenience"
 msgstr "SFTP protokolü işlenemiyor. Rahatsızlıktan dolayı özür dilerim"
@@ -422,41 +422,41 @@ msgstr "Dosyaları şuraya kaydet:"
 msgid "%1 in the path will be replaced with the specific device name"
 msgstr "Yoldaki %1, özel aygıt adı ile değiştirilir"
 
-#: share/shareplugin.cpp:163
+#: share/shareplugin.cpp:153
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text copied to clipboard"
 msgstr "Paylaşılan metin panoya kopyalandı"
 
-#: share/shareplugin.cpp:167
+#: share/shareplugin.cpp:157
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text from %1 copied to clipboard"
 msgstr "%1 aygıtından alınan metin panoya kopyalandı"
 
-#: share/shareplugin.cpp:211
+#: share/shareplugin.cpp:201
 #, kde-format
 msgctxt "@action:button Edit text with default text editor"
 msgid "Open in Text Editor"
 msgstr "Metin Düzenleyicisinde Aç"
 
-#: share/shareplugin.cpp:215
+#: share/shareplugin.cpp:205
 #, kde-format
 msgctxt "@action:button Open URL with default app"
 msgid "Open Link"
 msgstr "Bağlantıyı Aç"
 
-#: share/shareplugin.cpp:264 share/shareplugin.cpp:269
+#: share/shareplugin.cpp:253 share/shareplugin.cpp:258
 #, kde-format
 msgid "Could not share file"
 msgstr "Dosya paylaşılamadı"
 
-#: share/shareplugin.cpp:264
+#: share/shareplugin.cpp:253
 #, kde-format
 msgid "%1 does not exist"
 msgstr "%1 yok"
 
-#: share/shareplugin.cpp:269
+#: share/shareplugin.cpp:258
 #, kde-format
 msgid "Permission denied: %1"
 msgstr "İzin reddedildi: %1"
@@ -503,7 +503,7 @@ msgstr ""
 "Başka bir aygıt bu kenarı hâlihazırda rezerve etti. Bu, her iki aygıt da "
 "bağlıyken beklenmedik sonuçlara neden olabilir."
 
-#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:79
 #, kde-format
 msgid "unknown number"
 msgstr "bilinmeyen numara"
@@ -518,7 +518,7 @@ msgstr "Gelen arama: %1"
 msgid "Missed call from %1"
 msgstr "Yanıtsız arama: %1"
 
-#: telephony/telephonyplugin.cpp:66
+#: telephony/telephonyplugin.cpp:69
 #, kde-format
 msgid "Mute Call"
 msgstr "Aramayı Sessize Al"

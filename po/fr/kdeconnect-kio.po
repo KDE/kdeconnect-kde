@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2026-04-09 12:07+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -47,25 +47,23 @@ msgstr "%0 n'a aucun module externe de système de fichiers à distance"
 msgid "Listing devices…"
 msgstr "Construction de la liste des périphériques en cours..."
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, kde-format
 msgid "Accessing device…"
 msgstr "Accès au périphérique en cours..."
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "Impossible de contacter le service d'arrière plan."
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDEConnect"
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "Impossible d'obtenir le point de montage : %1"
+
+#~ msgid "Could not contact background service."
+#~ msgstr "Impossible de contacter le service d'arrière plan."
 
 #~ msgid "Could not mount device filesystem"
 #~ msgstr "Impossible de monter le système de fichiers du périphérique"

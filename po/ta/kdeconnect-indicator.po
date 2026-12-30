@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-05-10 16:43+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -48,17 +48,17 @@ msgstr "சாதனத்தை ஒலிக்க செய்"
 msgid "Send files"
 msgstr "கோப்புகளை அனுப்பு"
 
-#: deviceindicator.cpp:124
+#: deviceindicator.cpp:125
 #, kde-format
 msgid "SMS Messages…"
 msgstr "SMS குறுஞ்செய்திகள்…"
 
-#: deviceindicator.cpp:137
+#: deviceindicator.cpp:138
 #, kde-format
 msgid "Run command"
 msgstr "கட்டளையை இயக்கு"
 
-#: deviceindicator.cpp:139
+#: deviceindicator.cpp:140
 #, kde-format
 msgid "Add commands"
 msgstr "கட்டளைகளை சேர்"

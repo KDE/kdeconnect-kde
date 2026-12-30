@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-core\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 20:27+0000\n"
+"POT-Creation-Date: 2026-12-29 16:38+0000\n"
 "PO-Revision-Date: 2026-11-20 15:46+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -131,27 +131,27 @@ msgstr "Möljaldagi faylni yaratib bölmadi: %1"
 msgid "Received incomplete file from: %1"
 msgstr "%1 dan çala fayl qabul qilindi"
 
-#: kdeconnectconfig.cpp:430 kdeconnectconfig.cpp:464
+#: kdeconnectconfig.cpp:429 kdeconnectconfig.cpp:463
 #, kde-format
 msgid "KDE Connect failed to start"
 msgstr "KDE Connect işga tuşmadi"
 
-#: kdeconnectconfig.cpp:430
+#: kdeconnectconfig.cpp:429
 #, kde-format
 msgid "Could not generate the private key."
 msgstr "Maxfiy kalitni yaratib bölmadi."
 
-#: kdeconnectconfig.cpp:449
+#: kdeconnectconfig.cpp:448
 #, kde-format
 msgid "Could not store private key file: %1"
 msgstr "Maxfiy kalit faylini saqlab bölmadi: %1"
 
-#: kdeconnectconfig.cpp:464
+#: kdeconnectconfig.cpp:463
 #, kde-format
 msgid "Could not generate the device certificate."
 msgstr "Qurilma sertifikatini yaratib bölmadi."
 
-#: kdeconnectconfig.cpp:480
+#: kdeconnectconfig.cpp:479
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr "Sertifikat faylini saqlab bölmadi: %1"
@@ -170,7 +170,7 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
-"Uşbu Mac kompyuterini boşqa qurilmalaringizdan boşqariş uçun KDE Connectʼni "
+"Uşbu Mac kompyuterini boşqa qurilmalaringizdan boşqariş uçun KDE Connectni "
 "'System & App Protection Override' röyxatiga qöşing va 'Override System "
 "Protections'ni tanlang."
 

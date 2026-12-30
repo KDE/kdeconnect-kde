@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:58+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-02-22 07:19+0100\n"
 "Last-Translator: Imre Eilertsen <imreeil42@gmail.com>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -263,62 +263,62 @@ msgstr "Denne enheten kan ikke nås"
 msgid "Please choose a file"
 msgstr "Vennligst velg en fil"
 
-#: qml/Main.qml:93
+#: qml/Main.qml:100
 #, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
 msgstr ""
 
-#: qml/Main.qml:94
+#: qml/Main.qml:101
 #, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
 msgstr ""
 
-#: qml/Main.qml:113
+#: qml/Main.qml:120
 #, kde-format
 msgid "Devices"
 msgstr "Enheter"
 
-#: qml/Main.qml:121
+#: qml/Main.qml:128
 #, kde-format
 msgctxt "@action:button"
 msgid "Refresh"
 msgstr "Oppfrisk"
 
-#: qml/Main.qml:124
+#: qml/Main.qml:131
 #, kde-format
 msgctxt "@action:button accessible"
 msgid "Refresh Devices"
 msgstr "Oppfrisk enheter"
 
-#: qml/Main.qml:160
+#: qml/Main.qml:167
 #, kde-format
 msgid "Remembered"
 msgstr "Husket på"
 
-#: qml/Main.qml:162
+#: qml/Main.qml:169
 #, kde-format
 msgid "Available"
 msgstr "Tilgjengelig"
 
-#: qml/Main.qml:164
+#: qml/Main.qml:171
 #, kde-format
 msgid "Connected"
 msgstr "Tilkoblet"
 
-#: qml/Main.qml:169
+#: qml/Main.qml:176
 #, kde-format
 msgid "No devices found"
 msgstr "Ingen enheter funnet"
 
-#: qml/Main.qml:248
+#: qml/Main.qml:255
 #, kde-format
 msgctxt "@action:button"
 msgid "Settings"
 msgstr ""
 
-#: qml/Main.qml:263
+#: qml/Main.qml:270
 #, kde-format
 msgid "Settings"
 msgstr "Innstillinger"

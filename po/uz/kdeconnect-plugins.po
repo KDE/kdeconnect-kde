@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:03+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-11-20 15:46+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -239,7 +239,7 @@ msgstr "Buyruq qöşiş"
 #: runcommand/kdeconnect_runcommand_config.qml:200
 #, kde-format
 msgid "Name:"
-msgstr "Ismi:"
+msgstr "Nomi:"
 
 #: runcommand/kdeconnect_runcommand_config.qml:126
 #: runcommand/kdeconnect_runcommand_config.qml:204
@@ -364,37 +364,37 @@ msgstr ""
 "Bu andoza bildirişnomalarning qisqaça mazmuniga va, yuqorida tanlangan "
 "bölsa, asosiy matniga qöllaniladi."
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:169
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "sshfs-ni işga tuşirib bölmadi"
-
-#: sftp/mounter.cpp:172
-#, kde-format
-msgid "sshfs process crashed"
-msgstr "sshfs jarayoni halokatga uçradi"
 
 #: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "sshfs-da nomaʼlum xatolik"
 
-#: sftp/mounter.cpp:187
+#: sftp/mounter.cpp:186
+#, kde-format
+msgid "sshfs process crashed"
+msgstr "sshfs jarayoni halokatga uçradi"
+
+#: sftp/mounter.cpp:189
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "Fayl tizimiga kirişda xato. sshfs %0 çiqiş kodi bilan yakunlandi"
 
-#: sftp/mounter.cpp:196
+#: sftp/mounter.cpp:198
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "Fayl tizimini ulab bölmadi: qurilma javob bermayapti"
 
-#: sftp/sftpplugin-win.cpp:97
+#: sftp/sftpplugin-win.cpp:96
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: sftp/sftpplugin-win.cpp:98
+#: sftp/sftpplugin-win.cpp:97
 #, kde-format
 msgid "Cannot handle SFTP protocol. Apologies for the inconvenience"
 msgstr "SFTP protokoliga işlov berib bölmadi. Noqulaylik uçun uzr söraymiz"
@@ -419,41 +419,41 @@ msgstr "Fayllarni bu yerda saqlaş:"
 msgid "%1 in the path will be replaced with the specific device name"
 msgstr "Yöldagi %1 muayyan qurilma nomi bilan almaştiriladi"
 
-#: share/shareplugin.cpp:163
+#: share/shareplugin.cpp:153
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text copied to clipboard"
 msgstr "Ulaşilgan matn vaqtinçalik xotiraga nusxalandi"
 
-#: share/shareplugin.cpp:167
+#: share/shareplugin.cpp:157
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text from %1 copied to clipboard"
 msgstr "%1 dan ulaşilgan matn vaqtinçalik xotiraga nusxalandi"
 
-#: share/shareplugin.cpp:211
+#: share/shareplugin.cpp:201
 #, kde-format
 msgctxt "@action:button Edit text with default text editor"
 msgid "Open in Text Editor"
 msgstr "Matn muharririda oçiş"
 
-#: share/shareplugin.cpp:215
+#: share/shareplugin.cpp:205
 #, kde-format
 msgctxt "@action:button Open URL with default app"
 msgid "Open Link"
 msgstr "Havolani oçiş"
 
-#: share/shareplugin.cpp:264 share/shareplugin.cpp:269
+#: share/shareplugin.cpp:253 share/shareplugin.cpp:258
 #, kde-format
 msgid "Could not share file"
 msgstr "Faylni ulaşib bölmadi"
 
-#: share/shareplugin.cpp:264
+#: share/shareplugin.cpp:253
 #, kde-format
 msgid "%1 does not exist"
 msgstr "%1 mavjud emas"
 
-#: share/shareplugin.cpp:269
+#: share/shareplugin.cpp:258
 #, kde-format
 msgid "Permission denied: %1"
 msgstr "Ruxsat rad etildi: %1"
@@ -500,7 +500,7 @@ msgstr ""
 "Boşqa qurilma uşbu qirrani allaqaçon band qilgan. Ikkalasi bir vaqtda "
 "ulanganda bu kutilmagan natijalarga olib kelişi mumkin."
 
-#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:79
 #, kde-format
 msgid "unknown number"
 msgstr "nomaʼlum raqam"
@@ -515,7 +515,7 @@ msgstr "%1 dan kiruvçi qönğiroq"
 msgid "Missed call from %1"
 msgstr "%1 dan ötkazib yuborilgan qönğiroq"
 
-#: telephony/telephonyplugin.cpp:66
+#: telephony/telephonyplugin.cpp:69
 #, kde-format
 msgid "Mute Call"
 msgstr "Qönğiroq ovozini öçiriş"

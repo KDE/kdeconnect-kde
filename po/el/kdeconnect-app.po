@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:58+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2024-09-19 21:41+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -265,65 +265,65 @@ msgstr "Αυτή η συσκευή δεν είναι προσβάσιμη"
 msgid "Please choose a file"
 msgstr "Επιλέξτε αρχείο"
 
-#: qml/Main.qml:93
+#: qml/Main.qml:100
 #, fuzzy, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
 msgstr "Άνοιγμα λίστας συσκευών"
 
-#: qml/Main.qml:94
+#: qml/Main.qml:101
 #, fuzzy, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
 msgstr "Κλείσιμο λίστας συσκευών"
 
-#: qml/Main.qml:113
+#: qml/Main.qml:120
 #, fuzzy, kde-format
 #| msgid "Find Device"
 msgid "Devices"
 msgstr "Συσκευές"
 
-#: qml/Main.qml:121
+#: qml/Main.qml:128
 #, fuzzy, kde-format
 msgctxt "@action:button"
 msgid "Refresh"
 msgstr "Ανανέωση"
 
-#: qml/Main.qml:124
+#: qml/Main.qml:131
 #, fuzzy, kde-format
 #| msgid "Find Device"
 msgctxt "@action:button accessible"
 msgid "Refresh Devices"
 msgstr "Ανανέωση συσκευών"
 
-#: qml/Main.qml:160
+#: qml/Main.qml:167
 #, kde-format
 msgid "Remembered"
 msgstr "Στη μνήμη"
 
-#: qml/Main.qml:162
+#: qml/Main.qml:169
 #, kde-format
 msgid "Available"
 msgstr "Διαθέσιμη"
 
-#: qml/Main.qml:164
+#: qml/Main.qml:171
 #, kde-format
 msgid "Connected"
 msgstr "Συνδεδεμένη"
 
-#: qml/Main.qml:169
+#: qml/Main.qml:176
 #, kde-format
 msgid "No devices found"
 msgstr "Δεν βρέθηκαν συσκευές"
 
-#: qml/Main.qml:248
+#: qml/Main.qml:255
 #, fuzzy, kde-format
 #| msgid "Plugin Settings"
 msgctxt "@action:button"
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: qml/Main.qml:263
+#: qml/Main.qml:270
 #, fuzzy, kde-format
 #| msgid "Plugin Settings"
 msgid "Settings"

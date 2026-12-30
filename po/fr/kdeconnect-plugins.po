@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:03+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-07-28 07:06+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -378,40 +378,40 @@ msgstr ""
 "Ce schéma est appliqué au résumé et, si l'option est sélectionnée, au corps "
 "de la notification."
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:169
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "Impossible de démarrer sshfs"
-
-#: sftp/mounter.cpp:172
-#, kde-format
-msgid "sshfs process crashed"
-msgstr "Le processus sshfs s'est arrêté de façon anormale."
 
 #: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "Erreur inconnue de « sshfs »"
 
-#: sftp/mounter.cpp:187
+#: sftp/mounter.cpp:186
+#, kde-format
+msgid "sshfs process crashed"
+msgstr "Le processus sshfs s'est arrêté de façon anormale."
+
+#: sftp/mounter.cpp:189
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr ""
 "Erreur lors de l'accès au système de fichiers. sshfs a renvoyé le code de "
 "sortie %0"
 
-#: sftp/mounter.cpp:196
+#: sftp/mounter.cpp:198
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr ""
 "Impossible de monter le système de fichiers : le périphérique ne répond pas"
 
-#: sftp/sftpplugin-win.cpp:97
+#: sftp/sftpplugin-win.cpp:96
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDEConnect"
 
-#: sftp/sftpplugin-win.cpp:98
+#: sftp/sftpplugin-win.cpp:97
 #, kde-format
 msgid "Cannot handle SFTP protocol. Apologies for the inconvenience"
 msgstr ""
@@ -438,41 +438,41 @@ msgstr "Enregistrer les fichiers dans :"
 msgid "%1 in the path will be replaced with the specific device name"
 msgstr "%1 dans l'emplacement sera remplacé par le nom associé du périphérique"
 
-#: share/shareplugin.cpp:163
+#: share/shareplugin.cpp:153
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text copied to clipboard"
 msgstr "Texte partagé copié dans le presse-papier"
 
-#: share/shareplugin.cpp:167
+#: share/shareplugin.cpp:157
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text from %1 copied to clipboard"
 msgstr "Texte partagé à partir de %1, copié dans le presse-papier"
 
-#: share/shareplugin.cpp:211
+#: share/shareplugin.cpp:201
 #, kde-format
 msgctxt "@action:button Edit text with default text editor"
 msgid "Open in Text Editor"
 msgstr "Ouvrir dans un éditeur de texte"
 
-#: share/shareplugin.cpp:215
+#: share/shareplugin.cpp:205
 #, kde-format
 msgctxt "@action:button Open URL with default app"
 msgid "Open Link"
 msgstr "Ouvrir un lien"
 
-#: share/shareplugin.cpp:264 share/shareplugin.cpp:269
+#: share/shareplugin.cpp:253 share/shareplugin.cpp:258
 #, kde-format
 msgid "Could not share file"
 msgstr "Impossible de partager le fichier"
 
-#: share/shareplugin.cpp:264
+#: share/shareplugin.cpp:253
 #, kde-format
 msgid "%1 does not exist"
 msgstr "%1 n'existe pas."
 
-#: share/shareplugin.cpp:269
+#: share/shareplugin.cpp:258
 #, kde-format
 msgid "Permission denied: %1"
 msgstr "Permission refusée : %1"
@@ -520,7 +520,7 @@ msgstr ""
 "résultats inattendus lorsque les deux périphériques sont connectés en même "
 "temps."
 
-#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:79
 #, kde-format
 msgid "unknown number"
 msgstr "numéro inconnu"
@@ -535,7 +535,7 @@ msgstr "Appel entrant provenant de %1"
 msgid "Missed call from %1"
 msgstr "Appel manqué provenant de %1"
 
-#: telephony/telephonyplugin.cpp:66
+#: telephony/telephonyplugin.cpp:69
 #, kde-format
 msgid "Mute Call"
 msgstr "Couper le son"

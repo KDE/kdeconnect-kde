@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:58+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-11-24 08:11+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -266,62 +266,62 @@ msgstr "Это устройство недоступно"
 msgid "Please choose a file"
 msgstr "Выберите файл"
 
-#: qml/Main.qml:93
+#: qml/Main.qml:100
 #, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
 msgstr "Открыть список устройств"
 
-#: qml/Main.qml:94
+#: qml/Main.qml:101
 #, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
 msgstr "Закрыть список устройств"
 
-#: qml/Main.qml:113
+#: qml/Main.qml:120
 #, kde-format
 msgid "Devices"
 msgstr "Устройства"
 
-#: qml/Main.qml:121
+#: qml/Main.qml:128
 #, kde-format
 msgctxt "@action:button"
 msgid "Refresh"
 msgstr "Обновить"
 
-#: qml/Main.qml:124
+#: qml/Main.qml:131
 #, kde-format
 msgctxt "@action:button accessible"
 msgid "Refresh Devices"
 msgstr "Обновить список устройств"
 
-#: qml/Main.qml:160
+#: qml/Main.qml:167
 #, kde-format
 msgid "Remembered"
 msgstr "В списке"
 
-#: qml/Main.qml:162
+#: qml/Main.qml:169
 #, kde-format
 msgid "Available"
 msgstr "Доступно"
 
-#: qml/Main.qml:164
+#: qml/Main.qml:171
 #, kde-format
 msgid "Connected"
 msgstr "Подключено"
 
-#: qml/Main.qml:169
+#: qml/Main.qml:176
 #, kde-format
 msgid "No devices found"
 msgstr "Устройств не найдено"
 
-#: qml/Main.qml:248
+#: qml/Main.qml:255
 #, kde-format
 msgctxt "@action:button"
 msgid "Settings"
 msgstr "Параметры"
 
-#: qml/Main.qml:263
+#: qml/Main.qml:270
 #, kde-format
 msgid "Settings"
 msgstr "Параметры"

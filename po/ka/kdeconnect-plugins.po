@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:03+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-07-27 07:49+0200\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -366,37 +366,37 @@ msgstr ""
 "გაიგზავნოს.\n"
 "ეს ნიმუში გადატარდება შეჯამებებზე და თუ ჩართულია, გაფრთხილების სხეულზე."
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:169
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "SSHFS-ის გაშვების შეცდომა"
-
-#: sftp/mounter.cpp:172
-#, kde-format
-msgid "sshfs process crashed"
-msgstr "sshfs -ის პროცესი ავარიულად დასრულდა"
 
 #: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "უცნობი შეცდომა sshfs-ში"
 
-#: sftp/mounter.cpp:187
+#: sftp/mounter.cpp:186
+#, kde-format
+msgid "sshfs process crashed"
+msgstr "sshfs -ის პროცესი ავარიულად დასრულდა"
+
+#: sftp/mounter.cpp:189
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr "ფაილურ სისტემასთან წვდომისას sshfs-მა მუშაობა დაასრულა კოდით %0"
 
-#: sftp/mounter.cpp:196
+#: sftp/mounter.cpp:198
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "ფაილური სისტემის მიმაგრების შეცდომა: მოწყობილობა არ გვპასუხობს"
 
-#: sftp/sftpplugin-win.cpp:97
+#: sftp/sftpplugin-win.cpp:96
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: sftp/sftpplugin-win.cpp:98
+#: sftp/sftpplugin-win.cpp:97
 #, kde-format
 msgid "Cannot handle SFTP protocol. Apologies for the inconvenience"
 msgstr "SFTP პროტოკოლის მხარდაჭერა არ არსებობს. ბოდიში უხერხულობისთვის"
@@ -421,41 +421,41 @@ msgstr "ფაილების შენახვა:"
 msgid "%1 in the path will be replaced with the specific device name"
 msgstr "%1 ბილიკში მითითებული მოწყობილობის სახელით შეიცვლება"
 
-#: share/shareplugin.cpp:163
+#: share/shareplugin.cpp:153
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text copied to clipboard"
 msgstr "გაზიარებული ტექსტი დაკოპირდა ბუფერში"
 
-#: share/shareplugin.cpp:167
+#: share/shareplugin.cpp:157
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text from %1 copied to clipboard"
 msgstr "გაზიარებული ტექსტი %1-სგან ბუფერში დაკოპირდა"
 
-#: share/shareplugin.cpp:211
+#: share/shareplugin.cpp:201
 #, kde-format
 msgctxt "@action:button Edit text with default text editor"
 msgid "Open in Text Editor"
 msgstr "ტექსტურ რედაქტორში გახსნა"
 
-#: share/shareplugin.cpp:215
+#: share/shareplugin.cpp:205
 #, kde-format
 msgctxt "@action:button Open URL with default app"
 msgid "Open Link"
 msgstr "ბმულის გახსნა"
 
-#: share/shareplugin.cpp:264 share/shareplugin.cpp:269
+#: share/shareplugin.cpp:253 share/shareplugin.cpp:258
 #, kde-format
 msgid "Could not share file"
 msgstr "ფაილის გაზიარების შეცდომა"
 
-#: share/shareplugin.cpp:264
+#: share/shareplugin.cpp:253
 #, kde-format
 msgid "%1 does not exist"
 msgstr "%1 არ არსებობს"
 
-#: share/shareplugin.cpp:269
+#: share/shareplugin.cpp:258
 #, kde-format
 msgid "Permission denied: %1"
 msgstr "წვდომა აკრძალულია: %1"
@@ -502,7 +502,7 @@ msgstr ""
 "ეს წიბო უკვე დაჯავშნულია სხვა მოწყობილობის მიერ. თუ ორივე ერთდროულად იქნება "
 "დაკავშირებული, ამას მოულოდნელ შედეგებამდე მიყვანა შეუძლია."
 
-#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:79
 #, kde-format
 msgid "unknown number"
 msgstr "უცნობი ნომერი"
@@ -517,7 +517,7 @@ msgstr "შემომავალი ზარი %1-დან"
 msgid "Missed call from %1"
 msgstr "გამოტოვებული ზარი %1-დან"
 
-#: telephony/telephonyplugin.cpp:66
+#: telephony/telephonyplugin.cpp:69
 #, kde-format
 msgid "Mute Call"
 msgstr "ზარის დადუმება"

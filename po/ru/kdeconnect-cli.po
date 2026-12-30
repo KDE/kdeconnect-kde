@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-09 00:55+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-11-10 07:46+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -309,60 +309,65 @@ msgstr "Устройств не найдено"
 msgid "(unpaired)"
 msgstr "(не сопряжено)"
 
-#: kdeconnect-cli.cpp:247
+#: kdeconnect-cli.cpp:212 kdeconnect-cli.cpp:218
+#, kde-format
+msgid "error: no backend named \"%1\""
+msgstr ""
+
+#: kdeconnect-cli.cpp:244
 #, kde-format
 msgctxt "A file or URL was shared"
 msgid "Shared %1"
 msgstr "Отправлено: %1"
 
-#: kdeconnect-cli.cpp:260
+#: kdeconnect-cli.cpp:254
 #, kde-format
 msgid "Shared text: %1"
 msgstr "Отправлен текст: %1"
 
-#: kdeconnect-cli.cpp:271
+#: kdeconnect-cli.cpp:265
 #, kde-format
 msgctxt "device has requested to lock peer device"
 msgid "Requested to lock %1."
 msgstr "Запрошено блокирование %1"
 
-#: kdeconnect-cli.cpp:273
+#: kdeconnect-cli.cpp:267
 #, kde-format
 msgctxt "device has requested to unlock peer device"
 msgid "Requested to unlock %1."
 msgstr "Запрошено разблокирование %1"
 
-#: kdeconnect-cli.cpp:284
+#: kdeconnect-cli.cpp:278
 #, kde-format
 msgid "waiting for device…"
 msgstr "ожидание устройства…"
 
-#: kdeconnect-cli.cpp:297
+#: kdeconnect-cli.cpp:291
 #, kde-format
 msgid "Device not found"
 msgstr "Устройство не найдено"
 
-#: kdeconnect-cli.cpp:299
+#: kdeconnect-cli.cpp:293
 #, kde-format
 msgid "Already paired"
 msgstr "Устройство уже сопряжено"
 
-#: kdeconnect-cli.cpp:301
+#: kdeconnect-cli.cpp:295
 #, kde-format
 msgid "Pair requested"
 msgstr "Запрошено сопряжение"
 
-#: kdeconnect-cli.cpp:311
+#: kdeconnect-cli.cpp:305
 #, kde-format
 msgid "Already not paired"
 msgstr "Сопряжение уже разорвано"
 
-#: kdeconnect-cli.cpp:313
+#: kdeconnect-cli.cpp:307
 #, kde-format
 msgid "Successfully unpaired"
 msgstr "Сопряжение разорвано"
 
-#: kdeconnect-cli.cpp:371
+#: kdeconnect-cli.cpp:362
 #, kde-format
 msgid ""
 "error: should specify the SMS's recipient by passing --destination <phone "
@@ -370,6 +375,16 @@ msgid ""
 msgstr ""
 "ошибка: необходимо указать получателя SMS, передав параметр «--destination "
 "<номер телефона>»"
+
+#: kdeconnect-cli.cpp:439
+#, kde-format
+msgid "error: couldn't send the request to the device"
+msgstr ""
+
+#: kdeconnect-cli.cpp:450
+#, kde-format
+msgid "error: "
+msgstr "ошибка: "
 
 #~ msgctxt ""
 #~ "Details on how a device is connected eg: on <network address> via "
@@ -405,6 +420,3 @@ msgstr ""
 
 #~ msgid "Couldn't share %1"
 #~ msgstr "Не удалось отправить %1"
-
-#~ msgid "error: "
-#~ msgstr "ошибка: "

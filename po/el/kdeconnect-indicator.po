@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2024-09-20 10:20+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -50,18 +50,18 @@ msgstr "Ήχος συσκευής"
 msgid "Send files"
 msgstr "Αποστολή αρχείων"
 
-#: deviceindicator.cpp:124
+#: deviceindicator.cpp:125
 #, fuzzy, kde-format
 #| msgid "SMS Messages..."
 msgid "SMS Messages…"
 msgstr "Μηνύματα SMS…"
 
-#: deviceindicator.cpp:137
+#: deviceindicator.cpp:138
 #, kde-format
 msgid "Run command"
 msgstr "Εκτέλεση εντολής"
 
-#: deviceindicator.cpp:139
+#: deviceindicator.cpp:140
 #, kde-format
 msgid "Add commands"
 msgstr "Προσθήκη εντολών"

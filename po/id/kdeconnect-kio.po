@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2022-08-26 23:44+0700\n"
 "Last-Translator: Wantoyèk <wantoyek@gmail.com>\n"
 "Language-Team: https://t.me/Localizations_KDE_Indonesia\n"
@@ -43,26 +43,24 @@ msgstr "%0 tidak memiliki Remote Filesystem"
 msgid "Listing devices…"
 msgstr "Pendaftaran peranti..."
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, fuzzy, kde-format
 #| msgid "Accessing device..."
 msgid "Accessing device…"
 msgstr "Pengaksesan peranti..."
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "Tidak bisa mengontak layanan latarbelakang."
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr ""
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr ""
+
+#~ msgid "Could not contact background service."
+#~ msgstr "Tidak bisa mengontak layanan latarbelakang."
 
 #~ msgid "Could not mount device filesystem"
 #~ msgstr "Tidak dapat mengait filesystem perangkat"

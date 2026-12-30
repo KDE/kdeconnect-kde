@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:58+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-11-29 08:58+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -261,62 +261,62 @@ msgstr "ეს მოწყობილობა მიუწვდომელ�
 msgid "Please choose a file"
 msgstr "გთხოვთ, აირჩიოთ ფაილი"
 
-#: qml/Main.qml:93
+#: qml/Main.qml:100
 #, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
 msgstr "მოწყობილობების სიის გახსნა"
 
-#: qml/Main.qml:94
+#: qml/Main.qml:101
 #, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
 msgstr "მოწყობილობების სიის დახურვა"
 
-#: qml/Main.qml:113
+#: qml/Main.qml:120
 #, kde-format
 msgid "Devices"
 msgstr "მოწყობილობები"
 
-#: qml/Main.qml:121
+#: qml/Main.qml:128
 #, kde-format
 msgctxt "@action:button"
 msgid "Refresh"
 msgstr "განახლება"
 
-#: qml/Main.qml:124
+#: qml/Main.qml:131
 #, kde-format
 msgctxt "@action:button accessible"
 msgid "Refresh Devices"
 msgstr "მოწყობილობების სიის განახლება"
 
-#: qml/Main.qml:160
+#: qml/Main.qml:167
 #, kde-format
 msgid "Remembered"
 msgstr "დამახსოვრებულია"
 
-#: qml/Main.qml:162
+#: qml/Main.qml:169
 #, kde-format
 msgid "Available"
 msgstr "ხელმისაწვდომია"
 
-#: qml/Main.qml:164
+#: qml/Main.qml:171
 #, kde-format
 msgid "Connected"
 msgstr "დაკავშირებულია"
 
-#: qml/Main.qml:169
+#: qml/Main.qml:176
 #, kde-format
 msgid "No devices found"
 msgstr "მოწყობილობების პოვნა ვერ მოხერხდა"
 
-#: qml/Main.qml:248
+#: qml/Main.qml:255
 #, kde-format
 msgctxt "@action:button"
 msgid "Settings"
 msgstr "მორგება"
 
-#: qml/Main.qml:263
+#: qml/Main.qml:270
 #, kde-format
 msgid "Settings"
 msgstr "მორგება"

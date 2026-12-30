@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2025-06-19 09:43+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.gal>\n"
 "Language-Team: Proxecto Trasno (proxecto@trasno.gal)\n"
@@ -43,25 +43,23 @@ msgstr "%0 non ten complemento de sistema de ficheiros remoto"
 msgid "Listing devices…"
 msgstr "Listando os dispositivos…"
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, kde-format
 msgid "Accessing device…"
 msgstr "Accedendo ao dispositivo…"
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "Non foi posíbel contactar co servizo en segundo plano."
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr ""
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "Non foi posíbel obter o punto de montaxe: %1"
+
+#~ msgid "Could not contact background service."
+#~ msgstr "Non foi posíbel contactar co servizo en segundo plano."
 
 #~ msgid "Could not mount device filesystem"
 #~ msgstr "Non se puido montar o sistema de ficheiros do dispositivo."

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:58+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2024-06-08 20:36+0530\n"
 "Last-Translator: Raghavendra Kamath <raghu@raghukamath.com>\n"
 "Language-Team: Hindi <kde-i18n-doc@kde.org>\n"
@@ -266,32 +266,32 @@ msgstr "उपकरण पहुंच योग्य नहीं"
 msgid "Please choose a file"
 msgstr "कृपया एक फ़ाइल चुनें"
 
-#: qml/Main.qml:93
+#: qml/Main.qml:100
 #, kde-format
 msgctxt "@action:button"
 msgid "Open device list"
 msgstr ""
 
-#: qml/Main.qml:94
+#: qml/Main.qml:101
 #, kde-format
 msgctxt "@action:button"
 msgid "Close device list"
 msgstr ""
 
-#: qml/Main.qml:113
+#: qml/Main.qml:120
 #, fuzzy, kde-format
 #| msgctxt "Title of the page listing the devices"
 #| msgid "Devices"
 msgid "Devices"
 msgstr "उपकरण"
 
-#: qml/Main.qml:121
+#: qml/Main.qml:128
 #, kde-format
 msgctxt "@action:button"
 msgid "Refresh"
 msgstr ""
 
-#: qml/Main.qml:124
+#: qml/Main.qml:131
 #, fuzzy, kde-format
 #| msgctxt "Title of the page listing the devices"
 #| msgid "Devices"
@@ -299,34 +299,34 @@ msgctxt "@action:button accessible"
 msgid "Refresh Devices"
 msgstr "उपकरण"
 
-#: qml/Main.qml:160
+#: qml/Main.qml:167
 #, kde-format
 msgid "Remembered"
 msgstr "याद रखा हुआ"
 
-#: qml/Main.qml:162
+#: qml/Main.qml:169
 #, kde-format
 msgid "Available"
 msgstr "उपलब्ध"
 
-#: qml/Main.qml:164
+#: qml/Main.qml:171
 #, kde-format
 msgid "Connected"
 msgstr "जुड़े हुए"
 
-#: qml/Main.qml:169
+#: qml/Main.qml:176
 #, kde-format
 msgid "No devices found"
 msgstr "कोई उपकरण नहीं मिले"
 
-#: qml/Main.qml:248
+#: qml/Main.qml:255
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgctxt "@action:button"
 msgid "Settings"
 msgstr "सेटिंग्स"
 
-#: qml/Main.qml:263
+#: qml/Main.qml:270
 #, kde-format
 msgid "Settings"
 msgstr "सेटिंग्स"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2025-08-19 15:42+0300\n"
 "Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -49,17 +49,17 @@ msgstr "Likt ierīcei zvanīt"
 msgid "Send files"
 msgstr "Nosūtīt datnes"
 
-#: deviceindicator.cpp:124
+#: deviceindicator.cpp:125
 #, kde-format
 msgid "SMS Messages…"
 msgstr "Īsziņas…"
 
-#: deviceindicator.cpp:137
+#: deviceindicator.cpp:138
 #, kde-format
 msgid "Run command"
 msgstr "Palaist komandu"
 
-#: deviceindicator.cpp:139
+#: deviceindicator.cpp:140
 #, kde-format
 msgid "Add commands"
 msgstr "Pievienot komandas"

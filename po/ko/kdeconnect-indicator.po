@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2025-07-21 00:59+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -48,17 +48,17 @@ msgstr "장치 울리기"
 msgid "Send files"
 msgstr "파일 보내기"
 
-#: deviceindicator.cpp:124
+#: deviceindicator.cpp:125
 #, kde-format
 msgid "SMS Messages…"
 msgstr "SMS 메시지…"
 
-#: deviceindicator.cpp:137
+#: deviceindicator.cpp:138
 #, kde-format
 msgid "Run command"
 msgstr "명령 실행"
 
-#: deviceindicator.cpp:139
+#: deviceindicator.cpp:140
 #, kde-format
 msgid "Add commands"
 msgstr "명령 추가"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2025-08-11 22:45+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -50,17 +50,17 @@ msgstr "Skambinti į įrenginį"
 msgid "Send files"
 msgstr "Siųsti failus"
 
-#: deviceindicator.cpp:124
+#: deviceindicator.cpp:125
 #, kde-format
 msgid "SMS Messages…"
 msgstr "SMS žinutės…"
 
-#: deviceindicator.cpp:137
+#: deviceindicator.cpp:138
 #, kde-format
 msgid "Run command"
 msgstr "Vykdyti komandą"
 
-#: deviceindicator.cpp:139
+#: deviceindicator.cpp:140
 #, kde-format
 msgid "Add commands"
 msgstr "Pridėti komandas"

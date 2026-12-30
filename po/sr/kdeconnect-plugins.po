@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:03+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2026-11-16 12:41+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -369,38 +369,38 @@ msgstr ""
 "Овај образац се примењује над сажетком и, ако је означено изнад, садржајем "
 "обавештења."
 
-#: sftp/mounter.cpp:168
+#: sftp/mounter.cpp:169
 #, kde-format
 msgid "Failed to start sshfs"
 msgstr "Не могу да покренем sshfs"
-
-#: sftp/mounter.cpp:172
-#, kde-format
-msgid "sshfs process crashed"
-msgstr "Процес sshfs се срушио"
 
 #: sftp/mounter.cpp:176
 #, kde-format
 msgid "Unknown error in sshfs"
 msgstr "Непозната грешка у sshfs"
 
-#: sftp/mounter.cpp:187
+#: sftp/mounter.cpp:186
+#, kde-format
+msgid "sshfs process crashed"
+msgstr "Процес sshfs се срушио"
+
+#: sftp/mounter.cpp:189
 #, kde-format
 msgid "Error when accessing filesystem. sshfs finished with exit code %0"
 msgstr ""
 "Грешка при приступу фајл систему. sshfs је завршио са излазним кодом %0"
 
-#: sftp/mounter.cpp:196
+#: sftp/mounter.cpp:198
 #, kde-format
 msgid "Failed to mount filesystem: device not responding"
 msgstr "Неуспело монтирање фајл система: уређај не одговара"
 
-#: sftp/sftpplugin-win.cpp:97
+#: sftp/sftpplugin-win.cpp:96
 #, kde-format
 msgid "KDE Connect"
 msgstr "КДЕ‑конекција"
 
-#: sftp/sftpplugin-win.cpp:98
+#: sftp/sftpplugin-win.cpp:97
 #, kde-format
 msgid "Cannot handle SFTP protocol. Apologies for the inconvenience"
 msgstr "Не могу да рукујем СФТП протоколом. Извините на непријатности"
@@ -426,41 +426,41 @@ msgstr "Уписуј фајлове у:"
 msgid "%1 in the path will be replaced with the specific device name"
 msgstr "%1 у путањи биће замењено називом конкретног уређаја"
 
-#: share/shareplugin.cpp:163
+#: share/shareplugin.cpp:153
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text copied to clipboard"
 msgstr "Подељени текст копиран је у клипборд"
 
-#: share/shareplugin.cpp:167
+#: share/shareplugin.cpp:157
 #, kde-format
 msgctxt "@info Some piece of text was received from a connected device"
 msgid "Shared text from %1 copied to clipboard"
 msgstr "Подељени текст са уређаја %1 копиран је у клипборд"
 
-#: share/shareplugin.cpp:211
+#: share/shareplugin.cpp:201
 #, kde-format
 msgctxt "@action:button Edit text with default text editor"
 msgid "Open in Text Editor"
 msgstr "Отвори у уређивачу текста"
 
-#: share/shareplugin.cpp:215
+#: share/shareplugin.cpp:205
 #, kde-format
 msgctxt "@action:button Open URL with default app"
 msgid "Open Link"
 msgstr "Отвори везу"
 
-#: share/shareplugin.cpp:264 share/shareplugin.cpp:269
+#: share/shareplugin.cpp:253 share/shareplugin.cpp:258
 #, kde-format
 msgid "Could not share file"
 msgstr "Не могу да поделим фајл"
 
-#: share/shareplugin.cpp:264
+#: share/shareplugin.cpp:253
 #, kde-format
 msgid "%1 does not exist"
 msgstr "%1 не постоји"
 
-#: share/shareplugin.cpp:269
+#: share/shareplugin.cpp:258
 #, kde-format
 msgid "Permission denied: %1"
 msgstr "Дозвола одбијена: %1"
@@ -507,7 +507,7 @@ msgstr ""
 "Други уређај је већ заузео ову ивицу. Ово може довести до неочекиваних "
 "резултата кад су оба повезана у исто време."
 
-#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:76
+#: telephony/telephonyplugin.cpp:23 telephony/telephonyplugin.cpp:79
 #, kde-format
 msgid "unknown number"
 msgstr "непознат број"
@@ -522,7 +522,7 @@ msgstr "Долазни позив: %1"
 msgid "Missed call from %1"
 msgstr "Пропуштен позив: %1"
 
-#: telephony/telephonyplugin.cpp:66
+#: telephony/telephonyplugin.cpp:69
 #, kde-format
 msgid "Mute Call"
 msgstr "Утишај позив"

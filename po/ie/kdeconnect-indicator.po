@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 01:05+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2022-11-16 16:18+0700\n"
 "Last-Translator: OIS <mistresssilvara@hotmail.com>\n"
 "Language-Team: Interlingue <kde-i18n-doc@kde.org>\n"
@@ -51,18 +51,18 @@ msgstr "Sonar"
 msgid "Send files"
 msgstr "Inviar un file o URL"
 
-#: deviceindicator.cpp:124
+#: deviceindicator.cpp:125
 #, fuzzy, kde-format
 #| msgid "SMS Messages..."
 msgid "SMS Messages…"
 msgstr "Missages SMS..."
 
-#: deviceindicator.cpp:137
+#: deviceindicator.cpp:138
 #, kde-format
 msgid "Run command"
 msgstr "Lansar un comande"
 
-#: deviceindicator.cpp:139
+#: deviceindicator.cpp:140
 #, fuzzy, kde-format
 msgid "Add commands"
 msgstr "Comandes"

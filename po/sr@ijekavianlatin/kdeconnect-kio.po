@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kio\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2026-11-16 12:41+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -44,22 +44,20 @@ msgstr "Uređaj %0 nema priključak udaljenog fajl sistema"
 msgid "Listing devices…"
 msgstr "Listam uređaje…"
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, kde-format
 msgid "Accessing device…"
 msgstr "Pristupam uređaju…"
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "Ne mogu da kontaktiram pozadinski servis."
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE‑konekcija"
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "Ne mogu da dobavim tačku montiranja: %1"
+
+#~ msgid "Could not contact background service."
+#~ msgstr "Ne mogu da kontaktiram pozadinski servis."

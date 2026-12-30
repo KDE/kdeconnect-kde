@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kio\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2026-04-08 23:21+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -45,22 +45,20 @@ msgstr "%0 無遠端檔案系統外掛程式"
 msgid "Listing devices…"
 msgstr "列出裝置中…"
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, kde-format
 msgid "Accessing device…"
 msgstr "存取裝置中…"
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "無法聯絡上背景服務。"
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "無法取得掛載點：%1"
+
+#~ msgid "Could not contact background service."
+#~ msgstr "無法聯絡上背景服務。"

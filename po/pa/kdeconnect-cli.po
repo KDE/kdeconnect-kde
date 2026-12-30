@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-09 00:55+0000\n"
+"POT-Creation-Date: 2026-12-30 01:08+0000\n"
 "PO-Revision-Date: 2024-02-10 10:04-0600\n"
 "Last-Translator: A S Alam <aalam@punlinux.org>\n"
 "Language-Team: Punjabi <kde-i18n-doc@kde.org>\n"
@@ -298,66 +298,81 @@ msgstr "ਕੋਈ ਡਿਵਾਈਸ ਨਹੀਂ ਲੱਭਿਆ"
 msgid "(unpaired)"
 msgstr "(ਬਿਨ-ਪੇਅਰ ਕੀਤਾ)"
 
-#: kdeconnect-cli.cpp:247
+#: kdeconnect-cli.cpp:212 kdeconnect-cli.cpp:218
+#, kde-format
+msgid "error: no backend named \"%1\""
+msgstr ""
+
+#: kdeconnect-cli.cpp:244
 #, fuzzy, kde-format
 #| msgid "Shared %1"
 msgctxt "A file or URL was shared"
 msgid "Shared %1"
 msgstr "%1 ਸਾਂਝਾ ਕੀਤਾ"
 
-#: kdeconnect-cli.cpp:260
+#: kdeconnect-cli.cpp:254
 #, kde-format
 msgid "Shared text: %1"
 msgstr "ਲਿਖਤ ਸਾਂਝੀ ਕੀਤੀ: %1"
 
-#: kdeconnect-cli.cpp:271
+#: kdeconnect-cli.cpp:265
 #, kde-format
 msgctxt "device has requested to lock peer device"
 msgid "Requested to lock %1."
 msgstr ""
 
-#: kdeconnect-cli.cpp:273
+#: kdeconnect-cli.cpp:267
 #, kde-format
 msgctxt "device has requested to unlock peer device"
 msgid "Requested to unlock %1."
 msgstr ""
 
-#: kdeconnect-cli.cpp:284
+#: kdeconnect-cli.cpp:278
 #, fuzzy, kde-format
 #| msgid "waiting for device..."
 msgid "waiting for device…"
 msgstr "...ਡਿਵਾਈਸ ਦੀ ਉਡੀਕ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ"
 
-#: kdeconnect-cli.cpp:297
+#: kdeconnect-cli.cpp:291
 #, kde-format
 msgid "Device not found"
 msgstr "ਡਿਵਾਈਸ ਨਹੀਂ ਲੱਭਿਆ"
 
-#: kdeconnect-cli.cpp:299
+#: kdeconnect-cli.cpp:293
 #, kde-format
 msgid "Already paired"
 msgstr "ਪਹਿਲਾਂ ਹੀ ਪੇਅਰ ਹੈ"
 
-#: kdeconnect-cli.cpp:301
+#: kdeconnect-cli.cpp:295
 #, kde-format
 msgid "Pair requested"
 msgstr ""
 
-#: kdeconnect-cli.cpp:311
+#: kdeconnect-cli.cpp:305
 #, kde-format
 msgid "Already not paired"
 msgstr "ਪਹਿਲਾਂ ਹੀ ਪੇਅਰ ਹੈ"
 
-#: kdeconnect-cli.cpp:313
+#: kdeconnect-cli.cpp:307
 #, kde-format
 msgid "Successfully unpaired"
 msgstr ""
 
-#: kdeconnect-cli.cpp:371
+#: kdeconnect-cli.cpp:362
 #, kde-format
 msgid ""
 "error: should specify the SMS's recipient by passing --destination <phone "
 "number>"
+msgstr ""
+
+#: kdeconnect-cli.cpp:439
+#, kde-format
+msgid "error: couldn't send the request to the device"
+msgstr ""
+
+#: kdeconnect-cli.cpp:450
+#, kde-format
+msgid "error: "
 msgstr ""
 
 #~ msgid "Nothing to be done"

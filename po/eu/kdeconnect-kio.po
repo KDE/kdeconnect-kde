@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2026-07-03 21:54+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -48,25 +48,23 @@ msgstr "%0 ez du urruneko fitxategi-sistema pluginik"
 msgid "Listing devices…"
 msgstr "Gailuak zerrendatzen…"
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, kde-format
 msgid "Accessing device…"
 msgstr "Gailua atzitzen..."
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "Ezin izan da atzeko planoko zerbitzuarekin kontaktatu"
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "Muntatze-puntua lortzea huts egin du: %1"
+
+#~ msgid "Could not contact background service."
+#~ msgstr "Ezin izan da atzeko planoko zerbitzuarekin kontaktatu"
 
 #~ msgid "Could not mount device filesystem"
 #~ msgstr "Ezin izan da gailuaren fitxategi-sistema muntatu"

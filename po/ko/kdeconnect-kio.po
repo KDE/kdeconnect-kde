@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2026-04-26 21:41+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -42,25 +42,23 @@ msgstr "%0에 원격 파일 시스템 플러그인이 없음"
 msgid "Listing devices…"
 msgstr "장치 목록 표시 중…"
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, kde-format
 msgid "Accessing device…"
 msgstr "장치에 접근 중…"
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "백그라운드 서비스에 연결할 수 없습니다."
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "마운트 지점을 가져올 수 없음: %1"
+
+#~ msgid "Could not contact background service."
+#~ msgstr "백그라운드 서비스에 연결할 수 없습니다."
 
 #~ msgid "Could not mount device filesystem"
 #~ msgstr "장치 파일 시스템을 마운트할 수 없음"

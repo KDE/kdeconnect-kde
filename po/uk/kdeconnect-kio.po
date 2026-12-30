@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kio\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2026-04-08 08:35+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -45,25 +45,23 @@ msgstr "%0 немає додатка віддаленої файлової си�
 msgid "Listing devices…"
 msgstr "Побудова списку пристроїв…"
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, kde-format
 msgid "Accessing device…"
 msgstr "Отримання доступу до пристрою…"
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "Не вдалося встановити зв’язок із фоновою службою."
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "Не вдалося отримати точку монтування: %1"
+
+#~ msgid "Could not contact background service."
+#~ msgstr "Не вдалося встановити зв’язок із фоновою службою."
 
 #~ msgid "Could not mount device filesystem"
 #~ msgstr "Не вдалося змонтувати файлову систему на пристрої"

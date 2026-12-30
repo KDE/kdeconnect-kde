@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 20:27+0000\n"
+"POT-Creation-Date: 2026-12-29 16:38+0000\n"
 "PO-Revision-Date: 2026-09-23 06:56+0900\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur <kde-i18n-doc@kde.org>\n"
@@ -132,27 +132,27 @@ msgstr ""
 msgid "Received incomplete file from: %1"
 msgstr ""
 
-#: kdeconnectconfig.cpp:430 kdeconnectconfig.cpp:464
+#: kdeconnectconfig.cpp:429 kdeconnectconfig.cpp:463
 #, kde-format
 msgid "KDE Connect failed to start"
 msgstr ""
 
-#: kdeconnectconfig.cpp:430
+#: kdeconnectconfig.cpp:429
 #, kde-format
 msgid "Could not generate the private key."
 msgstr ""
 
-#: kdeconnectconfig.cpp:449
+#: kdeconnectconfig.cpp:448
 #, kde-format
 msgid "Could not store private key file: %1"
 msgstr ""
 
-#: kdeconnectconfig.cpp:464
+#: kdeconnectconfig.cpp:463
 #, kde-format
 msgid "Could not generate the device certificate."
 msgstr ""
 
-#: kdeconnectconfig.cpp:480
+#: kdeconnectconfig.cpp:479
 #, kde-format
 msgid "Could not store certificate file: %1"
 msgstr ""

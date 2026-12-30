@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-08-07 00:45+0000\n"
+"POT-Creation-Date: 2026-12-29 14:24+0000\n"
 "PO-Revision-Date: 2026-05-09 15:51+0200\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -44,25 +44,23 @@ msgstr "Urządzenie „%0” nie ma wtyczki zdalnego systemu plików"
 msgid "Listing devices…"
 msgstr "Nasłuchiwanie za urządzeniami…"
 
-#: kiokdeconnect.cpp:251
+#: kiokdeconnect.cpp:257
 #, kde-format
 msgid "Accessing device…"
 msgstr "Uzyskiwanie dostępu do urządzenia…"
 
-#: kiokdeconnect.cpp:326
-#, kde-format
-msgid "Could not contact background service."
-msgstr "Nie można połączyć z usługą w tle."
-
-#: kiokdeconnect.cpp:353
+#: kiokdeconnect.cpp:355
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: kiokdeconnect.cpp:369
+#: kiokdeconnect.cpp:371
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "Nie udało się uzyskać punktu podpięcia: %1"
+
+#~ msgid "Could not contact background service."
+#~ msgstr "Nie można połączyć z usługą w tle."
 
 #~ msgid "Could not mount device filesystem"
 #~ msgstr "Nie można podpiąć systemu plików urządzenia"
