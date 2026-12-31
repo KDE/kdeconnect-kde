@@ -204,7 +204,8 @@ QImage Notification::Private::decodeNotificationSpecImageHint(const QDBusArgumen
             qCWarning(KDECONNECT_PLUGIN_SENDNOTIFICATIONS) << "Image data is incomplete. y:" << y << "height:" << height;
             break;
         }
-        fcn((QRgb *)image.scanLine(y), ptr, width);
+        // QImage scanlines are always 32-bit aligned, cast through void * to silence -Wcast-align
+        fcn(static_cast<QRgb *>(static_cast<void *>(image.scanLine(y))), ptr, width);
     }
 
     return image;
