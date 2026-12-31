@@ -10,6 +10,7 @@
 #include <QThread>
 
 #include <KLocalizedString>
+#include <kio_version.h>
 
 #include <QDebug>
 #include <QtPlugin>
@@ -127,6 +128,16 @@ KIO::WorkerResult handleUnknownObjectDBusError(const QString &deviceId)
     return KIO::WorkerResult::pass();
 }
 
+static void reserveFields(KIO::UDSEntry &entry, int strings, int numbers)
+{
+#if KIO_VERSION >= QT_VERSION_CHECK(6, 29, 0)
+    entry.reserveStrings(strings);
+    entry.reserveNumbers(numbers);
+#else
+    entry.reserve(strings + numbers);
+#endif
+}
+
 KioKdeconnect::KioKdeconnect(const QByteArray &pool, const QByteArray &app)
     : ForwardingWorkerBase("kdeconnect", pool, app)
     , m_dbusInterface(new DaemonDbusInterface(this))
@@ -225,7 +236,7 @@ KIO::WorkerResult KioKdeconnect::listAllDevices()
         const QString icon = QStringLiteral("kdeconnect");
 
         KIO::UDSEntry entry;
-        entry.reserve(6);
+        reserveFields(entry, 4, 2);
         entry.fastInsert(KIO::UDSEntry::UDS_NAME, name);
         entry.fastInsert(KIO::UDSEntry::UDS_ICON_NAME, icon);
         entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, QT_STAT_DIR);
@@ -239,7 +250,7 @@ KIO::WorkerResult KioKdeconnect::listAllDevices()
 
     // We also need a non-null and writable UDSentry for "."
     KIO::UDSEntry entry;
-    entry.reserve(4);
+    reserveFields(entry, 1, 3);
     entry.fastInsert(KIO::UDSEntry::UDS_NAME, QStringLiteral("."));
     entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, QT_STAT_DIR);
     entry.fastInsert(KIO::UDSEntry::UDS_SIZE, 0);
@@ -298,7 +309,7 @@ KIO::WorkerResult KioKdeconnect::listDevice(const QString &device)
         const QString icon = QStringLiteral("folder");
 
         KIO::UDSEntry entry;
-        entry.reserve(6);
+        reserveFields(entry, 2, 2);
         entry.fastInsert(KIO::UDSEntry::UDS_NAME, name);
         entry.fastInsert(KIO::UDSEntry::UDS_ICON_NAME, icon);
         entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, QT_STAT_DIR);
@@ -310,7 +321,7 @@ KIO::WorkerResult KioKdeconnect::listDevice(const QString &device)
 
     // We also need a non-null and writable UDSentry for "."
     KIO::UDSEntry entry;
-    entry.reserve(4);
+    reserveFields(entry, 1, 3);
     entry.fastInsert(KIO::UDSEntry::UDS_NAME, QStringLiteral("."));
     entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, QT_STAT_DIR);
     entry.fastInsert(KIO::UDSEntry::UDS_SIZE, 0);

@@ -10,6 +10,7 @@
 
 #include "kcoreaddons_version.h"
 #include <KConfigGroup>
+#include <kconfig_version.h>
 
 PluginModel::PluginModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -103,7 +104,11 @@ bool PluginModel::setData(const QModelIndex &index, const QVariant &value, int r
         ret = true;
     }
 
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    m_config->syncNow();
+#else
     m_config->sync();
+#endif
 
     if (ret) {
         Q_EMIT dataChanged(index, index);
