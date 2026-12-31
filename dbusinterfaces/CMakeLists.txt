@@ -7,7 +7,7 @@ function(geninterface source_file output_basename)
         set(xml_file ${source_file})
     else()
         set(xml_file ${CMAKE_CURRENT_BINARY_DIR}/${output_basename}.xml)
-        qt_generate_dbus_interface(${source_file} ${xml_file})
+        qt_generate_dbus_interface(${source_file} ${xml_file} OPTIONS -t "QMap<QString,QString>=a{ss}")
     endif()
 
     # Fixes "redefinition of 'MediaPlayer2' as different kind of symbol"
