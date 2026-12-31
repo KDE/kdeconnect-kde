@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 13:48+0000\n"
+"POT-Creation-Date: 2026-12-30 21:15+0000\n"
 "PO-Revision-Date: 2026-11-29 08:58+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -124,38 +124,38 @@ msgstr "ყველა გაფრთხილების მოცილე�
 msgid "Remote Keyboard"
 msgstr "დაშორებული კლავიატურა"
 
-#: package/contents/ui/DeviceDelegate.qml:609
+#: package/contents/ui/DeviceDelegate.qml:606
 #, kde-format
 msgid "Reply"
 msgstr "პასუხი"
 
-#: package/contents/ui/DeviceDelegate.qml:626
+#: package/contents/ui/DeviceDelegate.qml:623
 #, kde-format
 msgid "Dismiss"
 msgstr "მოსილება"
 
-#: package/contents/ui/DeviceDelegate.qml:653
+#: package/contents/ui/DeviceDelegate.qml:650
 #, kde-format
 msgid "Cancel"
 msgstr "შეწყვეტა"
 
-#: package/contents/ui/DeviceDelegate.qml:668
+#: package/contents/ui/DeviceDelegate.qml:665
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
 msgstr "%1-ისთვის პასუხი…"
 
-#: package/contents/ui/DeviceDelegate.qml:686
+#: package/contents/ui/DeviceDelegate.qml:683
 #, kde-format
 msgid "Send"
 msgstr "გაგზავნა"
 
-#: package/contents/ui/DeviceDelegate.qml:718
+#: package/contents/ui/DeviceDelegate.qml:715
 #, kde-format
 msgid "Run command"
 msgstr "ბრძანების გაშვება"
 
-#: package/contents/ui/DeviceDelegate.qml:725
+#: package/contents/ui/DeviceDelegate.qml:722
 #, kde-format
 msgid "Add command"
 msgstr "ბრძანების დამატება"

@@ -58,6 +58,3 @@ msgstr "KDE Connect"
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "Неуспех при получаване на точка на монтиране: %1"
-
-#~ msgid "Could not contact background service."
-#~ msgstr "Не може да се осъществи връзка с фоновата услуга."

@@ -374,7 +374,8 @@ msgid "error: couldn't send the request to the device"
 msgstr ""
 
 #: kdeconnect-cli.cpp:450
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "error: "
 msgid "error: "
 msgstr "Fehler: "
 

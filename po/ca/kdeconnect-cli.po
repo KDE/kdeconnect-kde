@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:08+0000\n"
-"PO-Revision-Date: 2026-11-09 09:52+0100\n"
+"PO-Revision-Date: 2026-12-30 17:35+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -306,7 +306,7 @@ msgstr "(sense aparellar)"
 #: kdeconnect-cli.cpp:212 kdeconnect-cli.cpp:218
 #, kde-format
 msgid "error: no backend named \"%1\""
-msgstr ""
+msgstr "error: no hi ha cap dorsal anomenat «%1»"
 
 #: kdeconnect-cli.cpp:244
 #, kde-format
@@ -367,18 +367,18 @@ msgid ""
 "error: should specify the SMS's recipient by passing --destination <phone "
 "number>"
 msgstr ""
-"Error: cal especificar el destinatari de l'SMS informant --destination "
+"error: cal especificar el destinatari de l'SMS informant --destination "
 "<número de telèfon>"
 
 #: kdeconnect-cli.cpp:439
 #, kde-format
 msgid "error: couldn't send the request to the device"
-msgstr ""
+msgstr "error: no s'ha pogut enviar la sol·licitud al dispositiu"
 
 #: kdeconnect-cli.cpp:450
 #, kde-format
 msgid "error: "
-msgstr ""
+msgstr "error: "
 
 #~ msgctxt ""
 #~ "Details on how a device is connected eg: on <network address> via "

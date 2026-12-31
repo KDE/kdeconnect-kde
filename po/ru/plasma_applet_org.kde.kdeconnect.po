@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 13:48+0000\n"
+"POT-Creation-Date: 2026-12-30 21:15+0000\n"
 "PO-Revision-Date: 2026-11-22 07:35+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -127,38 +127,38 @@ msgstr "Отклонить все уведомления"
 msgid "Remote Keyboard"
 msgstr "Удалённая клавиатура"
 
-#: package/contents/ui/DeviceDelegate.qml:609
+#: package/contents/ui/DeviceDelegate.qml:606
 #, kde-format
 msgid "Reply"
 msgstr "Ответить"
 
-#: package/contents/ui/DeviceDelegate.qml:626
+#: package/contents/ui/DeviceDelegate.qml:623
 #, kde-format
 msgid "Dismiss"
 msgstr "Отклонить"
 
-#: package/contents/ui/DeviceDelegate.qml:653
+#: package/contents/ui/DeviceDelegate.qml:650
 #, kde-format
 msgid "Cancel"
 msgstr "Отмена"
 
-#: package/contents/ui/DeviceDelegate.qml:668
+#: package/contents/ui/DeviceDelegate.qml:665
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Reply to %1…"
 msgstr "Ответить %1…"
 
-#: package/contents/ui/DeviceDelegate.qml:686
+#: package/contents/ui/DeviceDelegate.qml:683
 #, kde-format
 msgid "Send"
 msgstr "Отправить"
 
-#: package/contents/ui/DeviceDelegate.qml:718
+#: package/contents/ui/DeviceDelegate.qml:715
 #, kde-format
 msgid "Run command"
 msgstr "Выполнить команду"
 
-#: package/contents/ui/DeviceDelegate.qml:725
+#: package/contents/ui/DeviceDelegate.qml:722
 #, kde-format
 msgid "Add command"
 msgstr "Добавить команду"

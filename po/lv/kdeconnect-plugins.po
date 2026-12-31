@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:08+0000\n"
-"PO-Revision-Date: 2026-12-23 10:47+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -218,7 +218,8 @@ msgstr "Komandas nav konfigurētas"
 #, kde-format
 msgctxt "@info"
 msgid "Add commands to run them remotely from other devices"
-msgstr "Pievienojiet komandas, lai tās varētu palaist attāli no citām ierīcēm"
+msgstr ""
+"Pievienojiet komandas, lai tās varētu palaist attālināti no citām ierīcēm"
 
 #: runcommand/kdeconnect_runcommand_config.qml:100
 #, kde-format
