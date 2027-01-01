@@ -28,6 +28,12 @@ MMTelephonyPlugin::MMTelephonyPlugin(QObject *parent, const QVariantList &args)
     : KdeConnectPlugin(parent, args)
 {
     connect(ModemManager::notifier(), &ModemManager::Notifier::modemAdded, this, &MMTelephonyPlugin::onModemAdded);
+
+    // modemAdded is not emitted for modems that were already present
+    const auto modemDevices = ModemManager::modemDevices();
+    for (const auto &modemDevice : modemDevices) {
+        onModemAdded(modemDevice->uni());
+    }
 }
 
 void MMTelephonyPlugin::receivePacket(const NetworkPacket &np)
@@ -48,6 +54,8 @@ void MMTelephonyPlugin::onModemAdded(const QString &path)
     if (!voice) {
         return;
     }
+    // modemAdded can be emitted more than once for the same modem
+    disconnect(voice, nullptr, this, nullptr);
     connect(voice, &ModemManager::ModemVoice::callAdded, this, [this, voice](const QString &uni) {
         auto call = voice->findCall(uni);
         if (call) {
