@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeconnect-kde\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 14:24+0000\n"
+"POT-Creation-Date: 2026-12-31 16:05+0000\n"
 "PO-Revision-Date: 2020-02-05 14:49+0000\n"
 "Last-Translator: Subin Siby <subins2000@gmail.com>\n"
 "Language-Team: SMC <smc.org.in>\n"
@@ -17,44 +17,44 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: kiokdeconnect.cpp:110
+#: kiokdeconnect.cpp:111
 #, kde-format
 msgid "No such device: %0"
 msgstr "അങ്ങനെയൊരു ഉപകരണം ഇല്ല : %0"
 
-#: kiokdeconnect.cpp:116
+#: kiokdeconnect.cpp:117
 #, kde-format
 msgid "%0 is not paired"
 msgstr "%0 ജോടി ചേർത്തിട്ടില്ല"
 
-#: kiokdeconnect.cpp:120
+#: kiokdeconnect.cpp:121
 #, kde-format
 msgid "%0 is not connected"
 msgstr "%0 ബന്ധിപ്പിച്ചിട്ടില്ല"
 
-#: kiokdeconnect.cpp:124
+#: kiokdeconnect.cpp:125
 #, kde-format
 msgid "%0 has no Remote Filesystem plugin"
 msgstr ""
 
-#: kiokdeconnect.cpp:206
+#: kiokdeconnect.cpp:217
 #, fuzzy, kde-format
 #| msgid "Listing devices..."
 msgid "Listing devices…"
 msgstr "ഉപകരണങ്ങൾ ലിസ്റ്റ് ചെയ്യുന്നു...."
 
-#: kiokdeconnect.cpp:257
+#: kiokdeconnect.cpp:268
 #, fuzzy, kde-format
 #| msgid "Accessing device..."
 msgid "Accessing device…"
 msgstr "ഉപകരണത്തെ സമീപിക്കുന്നു...."
 
-#: kiokdeconnect.cpp:355
+#: kiokdeconnect.cpp:366
 #, kde-format
 msgid "KDE Connect"
 msgstr ""
 
-#: kiokdeconnect.cpp:371
+#: kiokdeconnect.cpp:382
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr ""

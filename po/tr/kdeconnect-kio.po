@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 14:24+0000\n"
+"POT-Creation-Date: 2026-12-31 16:05+0000\n"
 "PO-Revision-Date: 2026-10-07 19:19+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -18,42 +18,42 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Lokalize 26.08.0\n"
 
-#: kiokdeconnect.cpp:110
+#: kiokdeconnect.cpp:111
 #, kde-format
 msgid "No such device: %0"
 msgstr "Böyle bir aygıt yok: %0"
 
-#: kiokdeconnect.cpp:116
+#: kiokdeconnect.cpp:117
 #, kde-format
 msgid "%0 is not paired"
 msgstr "%0 eşlenmemiş"
 
-#: kiokdeconnect.cpp:120
+#: kiokdeconnect.cpp:121
 #, kde-format
 msgid "%0 is not connected"
 msgstr "%0 bağlı değil"
 
-#: kiokdeconnect.cpp:124
+#: kiokdeconnect.cpp:125
 #, kde-format
 msgid "%0 has no Remote Filesystem plugin"
 msgstr "%0 için uzak dosya sistemi eklentisi yok"
 
-#: kiokdeconnect.cpp:206
+#: kiokdeconnect.cpp:217
 #, kde-format
 msgid "Listing devices…"
 msgstr "Aygıtlar listeleniyor…"
 
-#: kiokdeconnect.cpp:257
+#: kiokdeconnect.cpp:268
 #, kde-format
 msgid "Accessing device…"
 msgstr "Aygıta erişiliyor…"
 
-#: kiokdeconnect.cpp:355
+#: kiokdeconnect.cpp:366
 #, kde-format
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: kiokdeconnect.cpp:371
+#: kiokdeconnect.cpp:382
 #, kde-format
 msgid "Failed to get mount point: %1"
 msgstr "Bağlama noktası alınamadı: %1"

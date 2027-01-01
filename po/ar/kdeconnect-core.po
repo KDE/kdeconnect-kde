@@ -1,14 +1,14 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
 # Safa Alfulaij <safa1996alfulaij@gmail.com>, 2015, 2016.
-# SPDX-FileCopyrightText: 2021, 2023, 2025, 2026 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
+# SPDX-FileCopyrightText: 2021, 2023, 2025-2026 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-29 16:38+0000\n"
-"PO-Revision-Date: 2026-09-14 21:42+0400\n"
+"PO-Revision-Date: 2026-12-31 10:12+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.08.1\n"
 
 #: backends/lan/compositeuploadjob.cpp:83
 #, kde-format
@@ -164,10 +164,9 @@ msgid "Could not store certificate file: %1"
 msgstr "تعذّر تخزين ملفّ الشّهادة: %1"
 
 #: macospermissions.mm:27 macospermissions.mm:28
-#, fuzzy, kde-format
-#| msgid "KDE Connect failed to start"
+#, kde-format
 msgid "KDE Connect needs your permission"
-msgstr "فشل بدء «جسر كِيدِي»"
+msgstr "يحتاج جسر كيدي إلى إذنك"
 
 #: macospermissions.mm:32
 #, kde-format
@@ -178,11 +177,13 @@ msgid ""
 "To control this Mac from your other devices, add KDE Connect to the list of "
 "'System & App Protection Override' and choose 'Override System Protections'."
 msgstr ""
+"للتحكم في هذا الـ Mac من أجهزتك الأخرى، أضف جسر كيدي إلى قائمة 'تجاوز حماية "
+"النظام والتطبيقات' واختر 'تجاوز حمايات النظام'."
 
 #: macospermissions.mm:35
 #, kde-format
 msgid "Open Settings"
-msgstr ""
+msgstr "افتح الإعدادات"
 
 #~ msgid "%1: Already paired"
 #~ msgstr "%1: مُقترن به فعلًا"
