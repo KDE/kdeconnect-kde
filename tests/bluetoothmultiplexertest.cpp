@@ -13,6 +13,7 @@
 
 #include "core/backends/bluetooth/connectionmultiplexer.h"
 #include "core/backends/bluetooth/multiplexchannel.h"
+#include "core/backends/bluetooth/multiplexchannelstate.h"
 
 static const QUuid DEFAULT_CHANNEL(QStringLiteral("a0d0aaf4-1072-4d81-aa35-902a954b1266"));
 
@@ -116,8 +117,8 @@ private Q_SLOTS:
     void testLongLines()
     {
         const QByteArrayList lines{
-            QByteArray(4096, 'a') + '\n',
-            QByteArray(100000, 'b') + '\n',
+            QByteArray(MultiplexChannelState::BUFFER_SIZE, 'a') + '\n',
+            QByteArray(3 * MultiplexChannelState::BUFFER_SIZE, 'b') + '\n',
             QByteArrayLiteral("short\n"),
         };
         QVERIFY(m_peer.write(DEFAULT_CHANNEL, lines.join()));

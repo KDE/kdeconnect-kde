@@ -27,7 +27,11 @@ private:
     MultiplexChannelState();
 
 public:
-    constexpr static int BUFFER_SIZE = 4096;
+    /**
+     * The other endpoint can't send more than this per round trip, so a small value limits the transfer speed.
+     * This is the maximum that fits in the 2 bytes of a MESSAGE_READ.
+     */
+    constexpr static int BUFFER_SIZE = 65535;
 
 private:
     /**

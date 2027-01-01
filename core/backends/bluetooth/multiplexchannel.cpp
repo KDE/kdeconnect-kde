@@ -74,7 +74,7 @@ qint64 MultiplexChannel::readData(char *data, qint64 maxlen)
         }
         return num_to_read;
     } else if (isOpen() && state->connected) {
-        if (state->requestedReadAmount < BUFFER_SIZE) {
+        if (state->requestedReadAmount < MultiplexChannelState::BUFFER_SIZE) {
             Q_EMIT state->readAvailable();
         }
         return 0;

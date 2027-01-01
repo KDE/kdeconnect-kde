@@ -32,8 +32,6 @@ private:
 public:
     ~MultiplexChannel() override;
 
-    constexpr static int BUFFER_SIZE = 4096;
-
     bool canReadLine() const override;
     bool atEnd() const override;
     qint64 bytesAvailable() const override;
@@ -44,7 +42,7 @@ public:
     /**
      * Reads a line of any length, or returns an empty array if it hasn't been fully received yet.
      *
-     * Use this instead of canReadLine() + readLine(), which can't handle lines longer than BUFFER_SIZE:
+     * Use this instead of canReadLine() + readLine(), which can't handle lines longer than MultiplexChannelState::BUFFER_SIZE:
      * the other endpoint can't send the rest of the line until we read the start of it.
      */
     QByteArray readFullLine();

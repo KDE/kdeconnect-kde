@@ -358,7 +358,7 @@ void ConnectionMultiplexer::channelCanRead(QBluetoothUuid channelId)
         const auto channelBytes = channelId.toBytes();
         message.append((const char *)&channelBytes, 16);
         message.append(2, 0);
-        qToBigEndian<int16_t>(read_amount, &message.data()[19]);
+        qToBigEndian<uint16_t>(read_amount, &message.data()[19]);
         to_write_bytes.append(message);
         // Try to send it immediately
         bytesWritten();
