@@ -7,6 +7,7 @@
 #include "bluetoothlinkproviderimpl.h"
 
 #include <QBluetoothServiceInfo>
+#include <QCoreApplication>
 
 #include "bluetoothdevicelink.h"
 #include "bluetoothlinkprovider.h"
@@ -62,6 +63,14 @@ void BluetoothLinkProviderImpl::tryToInitialise()
 
         qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::tryToInitialise About to start server listen";
         mKdeconnectService = mBluetoothServer->listen(mServiceUuid, QStringLiteral("KDE Connect"));
+
+#ifdef Q_OS_MACOS
+        // macOS keeps advertising the service after we exit. Other devices would find the old one, even
+        // after we start again, and fail to connect to it.
+        connect(qApp, &QCoreApplication::aboutToQuit, this, [this]() {
+            mKdeconnectService.unregisterService();
+        });
+#endif
     }
 }
 
