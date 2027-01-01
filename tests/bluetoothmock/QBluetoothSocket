@@ -17,4 +17,13 @@ public:
     {
         return QBluetoothAddress();
     }
+
+protected:
+    // Emulates the Windows backend, which emits bytesWritten before returning
+    qint64 writeData(const char *data, qint64 size) override
+    {
+        const qint64 written = QLocalSocket::writeData(data, size);
+        Q_EMIT bytesWritten(written);
+        return written;
+    }
 };

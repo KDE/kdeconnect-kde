@@ -14,6 +14,8 @@
 #include <QIODevice>
 #include <QtEndian>
 
+#include <utility>
+
 /**
  * The default channel uuid. This channel is opened implicitly (without communication).
  */
@@ -324,16 +326,13 @@ void ConnectionMultiplexer::bytesWritten()
 {
     if (to_write_bytes.size() > 0) {
         // If we have stuff to write, try to write it
-        auto num_written = mSocket->write(to_write_bytes);
-        if (num_written <= 0) {
+        // On Windows, calling write() calls this function again before returning. Empty the buffer first, to not write the same data forever
+        const QByteArray data = std::exchange(to_write_bytes, {});
+        const auto num_written = mSocket->write(data);
+        if (num_written < data.size()) {
             // On error: disconnected will be called later
             // On buffer full: will be retried later
-            return;
-        } else if (num_written == to_write_bytes.size()) {
-            to_write_bytes.clear();
-        } else {
-            to_write_bytes.remove(0, num_written);
-            return;
+            to_write_bytes.prepend(data.sliced(qMax<qint64>(num_written, 0)));
         }
     }
 }
