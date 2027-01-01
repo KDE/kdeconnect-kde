@@ -17,6 +17,10 @@
 #include "kdeconnectconfig.h"
 #include "multiplexchannel.h"
 
+#ifdef Q_OS_MACOS
+#include "macospaireddevices.h"
+#endif
+
 static const int MAX_IDENTITY_PACKET_SIZE = 64 * 1024;
 
 BluetoothLinkProviderImpl::BluetoothLinkProviderImpl(BluetoothLinkProvider *parent)
@@ -29,6 +33,9 @@ BluetoothLinkProviderImpl::BluetoothLinkProviderImpl(BluetoothLinkProvider *pare
 
     mServiceDiscoveryAgent->setUuidFilter(mServiceUuid);
     connect(mServiceDiscoveryAgent, &QBluetoothServiceDiscoveryAgent::serviceDiscovered, this, &BluetoothLinkProviderImpl::serviceDiscovered);
+#ifdef Q_OS_MACOS
+    connect(mServiceDiscoveryAgent, &QBluetoothServiceDiscoveryAgent::finished, this, &BluetoothLinkProviderImpl::queryNextPairedDevice, Qt::QueuedConnection);
+#endif
 
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::ctor finished";
 }
@@ -37,13 +44,47 @@ void BluetoothLinkProviderImpl::onStart()
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStart executed";
     tryToInitialise();
+#ifdef Q_OS_MACOS
+    onStartDiscovery();
+#endif
 }
 
 void BluetoothLinkProviderImpl::onStartDiscovery()
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStartDiscovery executed";
+#ifdef Q_OS_MACOS
+    // On macOS a scan only finds devices that are in discoverable mode, which phones usually aren't.
+    // Query the paired devices instead, but only the ones macOS is connected to: looking for absent devices keeps the radio busy.
+    if (mServiceDiscoveryAgent->isActive()) {
+        return;
+    }
+    mPairedDevicesToQuery = macosPairedDevices();
+    queryNextPairedDevice();
+#else
     mServiceDiscoveryAgent->start();
+#endif
 }
+
+#ifdef Q_OS_MACOS
+void BluetoothLinkProviderImpl::queryNextPairedDevice()
+{
+    if (mServiceDiscoveryAgent->isActive()) {
+        return;
+    }
+    while (!mPairedDevicesToQuery.isEmpty()) {
+        const QBluetoothAddress address = mPairedDevicesToQuery.takeFirst();
+        if (mSockets.contains(address) || mConnecting.contains(address)) {
+            continue;
+        }
+        // The agent doesn't report again the services it already knows, so we couldn't reconnect. This also clears the filter.
+        mServiceDiscoveryAgent->clear();
+        mServiceDiscoveryAgent->setUuidFilter(mServiceUuid);
+        mServiceDiscoveryAgent->setRemoteAddress(address);
+        mServiceDiscoveryAgent->start(QBluetoothServiceDiscoveryAgent::FullDiscovery);
+        return;
+    }
+}
+#endif
 
 void BluetoothLinkProviderImpl::tryToInitialise()
 {
