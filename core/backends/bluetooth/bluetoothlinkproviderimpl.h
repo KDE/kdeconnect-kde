@@ -58,7 +58,7 @@ private:
     bool isCertificateValid(const DeviceInfo &deviceInfo);
     void tryToInitialise();
     void handleIncomingSocket(QBluetoothSocket *socket);
-#ifdef Q_OS_MACOS
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
     void queryNextPairedDevice();
 
     QList<QBluetoothAddress> mPairedDevicesToQuery;

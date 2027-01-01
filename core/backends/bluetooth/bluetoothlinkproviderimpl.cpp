@@ -19,6 +19,8 @@
 
 #ifdef Q_OS_MACOS
 #include "macospaireddevices.h"
+#elif defined(Q_OS_WIN)
+#include "windowspaireddevices.h"
 #endif
 
 static const int MAX_IDENTITY_PACKET_SIZE = 64 * 1024;
@@ -33,8 +35,13 @@ BluetoothLinkProviderImpl::BluetoothLinkProviderImpl(BluetoothLinkProvider *pare
 
     mServiceDiscoveryAgent->setUuidFilter(mServiceUuid);
     connect(mServiceDiscoveryAgent, &QBluetoothServiceDiscoveryAgent::serviceDiscovered, this, &BluetoothLinkProviderImpl::serviceDiscovered);
-#ifdef Q_OS_MACOS
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
     connect(mServiceDiscoveryAgent, &QBluetoothServiceDiscoveryAgent::finished, this, &BluetoothLinkProviderImpl::queryNextPairedDevice, Qt::QueuedConnection);
+#endif
+#ifdef Q_OS_WIN
+    // On Windows, when a query fails the agent doesn't emit finished and stays active forever unless we stop it
+    connect(mServiceDiscoveryAgent, &QBluetoothServiceDiscoveryAgent::errorOccurred, mServiceDiscoveryAgent, &QBluetoothServiceDiscoveryAgent::stop);
+    connect(mServiceDiscoveryAgent, &QBluetoothServiceDiscoveryAgent::canceled, this, &BluetoothLinkProviderImpl::queryNextPairedDevice, Qt::QueuedConnection);
 #endif
 
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::ctor finished";
@@ -44,7 +51,7 @@ void BluetoothLinkProviderImpl::onStart()
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStart executed";
     tryToInitialise();
-#ifdef Q_OS_MACOS
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
     onStartDiscovery();
 #endif
 }
@@ -52,20 +59,27 @@ void BluetoothLinkProviderImpl::onStart()
 void BluetoothLinkProviderImpl::onStartDiscovery()
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStartDiscovery executed";
-#ifdef Q_OS_MACOS
-    // On macOS a scan only finds devices that are in discoverable mode, which phones usually aren't.
-    // Query the paired devices instead, but only the ones macOS is connected to: looking for absent devices keeps the radio busy.
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+    // Scanning slows down Bluetooth traffic, and only finds devices that are in discoverable mode, which phones usually aren't.
+    // Query the paired devices instead, but only the ones the OS is connected to: looking for absent devices keeps the radio busy.
     if (mServiceDiscoveryAgent->isActive()) {
         return;
     }
+#ifdef Q_OS_MACOS
     mPairedDevicesToQuery = macosPairedDevices();
     queryNextPairedDevice();
+#else
+    windowsPairedDevices().then(this, [this](const QList<QBluetoothAddress> &addresses) {
+        mPairedDevicesToQuery = addresses;
+        queryNextPairedDevice();
+    });
+#endif
 #else
     mServiceDiscoveryAgent->start();
 #endif
 }
 
-#ifdef Q_OS_MACOS
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
 void BluetoothLinkProviderImpl::queryNextPairedDevice()
 {
     if (mServiceDiscoveryAgent->isActive()) {
