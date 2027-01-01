@@ -78,6 +78,8 @@ if (BLUETOOTH_ENABLED)
     elseif (APPLE)
         target_sources(kdeconnectcore PRIVATE backends/bluetooth/macospaireddevices.mm)
         target_link_libraries(kdeconnectcore PRIVATE "-framework IOBluetooth")
+    else()
+        target_sources(kdeconnectcore PRIVATE backends/bluetooth/bluezpaireddevices.cpp)
     endif()
 endif()
 

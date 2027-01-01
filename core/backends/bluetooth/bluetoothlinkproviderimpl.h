@@ -48,8 +48,6 @@ private Q_SLOTS:
     void clientConnected(QPointer<QBluetoothSocket> socket, const QBluetoothAddress &address);
     void clientIdentityReceived(const QBluetoothAddress &peerAddress, QSharedPointer<MultiplexChannel> socket);
 
-    void serviceDiscovered(const QBluetoothServiceInfo &info);
-
 Q_SIGNALS:
     void connectionReceived(DeviceLink *);
 
@@ -58,16 +56,18 @@ private:
     bool isCertificateValid(const DeviceInfo &deviceInfo);
     void tryToInitialise();
     void handleIncomingSocket(QBluetoothSocket *socket);
+    QBluetoothSocket *createClientSocket(const QBluetoothAddress &address);
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+    void serviceDiscovered(const QBluetoothServiceInfo &info);
     void queryNextPairedDevice();
 
+    QBluetoothServiceDiscoveryAgent *mServiceDiscoveryAgent;
     QList<QBluetoothAddress> mPairedDevicesToQuery;
 #endif
 
     QBluetoothUuid mServiceUuid;
     QPointer<QBluetoothServer> mBluetoothServer;
     QBluetoothServiceInfo mKdeconnectService;
-    QBluetoothServiceDiscoveryAgent *mServiceDiscoveryAgent;
 
     QMap<QString, DeviceLink *> mLinks;
 

@@ -21,21 +21,25 @@
 #include "macospaireddevices.h"
 #elif defined(Q_OS_WIN)
 #include "windowspaireddevices.h"
+#else
+#include "bluezpaireddevices.h"
 #endif
 
 static const int MAX_IDENTITY_PACKET_SIZE = 64 * 1024;
 
 BluetoothLinkProviderImpl::BluetoothLinkProviderImpl(BluetoothLinkProvider *parent)
     : QObject(parent)
-    , mServiceUuid(QBluetoothUuid(QStringLiteral("185f3df4-3268-4e3f-9fca-d4d5059915bd")))
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
     , mServiceDiscoveryAgent(new QBluetoothServiceDiscoveryAgent(this))
+#endif
+    , mServiceUuid(QBluetoothUuid(QStringLiteral("185f3df4-3268-4e3f-9fca-d4d5059915bd")))
     , mParent(parent)
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::ctor executed";
 
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
     mServiceDiscoveryAgent->setUuidFilter(mServiceUuid);
     connect(mServiceDiscoveryAgent, &QBluetoothServiceDiscoveryAgent::serviceDiscovered, this, &BluetoothLinkProviderImpl::serviceDiscovered);
-#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
     connect(mServiceDiscoveryAgent, &QBluetoothServiceDiscoveryAgent::finished, this, &BluetoothLinkProviderImpl::queryNextPairedDevice, Qt::QueuedConnection);
 #endif
 #ifdef Q_OS_WIN
@@ -51,31 +55,37 @@ void BluetoothLinkProviderImpl::onStart()
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStart executed";
     tryToInitialise();
-#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
     onStartDiscovery();
-#endif
 }
 
+// Scanning slows down Bluetooth traffic, and only finds devices that are in discoverable mode, which phones usually aren't.
+// Look for KDE Connect in the paired devices instead, but only the ones the OS is connected to: looking for absent devices keeps the radio busy.
 void BluetoothLinkProviderImpl::onStartDiscovery()
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::onStartDiscovery executed";
-#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-    // Scanning slows down Bluetooth traffic, and only finds devices that are in discoverable mode, which phones usually aren't.
-    // Query the paired devices instead, but only the ones the OS is connected to: looking for absent devices keeps the radio busy.
+#if defined(Q_OS_MACOS)
     if (mServiceDiscoveryAgent->isActive()) {
         return;
     }
-#ifdef Q_OS_MACOS
     mPairedDevicesToQuery = macosPairedDevices();
     queryNextPairedDevice();
-#else
+#elif defined(Q_OS_WIN)
+    if (mServiceDiscoveryAgent->isActive()) {
+        return;
+    }
     windowsPairedDevices().then(this, [this](const QList<QBluetoothAddress> &addresses) {
         mPairedDevicesToQuery = addresses;
         queryNextPairedDevice();
     });
-#endif
 #else
-    mServiceDiscoveryAgent->start();
+    // No need to query the services first: BlueZ already looks for ours when connecting
+    bluezPairedDevices().then(this, [this](const QList<QBluetoothAddress> &addresses) {
+        for (const QBluetoothAddress &address : addresses) {
+            if (QBluetoothSocket *socket = createClientSocket(address)) {
+                socket->connectToService(address, mServiceUuid);
+            }
+        }
+    });
 #endif
 }
 
@@ -174,6 +184,7 @@ void BluetoothLinkProviderImpl::addLink(BluetoothDeviceLink *deviceLink, const Q
     Q_EMIT connectionReceived(deviceLink);
 }
 
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
 void BluetoothLinkProviderImpl::serviceDiscovered(const QBluetoothServiceInfo &old_info)
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered executed ";
@@ -184,18 +195,35 @@ void BluetoothLinkProviderImpl::serviceDiscovered(const QBluetoothServiceInfo &o
 
     QBluetoothServiceInfo info = old_info;
     info.setServiceUuid(mServiceUuid);
-    const QBluetoothAddress address = info.device().address();
-    if (mSockets.contains(address)) {
-        qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered sockets contains address, returning";
-        return;
-    }
-    // A second socket to the same service can't work. On macOS, it even closes the first one when it times out.
-    if (mConnectingSockets.value(address)) {
-        qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered already connecting, returning";
+    QBluetoothSocket *socket = createClientSocket(info.device().address());
+    if (!socket) {
         return;
     }
 
-    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered before creating socket";
+    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered about to call connectToService";
+
+    socket->connectToService(info);
+
+    if (socket->error() != QBluetoothSocket::SocketError::NoSocketError) {
+        qCWarning(KDECONNECT_CORE) << "BluetoothLinkProviderImpl Socket connection error:" << socket->errorString();
+    }
+}
+#endif
+
+// Returns a socket ready to call connectToService() on it, or null if we are already connected or connecting to this device
+QBluetoothSocket *BluetoothLinkProviderImpl::createClientSocket(const QBluetoothAddress &address)
+{
+    if (mSockets.contains(address)) {
+        qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::createClientSocket sockets contains address, returning";
+        return nullptr;
+    }
+    // A second socket to the same service can't work. On macOS, it even closes the first one when it times out.
+    if (mConnectingSockets.value(address)) {
+        qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::createClientSocket already connecting, returning";
+        return nullptr;
+    }
+
+    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl Connecting to" << address;
     QBluetoothSocket *socket = new QBluetoothSocket(QBluetoothServiceInfo::RfcommProtocol);
     socket->setPreferredSecurityFlags(QBluetooth::Security::Encryption | QBluetooth::Security::Secure);
     mConnectingSockets[address] = socket;
@@ -204,23 +232,13 @@ void BluetoothLinkProviderImpl::serviceDiscovered(const QBluetoothServiceInfo &o
     QPointer<QBluetoothSocket> deleteableSocket = socket;
     connect(socket, &QBluetoothSocket::connected, this, [this, deleteableSocket, address]() {
         QTimer::singleShot(500, this, [this, deleteableSocket, address]() {
-            qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered after delay, executing clientConnected";
+            qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::createClientSocket after delay, executing clientConnected";
             clientConnected(deleteableSocket, address);
         });
     });
-
-    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered about to call connect";
     connect(socket, QOverload<QBluetoothSocket::SocketError>::of(&QBluetoothSocket::errorOccurred), this, &BluetoothLinkProviderImpl::connectError);
 
-    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered about to call connectToService";
-
-    socket->connectToService(info);
-
-    qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl Connecting to" << info.device().address();
-
-    if (socket->error() != QBluetoothSocket::SocketError::NoSocketError) {
-        qCWarning(KDECONNECT_CORE) << "BluetoothLinkProviderImpl Socket connection error:" << socket->errorString();
-    }
+    return socket;
 }
 
 // I'm the new device and I'm connected to the existing device. Time to get data.
