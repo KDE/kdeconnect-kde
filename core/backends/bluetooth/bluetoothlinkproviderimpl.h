@@ -45,7 +45,7 @@ private Q_SLOTS:
 
     void serverNewConnection();
     void serverDataReceived(const QBluetoothAddress &peerAddress, QSharedPointer<MultiplexChannel> socket);
-    void clientConnected(QPointer<QBluetoothSocket> socket);
+    void clientConnected(QPointer<QBluetoothSocket> socket, const QBluetoothAddress &address);
     void clientIdentityReceived(const QBluetoothAddress &peerAddress, QSharedPointer<MultiplexChannel> socket);
 
     void serviceDiscovered(const QBluetoothServiceInfo &info);
@@ -67,5 +67,7 @@ private:
     QMap<QString, DeviceLink *> mLinks;
 
     QMap<QBluetoothAddress, ConnectionMultiplexer *> mSockets;
+    // Connection attempts in progress, until they are moved to mSockets. Null if the attempt failed.
+    QMap<QBluetoothAddress, QPointer<QBluetoothSocket>> mConnectingSockets;
     BluetoothLinkProvider *mParent;
 };

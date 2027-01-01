@@ -96,7 +96,7 @@ void BluetoothLinkProviderImpl::connectError()
     disconnect(socket, &QBluetoothSocket::readyRead, this, nullptr);
     disconnect(socket, QOverload<QBluetoothSocket::SocketError>::of(&QBluetoothSocket::errorOccurred), this, nullptr);
 
-    mSockets.remove(socket->peerAddress());
+    // Don't touch mSockets: this socket isn't there yet, but another one connected to the same device could be
     socket->deleteLater();
 }
 
@@ -120,21 +120,28 @@ void BluetoothLinkProviderImpl::serviceDiscovered(const QBluetoothServiceInfo &o
 
     QBluetoothServiceInfo info = old_info;
     info.setServiceUuid(mServiceUuid);
-    if (mSockets.contains(info.device().address())) {
+    const QBluetoothAddress address = info.device().address();
+    if (mSockets.contains(address)) {
         qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered sockets contains address, returning";
+        return;
+    }
+    // A second socket to the same service can't work. On macOS, it even closes the first one when it times out.
+    if (mConnectingSockets.value(address)) {
+        qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered already connecting, returning";
         return;
     }
 
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered before creating socket";
     QBluetoothSocket *socket = new QBluetoothSocket(QBluetoothServiceInfo::RfcommProtocol);
     socket->setPreferredSecurityFlags(QBluetooth::Security::Encryption | QBluetooth::Security::Secure);
+    mConnectingSockets[address] = socket;
 
     // Delay before sending data
     QPointer<QBluetoothSocket> deleteableSocket = socket;
-    connect(socket, &QBluetoothSocket::connected, this, [this, deleteableSocket]() {
-        QTimer::singleShot(500, this, [this, deleteableSocket]() {
+    connect(socket, &QBluetoothSocket::connected, this, [this, deleteableSocket, address]() {
+        QTimer::singleShot(500, this, [this, deleteableSocket, address]() {
             qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::serviceDiscovered after delay, executing clientConnected";
-            clientConnected(deleteableSocket);
+            clientConnected(deleteableSocket, address);
         });
     });
 
@@ -153,11 +160,17 @@ void BluetoothLinkProviderImpl::serviceDiscovered(const QBluetoothServiceInfo &o
 }
 
 // I'm the new device and I'm connected to the existing device. Time to get data.
-void BluetoothLinkProviderImpl::clientConnected(QPointer<QBluetoothSocket> socket)
+void BluetoothLinkProviderImpl::clientConnected(QPointer<QBluetoothSocket> socket, const QBluetoothAddress &address)
 {
     qCDebug(KDECONNECT_CORE) << "BluetoothLinkProviderImpl::clientConnected executed";
     if (!socket)
         return;
+
+    if (socket->state() != QBluetoothSocket::SocketState::ConnectedState) {
+        qCWarning(KDECONNECT_CORE) << "Disconnected right after connecting";
+        socket->deleteLater();
+        return;
+    }
 
     auto peer = socket->peerAddress();
 
@@ -172,6 +185,8 @@ void BluetoothLinkProviderImpl::clientConnected(QPointer<QBluetoothSocket> socke
 
     ConnectionMultiplexer *multiplexer = new ConnectionMultiplexer(socket, this);
 
+    // No longer connecting. The socket can outlive the connection, so it would block the next attempts if it stayed here
+    mConnectingSockets.remove(address);
     mSockets.insert(peer, multiplexer);
     disconnect(socket, nullptr, this, nullptr);
 
