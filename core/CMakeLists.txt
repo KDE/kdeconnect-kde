@@ -3,7 +3,10 @@ add_definitions(-DTRANSLATION_DOMAIN=\"kdeconnect-core\")
 add_subdirectory(backends/lan)
 add_subdirectory(backends/loopback)
 
-option(BLUETOOTH_ENABLED "Bluetooth support for kdeconnect" ON)
+# QtBluetooth doesn't support other platforms, like FreeBSD
+if(WIN32 OR APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    option(BLUETOOTH_ENABLED "Bluetooth support for kdeconnect" ON)
+endif()
 if(BLUETOOTH_ENABLED)
     find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Bluetooth)
     add_subdirectory(backends/bluetooth)
