@@ -23,6 +23,12 @@ target_sources(sendfiletest PRIVATE testdevice.cpp)
 ecm_add_test(smshelpertest.cpp LINK_LIBRARIES ${kdeconnect_libraries})
 ecm_add_test(lanratelimittest.cpp LINK_LIBRARIES ${kdeconnect_libraries})
 ecm_add_test(lanipv6test.cpp LINK_LIBRARIES ${kdeconnect_libraries})
+ecm_add_test(lantiebreaktest.cpp LINK_LIBRARIES ${kdeconnect_libraries})
+ecm_add_test(lancrossedconnectionstest.cpp LINK_LIBRARIES ${kdeconnect_libraries})
+target_sources(lancrossedconnectionstest PRIVATE ${CMAKE_SOURCE_DIR}/core/sslhelper.cpp)
+ecm_qt_declare_logging_category(lancrossedconnectionstest
+    HEADER kdeconnect_debug.h
+    IDENTIFIER KDECONNECT_CORE CATEGORY_NAME kdeconnect.core)
 if (NOT WIN32)
     ecm_add_test(mdnsnamecompressiontest.cpp LINK_LIBRARIES ${kdeconnect_libraries})
 endif()

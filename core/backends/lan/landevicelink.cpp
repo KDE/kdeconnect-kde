@@ -7,9 +7,12 @@
 #include "landevicelink.h"
 
 #include <QNetworkProxy>
+#include <QRandomGenerator>
 #include <QTimer>
 
 #include <KLocalizedString>
+
+#include <algorithm>
 
 #include "backends/linkprovider.h"
 #include "core_debug.h"
@@ -21,15 +24,15 @@
 static const int MAX_PACKET_SIZE = 32 * 1024 * 1024;
 static const int MAX_UNPAIRED_PACKET_SIZE = 64 * 1024;
 
-LanDeviceLink::LanDeviceLink(const DeviceInfo &deviceInfo, LanLinkProvider *parent, QSslSocket *socket)
+LanDeviceLink::LanDeviceLink(const DeviceInfo &deviceInfo, LanLinkProvider *parent, QSslSocket *socket, qint64 connectionNumber)
     : DeviceLink(deviceInfo.id, parent)
     , m_socket(nullptr)
     , m_deviceInfo(deviceInfo)
 {
-    reset(socket, deviceInfo);
+    reset(socket, deviceInfo, connectionNumber);
 }
 
-void LanDeviceLink::reset(QSslSocket *socket, const DeviceInfo &deviceInfo)
+void LanDeviceLink::reset(QSslSocket *socket, const DeviceInfo &deviceInfo, qint64 connectionNumber)
 {
     m_deviceInfo = deviceInfo;
 
@@ -39,6 +42,7 @@ void LanDeviceLink::reset(QSslSocket *socket, const DeviceInfo &deviceInfo)
     }
 
     m_socket = socket;
+    m_connectionNumber = connectionNumber;
     socket->setParent(this);
 
     connect(socket, &QAbstractSocket::disconnected, this, [this, socket]() {
@@ -54,6 +58,30 @@ void LanDeviceLink::reset(QSslSocket *socket, const DeviceInfo &deviceInfo)
         // Packets that arrived together with the identity packet are already buffered and won't trigger readyRead
         QMetaObject::invokeMethod(this, &LanDeviceLink::dataReceived, Qt::QueuedConnection);
     }
+}
+
+qint64 LanDeviceLink::generateConnectionNumber(qint64 currentNumber)
+{
+    const qint64 number = currentNumber + 1 + QRandomGenerator::global()->bounded(MAX_CONNECTION_NUMBER_STEP);
+    return number <= MAX_CONNECTION_NUMBER ? number : 0;
+}
+
+qint64 LanDeviceLink::combineConnectionNumbers(qint64 sent, qint64 received)
+{
+    if (sent <= 0 || received <= 0 || received > MAX_CONNECTION_NUMBER) {
+        return 0;
+    }
+    return std::max(sent, received);
+}
+
+bool LanDeviceLink::shouldKeepCurrentConnection(qint64 currentNumber, qint64 newNumber)
+{
+    return newNumber != 0 && currentNumber > newNumber;
+}
+
+bool LanDeviceLink::shouldKeepCurrentConnection(qint64 newNumber) const
+{
+    return m_socket->state() == QAbstractSocket::ConnectedState && shouldKeepCurrentConnection(m_connectionNumber, newNumber);
 }
 
 QHostAddress LanDeviceLink::hostAddress() const

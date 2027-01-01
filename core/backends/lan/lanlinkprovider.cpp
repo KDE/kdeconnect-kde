@@ -51,6 +51,13 @@ static const long MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE = 500;
 
 static const int MAX_TRACKED_CONNECTION_TIMES = 1024;
 
+template<typename Map, typename Key>
+static bool isRecent(const Map &lastConnectionTime, const Key &key)
+{
+    const auto last = lastConnectionTime.constFind(key);
+    return last != lastConnectionTime.cend() && last.value() + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE > QDateTime::currentMSecsSinceEpoch();
+}
+
 LanLinkProvider::LanLinkProvider(bool testMode, bool isDisabled)
     : m_server(new Server(this))
     , m_udpSocket(this)
@@ -278,7 +285,8 @@ void LanLinkProvider::udpBroadcastReceived()
             continue;
         }
 
-        if (rateLimitByIp(sender)) {
+        // If they are already connecting to us, we don't need to connect to them
+        if (isRecent(m_lastTcpTimeByIp, normalizeAddress(sender)) || rateLimitUdpByIp(sender)) {
             continue;
         }
 
@@ -359,6 +367,7 @@ void LanLinkProvider::tcpSocketConnected(QSslSocket *socket, const QString &devi
     connect(socket, &QAbstractSocket::disconnected, socket, &QObject::deleteLater);
 
     NetworkPacket response = KdeConnectConfig::instance().deviceInfo().toConnectionPacket(deviceId, protocolVersion);
+    response.set(QStringLiteral("supportsTieBreak"), true);
     socket->write(response.serialize());
     bool success = socket->waitForBytesWritten();
     if (!success) {
@@ -396,7 +405,10 @@ void LanLinkProvider::encrypted(QSslSocket *socket, const QString &deviceId, int
     });
     timer->start();
 
-    connect(socket, &QIODevice::readyRead, this, [this, socket, timer, protocolVersion, deviceId]() {
+    const LanDeviceLink *currentLink = m_links.value(deviceId);
+    const qint64 sentNumber = LanDeviceLink::generateConnectionNumber(currentLink ? currentLink->connectionNumber() : 0);
+
+    connect(socket, &QIODevice::readyRead, this, [this, socket, timer, protocolVersion, deviceId, sentNumber]() {
         if (socket->bytesAvailable() > MAX_IDENTITY_PACKET_SIZE) {
             qCWarning(KDECONNECT_CORE) << "Remote device sent a packet too large";
             socket->abort();
@@ -432,10 +444,16 @@ void LanLinkProvider::encrypted(QSslSocket *socket, const QString &deviceId, int
 
         timer->stop();
         timer->deleteLater();
-        addLink(socket, deviceInfo);
+
+        const QVariant receivedNumber = secureIdentityPacket.body().value(QStringLiteral("connectionNumber"));
+        const bool isInteger = receivedNumber.metaType() == QMetaType::fromType<qint64>();
+        addLink(socket, deviceInfo, LanDeviceLink::combineConnectionNumbers(sentNumber, isInteger ? receivedNumber.toLongLong() : 0));
     });
 
     NetworkPacket myIdentity = KdeConnectConfig::instance().deviceInfo().toIdentityPacket();
+    if (sentNumber != 0) {
+        myIdentity.set(QStringLiteral("connectionNumber"), sentNumber);
+    }
     socket->write(myIdentity.serialize());
     socket->flush();
 }
@@ -469,7 +487,7 @@ void LanLinkProvider::newTcpConnection()
     while (m_server->hasPendingConnections()) {
         QSslSocket *socket = m_server->nextPendingConnection();
 
-        if (rateLimitByIp(socket->peerAddress())) {
+        if (rateLimitTcpByIp(socket->peerAddress())) {
             socket->abort();
             socket->deleteLater();
             continue;
@@ -534,6 +552,13 @@ void LanLinkProvider::tcpPacketReceived()
         return;
     }
 
+    // We might be connecting to them already because of their UDP packet, and only the tie-break can handle simultaneous connections
+    if (!receivedPacket.get<bool>(QStringLiteral("supportsTieBreak"), false) && isRecent(m_lastUdpTimeByIp, normalizeAddress(socket->peerAddress()))) {
+        qCDebug(KDECONNECT_CORE) << "Discarding connection from" << socket->peerAddress() << "received too quickly after an UDP packet";
+        socket->abort();
+        return;
+    }
+
     const QString &deviceId = receivedPacket.get<QString>(QStringLiteral("deviceId"));
 
     bool isDeviceTrusted = KdeConnectConfig::instance().trustedDevices().contains(deviceId);
@@ -547,6 +572,11 @@ void LanLinkProvider::tcpPacketReceived()
         qCWarning(KDECONNECT_CORE) << "LanLinkProvider/tcpPacketReceived: Ignoring device" << deviceId << "using too old protocol version" << protocolVersion;
         socket->abort();
         return;
+    }
+
+    // Update the time, so we don't connect to them if we also discover them via mDNS or from another address
+    if (!isRecent(m_lastConnectionTimeByDeviceId, deviceId)) {
+        rateLimitByDeviceId(deviceId);
     }
 
     // This socket will now be owned by the LanDeviceLink or we don't want more data to be received, forget about it
@@ -588,12 +618,11 @@ static bool rateLimit(Map &lastConnectionTime, qint64 &lastCleanup, const Key &k
         lastCleanup = now;
     }
 
-    const auto last = lastConnectionTime.constFind(key);
-    if (last != lastConnectionTime.cend() && last.value() + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE > now) {
+    if (isRecent(lastConnectionTime, key)) {
         qCDebug(KDECONNECT_CORE) << "Discarding second connection from" << key << "received too quickly";
         return true;
     }
-    if (last == lastConnectionTime.cend() && lastConnectionTime.size() >= MAX_TRACKED_CONNECTION_TIMES) {
+    if (!lastConnectionTime.contains(key) && lastConnectionTime.size() >= MAX_TRACKED_CONNECTION_TIMES) {
         qCDebug(KDECONNECT_CORE) << "Too many recent connections, ignoring" << key;
         return true;
     }
@@ -608,9 +637,14 @@ QHostAddress LanLinkProvider::normalizeAddress(const QHostAddress &address)
     return isIPv4 ? QHostAddress(ipv4) : address;
 }
 
-bool LanLinkProvider::rateLimitByIp(const QHostAddress &address)
+bool LanLinkProvider::rateLimitUdpByIp(const QHostAddress &address)
 {
-    return rateLimit(m_lastConnectionTimeByIp, m_lastConnectionTimeByIpCleanup, normalizeAddress(address));
+    return rateLimit(m_lastUdpTimeByIp, m_lastUdpTimeByIpCleanup, normalizeAddress(address));
+}
+
+bool LanLinkProvider::rateLimitTcpByIp(const QHostAddress &address)
+{
+    return rateLimit(m_lastTcpTimeByIp, m_lastTcpTimeByIpCleanup, normalizeAddress(address));
 }
 
 bool LanLinkProvider::rateLimitByDeviceId(const QString &deviceId)
@@ -692,7 +726,7 @@ void LanLinkProvider::enableKeepAlive(QSslSocket *socket)
 #endif
 }
 
-void LanLinkProvider::addLink(QSslSocket *socket, const DeviceInfo &deviceInfo)
+void LanLinkProvider::addLink(QSslSocket *socket, const DeviceInfo &deviceInfo, qint64 connectionNumber)
 {
     QString certDeviceId = socket->peerCertificate().subjectDisplayName();
     DBusHelper::filterNonExportableCharacters(certDeviceId);
@@ -716,8 +750,14 @@ void LanLinkProvider::addLink(QSslSocket *socket, const DeviceInfo &deviceInfo)
             socket->deleteLater();
             return;
         }
+        if (deviceLink->shouldKeepCurrentConnection(connectionNumber)) {
+            qCDebug(KDECONNECT_CORE) << "Both devices connected at the same time, keeping the current connection to" << deviceInfo.id;
+            socket->abort();
+            socket->deleteLater();
+            return;
+        }
         // qCDebug(KDECONNECT_CORE) << "Reusing link to" << deviceId;
-        deviceLink->reset(socket, deviceInfo);
+        deviceLink->reset(socket, deviceInfo, connectionNumber);
         Q_EMIT deviceInfoUpdated(deviceInfo);
     } else {
         bool isDeviceTrusted = KdeConnectConfig::instance().trustedDevices().contains(deviceInfo.id);
@@ -727,7 +767,7 @@ void LanLinkProvider::addLink(QSslSocket *socket, const DeviceInfo &deviceInfo)
             socket->deleteLater();
             return;
         }
-        deviceLink = new LanDeviceLink(deviceInfo, this, socket);
+        deviceLink = new LanDeviceLink(deviceInfo, this, socket, connectionNumber);
         // Socket disconnection will now be handled by LanDeviceLink
         disconnect(socket, &QAbstractSocket::disconnected, socket, &QObject::deleteLater);
         m_links[deviceInfo.id] = deviceLink;
